@@ -1,0 +1,22 @@
+{
+  "name": "花间小偶 · 养花图鉴与提醒",
+  "short_name": "花间小偶",
+  "description": "15 种居家开花植物极简图鉴与科学浇水施肥提醒",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F4F6F8",
+  "theme_color": "#F4F6F8",
+  "icons": [
+    {
+      "src": "./assets/icons/icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "./assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
