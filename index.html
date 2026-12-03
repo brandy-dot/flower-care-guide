@@ -2774,7 +2774,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
             <span class="preset-opt-sub">春夏约 4 天 · 秋冬约 7 天（栀子、三角梅、绿萝、月季等）</span>
           </button>
           <button type="button" class="preset-opt" data-cpreset="thirsty">
-            <span class="preset-opt-title">喜水大水牛型</span>
+            <span class="preset-opt-title">需水频繁型（表土 1cm 干就浇）</span>
             <span class="preset-opt-sub">春夏约 2 天 · 秋冬约 5 天（绣球、铜钱草、薄荷、网纹草等）</span>
           </button>
           <button type="button" class="preset-opt" data-cpreset="drought">
@@ -2913,9 +2913,9 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       {
         id: "mini-rose", serial: "NO.01", name: "微型月季", alias: "小月季 · 迷你玫瑰", mascot: "sun",
         difficulty: "新手友好", tags: ["beginner", "fullsun"],
-        schedule: { waterWarm: 3, waterCool: 6, waterVerb: "浇水", waterCheck: "拎盆变轻、土表发白再浇透", fertWarm: 10, fertCool: 0, fertNote: "花多多 1/2 号兑水；冬季休眠停肥" },
-        rhyme: ["放最晒处", "土干浇透", "花谢立刻剪"],
-        mantra: "晒足太阳 + 开窗通风，花谢立刻剪一刀，很快又爆满盆！",
+        schedule: { waterWarm: 3, waterCool: 6, waterVerb: "浇水", waterCheck: "手指戳土 2cm 干松不沾手，再慢浇到底孔出水并倒空托盘", fertWarm: 10, fertCool: 0, fertNote: "1g 通用/磷钾肥兑 2 瓶矿泉水(1000ml)当水浇；冬季休眠停肥" },
+        rhyme: ["每天晒≥6h", "戳土2cm干再浇", "花谢立刻剪"],
+        mantra: "每天晒足 6 小时 + 开窗通风，戳土 2cm 干再浇到底孔出水，花谢立刻剪！",
         blindBoxTip: "小玫瑰提醒你：给盆转半圈，让背光那面的小花苞也晒匀太阳！",
         eggLines: [
           "别把我塞客厅茶几啦！晒不够 6 小时太阳，我立刻装病长细芽给你看！",
@@ -2924,8 +2924,8 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
         ],
         rescue: "黄叶或叶背有细网多半是红蜘蛛：拿花洒猛冲叶背并搬去通风大太阳处，严重时喷两次除螨药。",
         light: { score: 5, short: "南阳台直晒 ≥6h", sub: "越晒花苞越多，别放暗客厅", more: "南阳台、窗台外架或露台直晒最好。室内缺光不出两周就徒长细软、招红蜘蛛；记得每天开窗通风。" },
-        water: { score: 3, short: "拎盆变轻再浇透", sub: "土表发白就沿盆边浇透", more: "别死板按天数，拎花盆明显变轻再浇至盆底渗水。尽量晴天上午浇，傍晚别往叶子淋水防黑斑。" },
-        fert:  { score: 4, short: "暖季每 10 天一次", sub: "花多多兑水，冬天休眠停肥", more: "春夏秋每 7–10 天一次通用/促花水溶肥；花苞露色准备炸开时停肥延长花期；冬季休眠停肥。" },
+        water: { score: 3, short: "戳土 2cm 干再浇", sub: "浇到底孔漏水，倒掉托盘余水", more: "手指伸进土里 2cm（约 1 节指节）感觉干松不沾泥再浇；沿盆边慢浇到盆底孔渗出水为止（普通小盆约 250ml 半瓶水），5 分钟后倒空托盘积水。" },
+        fert:  { score: 4, short: "1g 兑 2 瓶水 / 10天", sub: "1000ml 水兑 1g 肥，冬季停肥", more: "春夏秋每 10 天用 1g 花多多 1/2 号兑 1000ml 清水（2 瓶矿泉水）直接当水浇；花苞露色将开时停肥延长花期；冬季休眠不施肥。" },
         temp:  { min: 15, max: 26, short: "15–26°C · 极耐冻", sub: "-5°C 扛得住 · >32°C 略遮阳", more: "冬天掉光叶子休眠很正常，别当死花扔了，开春重新爆满芽；盛夏 >32°C 适当遮阳防花变小。" },
         medium: { formula: "月季专用透气营养土", ph: "疏松不积水", detail: "花刚开败立刻连着花下 1–2 片叶子剪掉，约一个月就复花。" },
         pitfalls: [
@@ -2937,67 +2937,67 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       {
         id: "ranunculus", serial: "NO.02", name: "洋牡丹", alias: "花毛茛 · 芹菜花", mascot: "bulb",
         difficulty: "控水要点", tags: ["indoor", "bulb"],
-        schedule: { waterWarm: 6, waterCool: 7, waterVerb: "浇水", waterCheck: "手指戳土 2–3cm 干爽再沿边浇", fertWarm: 0, fertCool: 14, fertNote: "秋冬春展叶后半月稀薄磷钾肥；夏天休眠停肥" },
-        rhyme: ["凉快才开花", "干透再浇水", "天热别硬救"],
-        mantra: "秋冬春凉快最美，盆土干透再浇，千万别把地下小爪子泡烂！",
-        blindBoxTip: "小郁金香提醒：手指戳进洋牡丹土里 2cm 摸一摸，还潮今天就忍住别浇！",
+        schedule: { waterWarm: 6, waterCool: 7, waterVerb: "浇水", waterCheck: "手指戳土 3cm 干松不沾泥，再沿盆边浇到底孔出水", fertWarm: 0, fertCool: 14, fertNote: "秋冬春展叶后 0.5g 磷钾肥兑 2 瓶水(1000ml)；夏天休眠停肥" },
+        rhyme: ["10–20°C 凉爽开", "戳土3cm干再浇", "夏眠别乱浇"],
+        mantra: "秋冬春 10–20°C 最美，手指戳土 3cm 干松再沿盆边浇，千万别把地下肉块根泡烂！",
+        blindBoxTip: "小郁金香提醒：手指戳进洋牡丹土里 3cm 摸一摸，还沾手今天就忍住别浇！",
         eggLines: [
-          "戳土！下面还潮今天就别浇水，我地下肉肉的小爪子最怕泡脚烂掉！",
+          "戳土！下面 3 厘米还潮今天就别浇水，我地下肉肉的小爪子最怕泡脚烂掉！",
           "初夏叶子发黄千万别疯狂浇水抢救——我只是热得要睡夏觉啦！",
           "摆在凉凉的窗台离暖气远点，我的花瓣层数越密越像真牡丹！"
         ],
         rescue: "天冷但茎脚发黑倒伏是烂爪：立刻断水晾土；若已 >25°C 发黄则是正常夏眠，慢慢停水挖出小爪阴凉收好。",
         light: { score: 4, short: "秋冬春柔晒 4–6h", sub: "明亮窗台直晒，晚春避烈日", more: "凉快季节多晒温柔太阳花杆才矮壮不倒伏；晚春超过 24°C 中午稍微遮一下防烤花瓣。" },
-        water: { score: 2, short: "干透再沿盆边浇", sub: "最怕积水，绝不淋花心", more: "块根像小爪子极怕涝！手指插土 2–3cm 干爽再沿盆边浇透，托盘余水立刻倒光。" },
-        fert:  { score: 3, short: "展叶后半月磷钾", sub: "兑稀一倍，花开停肥", more: "长真叶后每 10–14 天喂稀释一倍的花多多 2 号/磷酸二氢钾；开花后停肥，花谢补 1 次养胖块根。" },
+        water: { score: 2, short: "戳土 3cm 干再浇", sub: "沿盆边浇到底孔漏水，不淋花心", more: "块根像小爪子极怕积水！手指插土 3cm（约 2 节指节）干松不沾泥，再沿盆边慢浇到底孔流出水，托盘余水立刻倒光。" },
+        fert:  { score: 3, short: "0.5g 兑 2 瓶水 / 14天", sub: "半克磷钾肥兑 1000ml，开花停肥", more: "长真叶后每 14 天用 0.5g 花多多 2 号/磷酸二氢钾兑 1000ml 清水（2 瓶矿泉水）浇根；开花后停肥，花谢补 1 次养胖块根。" },
         temp:  { min: 10, max: 20, short: "10–20°C · 超怕热", sub: ">25°C 自然黄叶休眠", more: "冬季保持 >2°C 防冰冻，远离暖气片烘烤；初夏高温休眠属正常，断水收爪秋天再种。" },
         medium: { formula: "高透气沙质颗粒土（多加 1/3 珍珠岩）", ph: "浇水秒下渗", detail: "干爪先湿纸巾放冰箱冷藏催芽发胖，再爪尖朝下、芽点朝上浅埋。" },
         pitfalls: [
           { bad: "初夏黄叶拼命浇水抢救", good: "那是高温正常休眠，越浇越烂球，断水收爪" },
-          { bad: "怕渴天天浇一点水", good: "干透再一次性沿边浇透，绝不往花心淋水" },
+          { bad: "怕渴天天浇一点水", good: "等土下 3cm 全干再一次性沿边浇到底孔出水" },
           { bad: "冬天摆暖气片正上方", good: "离暖气远点，凉爽明亮窗台花大又持久" }
         ]
       },
       {
         id: "blueberry", serial: "NO.03", name: "蓝莓", alias: "盆栽蓝莓 · 南高丛", mascot: "acid",
         difficulty: "认酸土", tags: ["fullsun", "acid"],
-        schedule: { waterWarm: 2, waterCool: 5, waterVerb: "浇水", waterCheck: "浅根极怕干！土表微干就立刻浇透", fertWarm: 14, fertCool: 0, fertNote: "只用减半蓝莓酸性肥 + 定期螯合铁；冬季停肥" },
-        rhyme: ["必须用酸土", "大太阳晒甜", "千万别旱着"],
-        mantra: "生死线是必须买酸土！晒足太阳果才甜，浅根系千万别渴死！",
-        blindBoxTip: "小蓝莓提醒：我的根像头发丝一样浅，大晴天摸一下表土，微干就快给我喝水！",
+        schedule: { waterWarm: 2, waterCool: 5, waterVerb: "浇水", waterCheck: "摸表土 1cm 干了立刻浇到底孔漏水，别等整盆干硬", fertWarm: 14, fertCool: 0, fertNote: "0.5g 蓝莓酸肥兑 2 瓶水(1000ml) + 每月螯合铁；冬季停肥" },
+        rhyme: ["pH 4.5–5.5 酸土", "每天晒≥6h", "表土1cm干即浇"],
+        mantra: "生死线是必须买酸土！每天晒足 6 小时果才甜，摸表土 1cm 干就立刻补水！",
+        blindBoxTip: "小蓝莓提醒：我的根像头发丝一样浅，大晴天摸一下表土 1cm，干了就快给我喝水！",
         eggLines: [
           "求求别拿楼下黄泥土种我！不给 pH 4.5–5.5 酸土，我一口饭都咽不下！",
-          "我的须根特别细浅，只要彻底旱干一次，我真的会原地去世……",
+          "我的须根特别细浅，只要整盆彻底旱干一次，我真的会原地去世……",
           "冬天别心疼我冷！放冷阳台冻够休眠觉，明年才能给你结甜甜大蓝莓！"
         ],
-        rescue: "新叶发黄但叶脉还是绿的：土偏碱缺铁了！立刻浇两次稀释螯合铁/硫酸亚铁，并确认用的是蓝莓专用酸土。",
+        rescue: "新叶发黄但叶脉还是绿的：土偏碱缺铁了！立刻用 1g 螯合铁兑 1000ml 水浇两次，并确认用的是蓝莓专用酸土。",
         light: { score: 5, short: "全阳直晒 ≥6h", sub: "晒越足花芽越多、果越甜", more: "放室外露台或全阳南阳台最佳；室内玻璃后光照不够易光长叶不挂果，>35°C 略遮正午烈日。" },
-        water: { score: 4, short: "表土微干立刻浇", sub: "须根极浅，千万别彻底旱透", more: "蓝莓根系细浅，一次干透易不可逆枯死。夏天早晚摸土及时浇透，但托盘不长期泡水。" },
-        fert:  { score: 3, short: "春秋半月淡酸肥", sub: "专用酸肥兑水减半，忌浓肥", more: "春秋每 2 周喂减半浓度的蓝莓专用酸性液肥；每 1–2 月喂螯合铁防黄叶；严禁草木灰与碱肥！" },
+        water: { score: 4, short: "表土 1cm 干立刻浇", sub: "浅根怕干，浇到底孔出水后倒托盘", more: "蓝莓须根极浅，千万不能等整盆土干硬！手指摸土表下 1cm 干了就立刻沿边慢浇到底孔流出水，5 分钟后倒掉托盘积水。" },
+        fert:  { score: 3, short: "0.5g 酸肥兑 2 瓶水", sub: "半克蓝莓酸肥兑 1000ml，忌浓肥", more: "春秋每 14 天用 0.5g 蓝莓专用酸性肥兑 1000ml 水浇根；每 1–2 月浇 1 次螯合铁防黄叶；严禁草木灰与碱肥！" },
         temp:  { min: 15, max: 25, short: "15–25°C · 冬需冷", sub: "冬季 0–7°C 休眠来年才结果", more: "冬天千万别搬暖气房！放室外/冷阳台经历低温落叶休眠，南方选南高丛或兔眼品种。" },
         medium: { formula: "蓝莓专用强酸性土（纯泥炭 + 松针）", ph: "强酸 pH 4.5–5.5", detail: "表面铺层发酵松树皮既保湿又防晒伤浅根，绝对别用普通园土。" },
         pitfalls: [
           { bad: "用普通营养土或园土栽种", good: "必须用 pH 4.5–5.5 蓝莓专属酸土" },
-          { bad: "心急结果狂撒浓复合肥", good: "毛细根极脆弱，宁淡勿浓、只喂专用酸肥" },
+          { bad: "心急结果狂撒浓复合肥", good: "毛细根极脆弱，严格按 0.5g 兑 2 瓶水稀浇" },
           { bad: "冬天搬进暖气房不让休眠", good: "冷阳台自然落叶休眠，来年才满树花苞" }
         ]
       },
       {
         id: "jasmine", serial: "NO.04", name: "茉莉", alias: "双瓣茉莉 · 虎头茉莉", mascot: "sun",
         difficulty: "新手友好", tags: ["beginner", "fullsun", "acid"],
-        schedule: { waterWarm: 2, waterCool: 6, waterVerb: "浇水", waterCheck: "春夏土表一发白就大水浇透；冬天干透少浇", fertWarm: 10, fertCool: 0, fertNote: "春夏每周薄磷钾肥 + 每月一次螯合铁；冬季停肥" },
-        rhyme: ["晒不死猛晒", "大水大肥喂", "冬天快搬屋"],
-        mantra: "晒不死的茉莉！大太阳 + 大水大肥，开完狠剪一半，一茬比一茬香！",
+        schedule: { waterWarm: 2, waterCool: 6, waterVerb: "浇水", waterCheck: "春夏表土 1cm 干变浅灰就浇到底孔出水；冬天戳土 3cm 干再浇", fertWarm: 10, fertCool: 0, fertNote: "春夏 1g 磷钾肥兑 2 瓶水(1000ml)/10天 + 每月补铁；冬停肥" },
+        rhyme: ["每天暴晒≥6h", "表土干就浇透", "10°C 前搬进屋"],
+        mantra: "晒不死的茉莉！每天暴晒 6 小时、表土干了就浇到底孔出水，开完剪掉一半枝条！",
         blindBoxTip: "小玫瑰提醒：这一茬茉莉开完了吗？把残花枝狠心剪掉一半，很快又香满屋！",
         eggLines: [
           "外号「晒不死的茉莉」可不是吹的，夏天 38 度大太阳我越晒越香！",
           "花谢一定狠心把枝条剪掉一半，我只在新枝头上开花，越剪越爆盆！",
           "啥都不怕就怕冻！秋末晚上降到 10 度以下，赶紧抱我进屋晒暖窗台！"
         ],
-        rescue: "光长绿叶不开花是缺晒，端去南阳台直晒；叶片发黄叶脉绿是缺铁，浇两次螯合铁一周就油绿。",
+        rescue: "光长绿叶不开花是缺晒，端去南阳台直晒；叶片发黄叶脉绿是缺铁，用 1g 螯合铁兑 1000ml 水浇两次一周就油绿。",
         light: { score: 5, short: "暴晒直晒 ≥6h", sub: "越晒越香，夏天不用遮阴", more: "全阳南阳台或室外暴晒最密最香；客厅阴凉处只会光长绿叶不开一朵花。" },
-        water: { score: 4, short: "夏天大水早晚看", sub: "土表发白立刻痛快浇透", more: "春夏秋蒸腾快，盛夏可能需要早晚各浇透一次；冬天低温休眠后改等土干透再少浇。" },
-        fert:  { score: 4, short: "暖季 10 天薄肥", sub: "磷钾促花 + 每月补铁调酸", more: "春夏秋每 7–10 天稀薄磷钾肥，每月顺手浇一次螯合铁/硫酸亚铁防黄叶。" },
+        water: { score: 4, short: "表土 1cm 干即浇", sub: "浇到底孔流出水，冬天改 3cm 干再浇", more: "春夏秋蒸发极快，摸土表 1cm 干成浅灰色就沿盆边浇到盆底孔出水（盛夏每天看 1–2 次）；冬天低温休眠改戳土 3cm 干松再浇。" },
+        fert:  { score: 4, short: "1g 兑 2 瓶水 / 10天", sub: "1000ml 水兑 1g 磷钾 + 每月补铁", more: "春夏秋每 10 天用 1g 磷钾水溶肥兑 1000ml 清水（2 瓶矿泉水）浇根，每月补 1 次螯合铁防黄叶；冬季停肥。" },
         temp:  { min: 20, max: 32, short: "20–32°C · 极怕冷", sub: "<10°C 准备入室 · <5°C 冻死", more: "热天战神耐 38°C 酷暑，但极其怕冻！深秋降温及时搬进室内向阳暖窗台，避开冷风口。" },
         medium: { formula: "微酸性疏松腐叶/泥炭土", ph: "微酸 pH 5.5–6.5", detail: "每茬花谢后将花枝狠心剪掉一半（留基部 2–3 对好叶），很快爆双倍新花枝。" },
         pitfalls: [
@@ -3009,23 +3009,23 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       {
         id: "portulaca", serial: "NO.05", name: "死不了", alias: "太阳花 · 大花马齿苋", mascot: "sun",
         difficulty: "闭眼养", tags: ["beginner", "fullsun"],
-        schedule: { waterWarm: 6, waterCool: 10, waterVerb: "浇水", waterCheck: "宁干勿湿！土彻底干透发白、叶微软再浇", fertWarm: 21, fertCool: 0, fertNote: "穷养不施肥也能爆，偶尔喂极淡磷钾即可" },
-        rhyme: ["正午猛暴晒", "忘了浇没事", "掐枝插就活"],
-        mantra: "懒人天花板！往死里晒、管住手少浇水，掐根枝插土里 5 天就活！",
+        schedule: { waterWarm: 6, waterCool: 10, waterVerb: "浇水", waterCheck: "整盆土全干、端起比刚浇时轻一半再浇到底孔出水", fertWarm: 21, fertCool: 0, fertNote: "不施肥也能爆花；想花大每 3 周 0.5g 磷钾肥兑 2 瓶水" },
+        rhyme: ["正午猛暴晒", "全盆干再浇", "掐枝插就活"],
+        mantra: "懒人天花板！放最晒位置，等整盆土全干、端盆变轻一半再浇，掐枝插土 5 天活！",
         blindBoxTip: "小玫瑰提醒：太阳出来啦，把死不了挪到最晒的 C 位看它一秒张开花瓣！",
         eggLines: [
           "唯一能把我养死的办法就是太勤快天天浇水，把我肉肉的根泡烂！",
           "出太阳我就笑开花，阴天晚上我就合上睡觉——主打一个绝不内耗！",
           "枝条长乱直接掐断插旁边土里，5 天变新苗，免费克隆爆满盆！"
         ],
-        rescue: "茎脚发黑变软是浇太多沤烂了：立刻把上面健康绿枝剪下插进微潮新土，5 天复活成新盆。",
-        light: { score: 5, short: "正午暴晒最爱", sub: "见太阳才开花，绝不怕晒", more: "放家里最晒的窗外花架或纯南阳台，室内缺光会瞬间徒长成细豆芽不开花。" },
-        water: { score: 1, short: "彻底干透再浇", sub: "肉质茎叶储水，宁干勿湿", more: "极度耐旱只怕涝！等盆土完全干透甚至叶子微软再浇透，连续暴雨倒光托盘积水。" },
-        fert:  { score: 1, short: "几乎不用操心", sub: "不施肥也能爆，忌多氮肥", more: "极耐贫瘠！想花大每 3 周给一口极稀磷钾肥即可；少给氮肥免得只疯长绿草。" },
+        rescue: "茎脚发黑变软是浇太多沤烂了：立刻把上面健康绿枝剪下插进微润新土（手捏成团不滴水），5 天复活成新盆。",
+        light: { score: 5, short: "正午暴晒 ≥6h", sub: "见太阳才开花，绝不怕晒", more: "放家里最晒的窗外花架或纯南阳台，室内缺光会瞬间徒长成细豆芽不开花。" },
+        water: { score: 1, short: "全盆干、端轻再浇", sub: "肉质茎自带储水，宁可晚浇 2 天", more: "极度耐旱只怕积水！等整盆土彻底干松、端起花盆明显轻一半（甚至叶微软）再浇到盆底渗水，雨后倒空托盘。" },
+        fert:  { score: 1, short: "可不施肥 / 21天极淡", sub: "0.5g 兑 2 瓶水，绝不多喂氮肥", more: "不施肥也能开爆！想花朵更大每 3 周用 0.5g 磷钾肥兑 1000ml 清水浇一次即可；少给氮肥免得只长叶子。" },
         temp:  { min: 20, max: 35, short: "20–35°C · 怕霜冻", sub: "40°C 照常爆 · <5°C 冻烂", more: "越热越精神；入冬前掐壮枝插小盆进屋晒太阳保种，明年又能长一大片。" },
         medium: { formula: "不挑土！普通土拌 30% 沙子/珍珠岩", ph: "排水快就行", detail: "随手掐枝插土 3–5 天生根，越掐分枝越多越爆盆。" },
         pitfalls: [
-          { bad: "太勤快每天早晚浇水", good: "管住浇水的手，彻底干透再浇更爱爆花" },
+          { bad: "太勤快每天早晚浇水", good: "等整盆土全干、端盆变轻一半再浇更爱爆花" },
           { bad: "当室内桌面绿植养", good: "必须晒真实直射太阳才开花不徒长" },
           { bad: "暴雨天露天积水泡盆", good: "盆底带排水孔，雨后及时倒干净余水" }
         ]
@@ -3033,10 +3033,10 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       {
         id: "tulip-hydro", serial: "NO.06", name: "郁金香水培种球", alias: "5°C 低温水培种球", mascot: "bulb",
         difficulty: "新手友好", tags: ["beginner", "indoor", "bulb"],
-        schedule: { waterWarm: 4, waterCool: 4, waterVerb: "换清水", waterCheck: "水位只沾球底根盘，球体悬空不沾水！水浑立刻换", fertWarm: 0, fertCool: 0, fertNote: "纯清水即可开花！种球自带全套营养，别乱倒营养液" },
-        rhyme: ["水只沾球底", "离暖气远点", "纯清水就开"],
-        mantra: "水位刚沾到球屁股就行，越凉花期越长，纯清水啥也不用加！",
-        blindBoxTip: "小郁金香提醒：低头瞅一眼水位线——球体悬空透气，千万别泡澡发霉！",
+        schedule: { waterWarm: 4, waterCool: 4, waterVerb: "换清水", waterCheck: "水位只泡白根下半截、球体悬空留 2mm 空气缝，水浑立刻换", fertWarm: 0, fertCool: 0, fertNote: "纯清水 0 肥！种球自带全部营养，加营养液会烧烂白根" },
+        rhyme: ["球悬空 2mm", "离暖气远点", "纯清水 0 肥"],
+        mantra: "水位离种球底部留出 2mm 空气缝（只泡白根），放凉快窗台，纯清水啥也不用加！",
+        blindBoxTip: "小郁金香提醒：低头瞅一眼水位线——球体悬空留 2mm 缝，千万别泡澡发霉！",
         eggLines: [
           "戳我干嘛！快去看看玻璃瓶水位有没有淹到我屁股，一泡澡就发霉给你看！",
           "屋里暖气开 26 度？再不搬我去冷窗台，我明天就消苞不开花了！",
@@ -3044,12 +3044,12 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
         ],
         rescue: "球底长白毛发黏是水位太高泡球了：倒水冲净、棉签擦掉霉斑，晾干 2 小时重加水并让球底悬空 2mm。",
         light: { score: 3, short: "先暗后亮柔光", sub: "生根避光 · 出芽后窗边散光", more: "没长白根前放暗处促发根；芽长 3–5cm 移亮堂柔光窗台；出花苞避烈日烤，花期翻倍！" },
-        water: { score: 2, short: "只沾球底 · 4天换水", sub: "绝不淹球体！长根后泡根下半截", more: "刚上瓶水位刚碰根盘 1–2mm；长出白根后水面泡根 2/3 让球底喘气，每 3–5 天换晾过的清水。" },
-        fert:  { score: 1, short: "纯清水 · 免施肥", sub: "5°C 种球自带全部开花营养", more: "正规 5°C 球纯清水就能完美绽放！乱倒营养液极易烧烂白根发臭。" },
+        water: { score: 2, short: "球悬空 2mm · 4天换水", sub: "只泡根下半截，绝不淹胖种球", more: "刚上瓶水位刚碰底部根盘 1–2mm；长出白根后水面只泡根的 2/3、让球底悬空透气，每 4 天换晾过 1 天的自来水。" },
+        fert:  { score: 1, short: "纯清水 · 0 肥", sub: "5°C 种球自带全部开花营养", more: "正规 5°C 球纯清水就能完美绽放！往瓶里倒营养液反而极易烧烂白根发臭。" },
         temp:  { min: 8, max: 18, short: "8–18°C · 越凉越久", sub: "远离暖气！>22°C 易消苞早谢", more: "越冷凉花杆越笔直、花期越长（10天+）；暖气房请放家里最凉快的北窗台。" },
         medium: { formula: "收腰玻璃水培瓶 + 静置清水", ph: "免土免脏手", detail: "上瓶前轻轻剥掉外层干硬棕皮（别伤芽尖与根盘），发根更快不易发霉。" },
         pitfalls: [
-          { bad: "水倒太满把大半个种球泡水里", good: "水面永远只碰底部根盘，球身沾水必发霉" },
+          { bad: "水倒太满把大半个种球泡水里", good: "水面永远只泡白根，球身留 2mm 悬空不沾水" },
           { bad: "摆暖气片旁或 25°C 热客厅", good: "放 10–18°C 凉爽通风窗边，花苞挺括持久" },
           { bad: "往瓶里猛倒营养液催花", good: "纯清水最安全，浓营养液会秒烧烂白根" }
         ]
@@ -3057,9 +3057,9 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       {
         id: "lily-of-valley", serial: "NO.07", name: "土培铃兰种球", alias: "君影草 · 山谷百合", mascot: "bulb",
         difficulty: "耐阴好养", tags: ["indoor", "bulb"],
-        schedule: { waterWarm: 4, waterCool: 7, waterVerb: "浇水", waterCheck: "保持森林苔藓般微潮，土表刚发干就浇透", fertWarm: 14, fertCool: 0, fertNote: "出叶至花前极淡薄肥；花期与休眠停肥" },
-        rhyme: ["放阴凉散光", "芽尖露土面", "有毒防猫狗"],
-        mantra: "躲大太阳放柔光窗边，种时芽尖露土 1cm，土微潮别烤干！",
+        schedule: { waterWarm: 4, waterCool: 7, waterVerb: "浇水", waterCheck: "摸表土 1cm 干了就沿边浇到底孔出水（手感像拧干毛巾）", fertWarm: 14, fertCool: 0, fertNote: "出叶至花前 0.5g 通用肥兑 2 瓶水(1000ml)；花期与秋冬停肥" },
+        rhyme: ["放阴凉散光", "芽尖露土1cm", "有毒防猫狗"],
+        mantra: "放北/东窗阴凉处，种时芽尖露出土面 1cm，摸表土 1cm 干了就补水！",
         blindBoxTip: "小郁金香提醒：铃兰是爱阴凉的森林宝宝，放北/东窗边，高置避开猫狗！",
         safety: "重要安全提醒：铃兰全株有毒，严禁误食！有猫狗或幼童请放绝对碰不到的高处，触碰汁液后洗手。",
         eggLines: [
@@ -3067,10 +3067,10 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
           "种我时手下留情，让我顶上的小芽尖露出土面 1 厘米喘口气呀～",
           "认真提醒：我全株有毒不能咬！家里有猫狗一定要把我放高架上哦！"
         ],
-        rescue: "叶尖发焦变黄多半是晒太狠或空气太干：立刻搬去北/东窗柔和散射光处，保持微润并偶向周围喷雾。",
+        rescue: "叶尖发焦变黄多半是晒太狠或空气太干：立刻搬去北/东窗柔和散射光处，表土干了及时补水并向周围空气喷雾。",
         light: { score: 2, short: "北/东窗柔和散光", sub: "林下耐阴植物，严忌暴晒", more: "北阳台、东窗台或明亮室内散射光最舒服；正午强光晒半天就会叶焦发白。" },
-        water: { score: 3, short: "表土刚干就浇透", sub: "保持微潮不积水，干燥可喷雾", more: "喜欢润而不涝的森林土壤，摸着土表刚干就沿边浇透，托盘不留积水。" },
-        fert:  { score: 2, short: "花前半月极淡肥", sub: "吃得很少，开花与秋冬停肥", more: "不太挑肥，春季展叶到花苞出现前每 2 周喂减半通用液肥，开花后立刻停肥。" },
+        water: { score: 3, short: "表土 1cm 干就浇", sub: "保持拧干毛巾般润度，不留积水", more: "理想土感像「拧干不滴水的湿毛巾」：摸表土 1cm 变干就沿盆边慢浇到底孔渗水，5 分钟后倒掉托盘余水。" },
+        fert:  { score: 2, short: "0.5g 兑 2 瓶水 / 14天", sub: "吃肥很少，开花与秋冬停肥", more: "春季展叶到见花苞前，每 14 天用 0.5g 通用水溶肥兑 1000ml 清水浇一次；开花后与秋冬全部停肥。" },
         temp:  { min: 12, max: 22, short: "12–22°C · 极耐寒", sub: "-15°C 冻不死 · 冬需低温春化", more: "怕闷热（>28°C 易提早枯叶休眠）；冬季必须室外/冷阳台低温休眠来年才会复花。" },
         medium: { formula: "疏松保水腐叶土/泥炭 + 20% 珍珠岩", ph: "微酸中性皆可", detail: "带须根种球埋土时，<strong>最顶部尖芽务必露出土面 1cm</strong>，切忌深埋！" },
         pitfalls: [
@@ -3082,19 +3082,19 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       {
         id: "garden-mum", serial: "NO.08", name: "洋菊", alias: "乒乓菊 · 花园菊", mascot: "sun",
         difficulty: "新手友好", tags: ["beginner", "fullsun"],
-        schedule: { waterWarm: 3, waterCool: 6, waterVerb: "浇水", waterCheck: "土表干了沿盆边慢浇，别往密集花球泼水", fertWarm: 10, fertCool: 14, fertNote: "长叶通用肥，冒米粒花苞换磷钾肥；盛开停肥" },
-        rhyme: ["多晒才圆滚", "别往花头淋", "剪短能复花"],
-        mantra: "晒足太阳花球才圆滚滚，浇水贴盆边别淋花头，开完剪短还能再开！",
+        schedule: { waterWarm: 3, waterCool: 6, waterVerb: "浇水", waterCheck: "手指戳土 2cm 干了再贴盆边浇到底孔出水，别淋花球", fertWarm: 10, fertCool: 14, fertNote: "长叶 1g 通用肥兑 2 瓶水，冒苞换磷钾肥；花开后停肥" },
+        rhyme: ["每天晒4–6h", "贴盆边别淋花", "剪短能复花"],
+        mantra: "每天晒 4–6 小时花球才圆，戳土 2cm 干了贴盆边浇到底孔出水，开完剪短能复花！",
         blindBoxTip: "小玫瑰提醒：给洋菊浇水拨开叶子贴盆边浇，千万别直接冲湿毛茸茸花球！",
         eggLines: [
           "别往我毛茸茸的乒乓花球上冲水啦！花瓣太密干不了，明天就发霉变黑！",
-          "忘浇水看我蔫成一滩别慌——浇透水搬阴凉处，两小时我满血弹起来！",
+          "忘浇水看我蔫成一滩别慌——浇到底孔出水搬阴凉处，两小时我满血弹起来！",
           "开完别把我当一次性鲜花扔了呀，留 6cm 剪短，下季又能爆成大花球！"
         ],
-        rescue: "整盆突然蔫头耷拉大概率是渴了：顺盆边浇透水搬通风阴凉处，2–3 小时基本就能完全支棱回来。",
+        rescue: "整盆突然蔫头耷拉大概率是渴了：顺盆边慢浇到底孔出水并搬阴凉处，2–3 小时基本就能完全支棱回来。",
         light: { score: 4, short: "每天晒足 4–6h", sub: "晒够株型紧实、花球饱满", more: "春秋南阳台/室外直晒最圆润；缺光细弱倒伏，盛夏正午 12–15 点略遮毒太阳。" },
-        water: { score: 3, short: "干了贴盆边浇透", sub: "严忌泼花心！垂头浇水即弹回", more: "土表干了拨开底叶沿盆边慢浇透；千万别往密集花球上淋水防霉变黑腐。" },
-        fert:  { score: 3, short: "10 天薄肥 · 冒苞磷钾", sub: "花苞打开后停肥延花期", more: "长枝叶期每 10 天均衡液肥，见米粒花苞改磷酸二氢钾，花开停肥能美赏三四周。" },
+        water: { score: 3, short: "戳土 2cm 干再浇", sub: "拨开叶贴盆边浇，严忌泼花心", more: "手指戳土 2cm 干松不沾泥，拨开底叶贴盆边慢浇到底孔出水（约 250ml），倒掉托盘水；严禁冲湿密集花球防发霉。" },
+        fert:  { score: 3, short: "1g 兑 2 瓶水 / 10天", sub: "冒米粒花苞换磷钾，开花停肥", more: "长枝叶期每 10 天 1g 通用肥兑 1000ml 清水浇根；见米粒花苞改 1g 磷酸二氢钾兑 1000ml 水；花开停肥赏三四周。" },
         temp:  { min: 15, max: 25, short: "15–25°C · 耐凉爽", sub: "0°C 地下根可越冬", more: "春秋颜值巅峰，多年生宿根冬天地上枯萎别扔盆，春天还会重新爆笋芽。" },
         medium: { formula: "疏松透气通用营养土 + 珍珠岩", ph: "排水快不板结", detail: "一茬花谢后离土面 5–8cm 重剪老枝补点缓释肥，下季再爆大花球。" },
         pitfalls: [
@@ -3106,20 +3106,20 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       {
         id: "azalea", serial: "NO.09", name: "杜鹃花", alias: "映山红 · 西洋杜鹃", mascot: "acid",
         difficulty: "偏娇气", tags: ["indoor", "acid"],
-        schedule: { waterWarm: 3, waterCool: 5, waterVerb: "浇水", waterCheck: "土表刚干绕圈慢浇透，干燥时向周围空气喷雾", fertWarm: 21, fertCool: 0, fertNote: "花期与盛夏严格停肥！花后极淡杜鹃酸肥" },
-        rhyme: ["酸土加喷雾", "躲开大太阳", "花期别折腾"],
-        mantra: "酸土 + 柔光 + 空气湿润！刚买回来的满苞杜鹃，千万别换盆别施肥！",
+        schedule: { waterWarm: 3, waterCool: 5, waterVerb: "浇水", waterCheck: "摸表土 1cm 干了分 2 次绕圈慢浇到底孔出水，周围空气喷雾", fertWarm: 21, fertCool: 0, fertNote: "花期与盛夏停肥！花后 0.5g 杜鹃酸肥兑 2 瓶水(1000ml)" },
+        rhyme: ["pH 4.5–5.5 酸土", "躲开直射太阳", "花期别折腾"],
+        mantra: "酸土 + 柔光 + 空气湿润！表土 1cm 干了分两次慢浇到底孔出水，满苞期别换盆别施肥！",
         blindBoxTip: "小蓝莓提醒：屋里开空调暖气太干，快往杜鹃周围空气喷两下细雾（别喷花朵）！",
         safety: "宠物提醒：杜鹃花枝叶带微毒，请注意隔开家里爱啃草的猫猫狗狗。",
         eggLines: [
           "刚把我满头花苞抱回家？管住手！千万别急着换盆洗根施肥，让我先好好开花！",
           "离空调暖气出风口远点呀！热风一吹，我两天就能把叶子掉成光杆司令……",
-          "松针土浇水爱「跑水」，绕两圈慢慢浇透，再往周围空气喷两下雾最舒服！"
+          "松针土浇水爱「跑水」，分两次绕圈慢慢浇到底孔出水，再往周围喷两下雾最舒服！"
         ],
-        rescue: "干叶掉蕾多因空气太干或没浇透：立刻远离风口，整盆坐浅水盆浸盆 15 分钟吸饱水，放亮堂通风处缓苗。",
+        rescue: "干叶掉蕾多因空气太干或没浇均匀：立刻远离风口，整盆坐浅水盆浸盆 15 分钟吸饱水，放亮堂通风处缓苗。",
         light: { score: 2, short: "北/东窗柔和散光", sub: "躲开大太阳，一晒秒焦叶", more: "高山林下花卉，喜明亮散射光或清晨 2 小时柔和太阳，绝不能放南阳台暴晒。" },
-        water: { score: 4, short: "慢浇微潮 + 喷雾", sub: "干透焦叶、积水烂根，忌风口", more: "土表刚干沿盆边绕两圈慢浇透（防松针土跑水），干燥季每天向周围空气喷雾避开花朵。" },
-        fert:  { score: 2, short: "花期坚决停肥", sub: "花后每 3 周极淡酸肥 + 补铁", more: "正在开花和大夏天一律不施肥；花后春秋喂减半杜鹃酸肥，每月一次螯合铁防黄叶。" },
+        water: { score: 4, short: "表土 1cm 干慢浇", sub: "分 2 次绕圈浇到底孔出水 + 喷空气", more: "松针土易从盆边漏走水：摸表土 1cm 干了，先浇半杯停 1 分钟再浇到底孔渗水，倒空托盘；干燥季每天向周围空气喷雾（避开花朵）。" },
+        fert:  { score: 2, short: "0.5g 酸肥兑 2 瓶水", sub: "开花期 0 肥，花后每 3 周一次", more: "正在开花和大夏天一律不施肥；花后春秋每 21 天用 0.5g 杜鹃酸肥兑 1000ml 清水浇根，每月补 1 次螯合铁防黄叶。" },
         temp:  { min: 12, max: 24, short: "12–24°C · 怕热怕冻", sub: "<5°C 进屋 · >28°C 避暑", more: "严忌暖气空调直吹！热风直吹一两天就会整盆干枯落叶掉蕾。" },
         medium: { formula: "强酸性纯腐熟松针土 + 泥炭 + 珍珠岩", ph: "强酸 pH 4.5–5.5", detail: "刚买回家的满苞杜鹃<strong>先别换盆洗根</strong>，套好看外盆稳稳赏完花再说。" },
         pitfalls: [
@@ -3131,19 +3131,19 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       {
         id: "geranium", serial: "NO.10", name: "天竺葵", alias: "洋绣球 · 阳台开花机器", mascot: "geranium",
         difficulty: "新手友好", tags: ["beginner", "fullsun", "indoor"],
-        schedule: { waterWarm: 5, waterCool: 8, waterVerb: "浇水", waterCheck: "拎盆变轻、土干透再沿盆边浇，别喷绒毛叶", fertWarm: 14, fertCool: 14, fertNote: "春秋冬半月磷钾肥；夏天 >30°C 停肥防黑腐" },
-        rhyme: ["宁干勿湿浇", "春秋猛晒爆", "夏天躲闷热"],
-        mantra: "阳台开花永动机！干透再浇别积水，春秋冬三季轮番爆成大花球！",
-        blindBoxTip: "小天竺葵提醒：手别太勤！等花盆端着轻飘飘再浇水，最怕闷热积水黑杆！",
+        schedule: { waterWarm: 5, waterCool: 8, waterVerb: "浇水", waterCheck: "手指戳土 3cm 全干、端盆轻一半再沿盆边浇，别喷绒毛叶", fertWarm: 14, fertCool: 14, fertNote: "春秋冬 1g 磷钾肥兑 2 瓶水(1000ml)/14天；夏 >30°C 停肥" },
+        rhyme: ["戳土3cm干再浇", "春秋直晒4–6h", "夏天躲闷热"],
+        mantra: "阳台开花永动机！戳土 3cm 干松、端盆轻一半再沿边浇，春秋冬三季轮番爆花球！",
+        blindBoxTip: "小天竺葵提醒：手别太勤！等手指戳土 3cm 全干、端盆轻一半再浇水，最怕闷热黑杆！",
         eggLines: [
-          "叫我「阳台开花永动机」！春秋多晒、别老浇水，我能一口气开大半年！",
+          "叫我「阳台开花永动机」！春秋多晒、等土下 3cm 全干再浇，我能一口气开大半年！",
           "千万别在 35 度大夏天中午给我浇大水，一焖锅我的枝干就发黑黑腐啦！",
           "顺手把开败残花杆从根部掰掉，我立马蹿出一排新花剑给你看！"
         ],
-        rescue: "茎干发黑发软（黑腐）：立刻剪掉发黑以上健康绿枝，晾干伤口 2 小时插微潮蛭石或珍珠岩里轻松复活！",
+        rescue: "茎干发黑发软（黑腐）：立刻剪掉发黑以上健康绿枝，晾干伤口 2 小时插微润蛭石或珍珠岩里轻松复活！",
         light: { score: 4, short: "春秋冬猛晒 4–6h", sub: "南飘窗封神，盛夏躲毒阳", more: "南窗台或明亮阳台表现极佳；只有夏天 >30°C 时搬阴凉通风处避暑，别烤熟。" },
-        water: { score: 2, short: "宁干勿湿 · 拎轻浇", sub: "忌往绒毛叶喷水，夏天控水", more: "土干透、拎盆明显变轻再沿盆边浇透；夏天高温改在凉爽傍晚沿盆边给少量保命水。" },
-        fert:  { score: 3, short: "春秋冬半月磷钾", sub: "花多多 2 号，夏天 >30°C 停肥", more: "春秋冬每 10–14 天喂一次稀薄磷钾肥；盛夏高温休眠坚决停肥防闷烂根。" },
+        water: { score: 2, short: "戳土 3cm 干再浇", sub: "端盆轻一半再沿边浇，别喷叶", more: "手指戳土 3cm 干松、端起花盆明显轻了一半，再沿盆边慢浇到底孔出水并倒空托盘；夏天高温改傍晚沿盆边只浇 1/3 杯保命水。" },
+        fert:  { score: 3, short: "1g 兑 2 瓶水 / 14天", sub: "春秋冬花多多 2 号，夏 >30°C 停肥", more: "春秋冬每 14 天用 1g 花多多 2 号兑 1000ml 清水（2 瓶矿泉水）浇根；盛夏高温休眠坚决停肥防烂根。" },
         temp:  { min: 12, max: 26, short: "12–26°C · 怕桑拿天", sub: "冬 >5°C 暖窗照开 · 夏要通风", more: "讨厌又热又湿的桑拿天，夏天空调房亮堂窗边或电风扇吹风处最稳。" },
         medium: { formula: "高透气营养土 + 30% 珍珠岩/粗椰壳", ph: "小盆配透气土", detail: "选刚好合脚的小透气盆（青山盆/红陶盆），大盆配黏土是黑腐头号杀手！" },
         pitfalls: [
@@ -3155,9 +3155,9 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       {
         id: "phalaenopsis", serial: "NO.11", name: "蝴蝶兰", alias: "室内赏花王者 · 气生兰", mascot: "orchid",
         difficulty: "室内神花", tags: ["beginner", "indoor"],
-        schedule: { waterWarm: 8, waterCool: 12, waterVerb: "浇水", waterCheck: "看透明杯里的根！绿油油不浇，变灰白干爽再浇", fertWarm: 14, fertCool: 0, fertNote: "开花期零施肥！花全谢后春夏喂极淡兰花肥" },
-        rhyme: ["绝对别用土", "根白再浇水", "放亮堂客厅"],
-        mantra: "室内散射光绝对王者！只认水苔树皮，看根发白再浇，一开就是三个月！",
+        schedule: { waterWarm: 8, waterCool: 12, waterVerb: "浇水", waterCheck: "隔着透明杯看根：翠绿不浇，变灰白发干再沿边慢浇沥干", fertWarm: 14, fertCool: 0, fertNote: "开花期 0 肥！花全谢后春夏 0.5g 兰花肥兑 2 瓶水(1000ml)" },
+        rhyme: ["只用水苔树皮", "根变灰白再浇", "放亮堂客厅"],
+        mantra: "室内柔光王者！只用水苔树皮、绝不用泥土，隔杯看到根变灰白再浇，一开 3 个月！",
         blindBoxTip: "小蝴蝶兰提醒：看看透明杯里的根——翠绿就不渴，变灰白发干再给水！",
         eggLines: [
           "千万别把我种普通泥土里！我天生趴树皮上长大的，埋土三天就憋死！",
@@ -3166,8 +3166,8 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
         ],
         rescue: "花苞没开就发黄干掉（消苞）：多半是冷风直吹或离苹果香蕉太近（释放乙烯催谢），远离风口和果盘即可。",
         light: { score: 2, short: "明亮客厅散射光", sub: "室内天花板，绝对别直晒", more: "放客厅、书桌或东西窗台最好；正午直射太阳一晒，厚叶片秒出黑斑焦洞。" },
-        water: { score: 2, short: "根变灰白再浇水", sub: "约 8–12 天一次，严忌灌叶心", more: "水苔干脆、透明杯里的根从翠绿变灰白再沿边浇透沥干；水滴进叶片正中叶心立刻纸巾吸干！" },
-        fert:  { score: 2, short: "开花期零施肥", sub: "花谢后春夏半月喂极淡兰花肥", more: "盛花期纯清水就能开 3 个月，施肥反易早谢；绝不塞生蛋壳、淘米水防烂根招虫。" },
+        water: { score: 2, short: "根变灰白再浇水", sub: "每 8–12 天沿边浇约 100ml 沥干", more: "手摸水苔发脆、透明杯里的根从翠绿变灰白，沿水苔边缘慢浇约 100–150ml 沥干多余水；水滴进叶片正中叶心立刻纸巾吸干！" },
+        fert:  { score: 2, short: "花期 0 肥 / 0.5g 兑 2 瓶", sub: "花谢后春夏半月喂极淡兰花肥", more: "盛花期纯清水就能开 3 个月，施肥反而加速落花；花谢后春夏每 14 天用 0.5g 兰花肥兑 1000ml 清水浇根。" },
         temp:  { min: 18, max: 28, short: "18–28°C · 室温绝配", sub: "完美适应空调暖气房 · 忌 <12°C", more: "只要避开出风口直吹，室内 20°C 室温它最享受；秋天微凉温差还能促二次抽箭！" },
         medium: { formula: "纯水苔 或 松树皮颗粒（严禁泥土！）", ph: "透气气生根", detail: "买回家的原装透明杯<strong>千万别拆掉换土</strong>，直接连杯套进好看白瓷盆最省心！" },
         pitfalls: [
@@ -3178,24 +3178,24 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       },
       {
         id: "hydrangea", serial: "NO.12", name: "绣球花", alias: "无尽夏 · 油画云朵花球", mascot: "acid",
-        difficulty: "大水喝够", tags: ["beginner", "indoor", "acid"],
-        schedule: { waterWarm: 2, waterCool: 6, waterVerb: "浇水", waterCheck: "大水牛！土表微干或叶子微垂立刻大水浇透", fertWarm: 14, fertCool: 0, fertNote: "春夏半月薄肥；想变梦幻蓝春天喂调蓝剂" },
-        rhyme: ["大水别渴着", "躲正午暴晒", "酸蓝碱粉变"],
-        mantra: "夏天超级能喝水的油画云朵花球！放半阴亮堂窗边，酸蓝碱粉会变色！",
-        blindBoxTip: "小蓝莓提醒：绣球外号「大水牛」，叶子一垂头就快灌顿透水，两小时就支棱！",
+        difficulty: "勤补水", tags: ["beginner", "indoor", "acid"],
+        schedule: { waterWarm: 2, waterCool: 6, waterVerb: "浇水", waterCheck: "摸表土 1cm 干或叶子刚微垂，立刻慢浇到底孔流出水", fertWarm: 14, fertCool: 0, fertNote: "春夏 1g 肥兑 2 瓶水(1000ml)/14天；想变蓝春天加调蓝剂" },
+        rhyme: ["表土1cm干即浇", "躲正午暴晒", "酸蓝碱粉变"],
+        mantra: "油画云朵花球！放半阴亮堂窗边，夏天摸表土 1cm 干就立刻浇到底孔出水！",
+        blindBoxTip: "小蓝莓提醒：绣球超爱喝水，摸到表土 1cm 干或叶子微垂就立刻浇到底孔出水！",
         eggLines: [
           "我会变魔法！春天浇点调蓝剂我开成梦幻天蓝色，不调酸我就开成温柔少女粉！",
-          "大热天突然耷拉叶子别吓哭——我只是太能喝水，灌顿透水两小时满血复活！",
+          "大热天突然耷拉叶子别吓哭——我只是太渴了，浇到底孔出水两小时满血复活！",
           "早晚温柔太阳我最爱，但夏天正午毒太阳别晒我，花球半小时变干脆面！"
         ],
-        rescue: "整盆大垂头耷拉 90% 是渴水了：立刻大水浇透并移到阴凉通风处，2 小时神奇弹回挺括。",
+        rescue: "整盆大垂头耷拉 90% 是渴水了：立刻沿盆边慢浇到底孔大量流出水（约 1 瓶矿泉水）并移阴凉处，2 小时弹回挺括。",
         light: { score: 3, short: "明亮半阴 / 晨光", sub: "东/北阳台绝配，忌正午暴晒", more: "每天 2–3 小时温柔太阳花球又大又鲜艳；盛夏毒太阳直射秒焦边发蔫。" },
-        water: { score: 5, short: "大水牛 · 2天一盯", sub: "土表微干立刻浇透，不泡托盘", more: "叶片大蒸发猛，大热天甚至早晚各浇一次；偶尔忘浇垂头赶紧搬阴凉处浇透即活。" },
-        fert:  { score: 3, short: "春夏半月薄肥", sub: "酸土调蓝剂变蓝，中性土开粉", more: "展叶后每 10–14 天稀薄液肥，花球显色后停肥；选「无尽夏」新老枝都开花最省心。" },
+        water: { score: 5, short: "表土 1cm 干立刻浇", sub: "浇到底孔流出水，5分钟后倒托盘", more: "叶片大耗水极快！摸表土 1cm 变干（夏天可能每天 1 次）就慢浇到盆底孔流出水，5 分钟后倒空托盘；偶尔忘浇垂头赶紧补水即活。" },
+        fert:  { score: 3, short: "1g 兑 2 瓶水 / 14天", sub: "春夏半月一次，酸土加调蓝剂变蓝", more: "展叶后每 14 天用 1g 通用/磷钾肥兑 1000ml 清水（2 瓶矿泉水）浇根，花球显色后停肥；选「无尽夏」新老枝都开花。" },
         temp:  { min: 15, max: 26, short: "15–26°C · 很耐冻", sub: "-5°C 落叶越冬 · 夏怕晒干", more: "冬天光秃秃落叶是在休眠别扔盆，开春从枝条炸出一倍大的云朵花球。" },
         medium: { formula: "疏松保水深盆营养土（泥炭 + 20% 珍珠岩）", ph: "酸蓝 / 碱粉调色", detail: "选深一点的盆多存水；无尽夏花谢剪掉残花球往下两节，秋天还能再开花。" },
         pitfalls: [
-          { bad: "夏天大太阳暴晒还忘浇水", good: "明亮半阴通风处，大热天早晚摸土及时补水" },
+          { bad: "夏天大太阳暴晒还忘浇水", good: "明亮半阴通风处，大热天早晚摸表土及时补水" },
           { bad: "冬天落光叶子当枯死扔掉", good: "绣球冬天自然落叶休眠，留盆少浇开春爆芽" },
           { bad: "老枝品种深秋剃平头修剪", good: "只剪干枯残花球，留住健壮枝条上的冬芽" }
         ]
@@ -3203,23 +3203,23 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       {
         id: "lisianthus", serial: "NO.13", name: "洋桔梗", alias: "无刺玫瑰 · 温柔荷叶边", mascot: "orchid",
         difficulty: "控水要点", tags: ["indoor", "fullsun"],
-        schedule: { waterWarm: 5, waterCool: 8, waterVerb: "浇水", waterCheck: "根细怕湿！土表下 2cm 干爽再贴盆边浇", fertWarm: 14, fertCool: 14, fertNote: "花多多 1/2 号减半兑水；花开盛期停肥" },
-        rhyme: ["多晒才挺拔", "干透沿边浇", "花谢剪短复花"],
-        mantra: "没有刺的温柔玫瑰！晒足太阳花杆直溜，干透沿边浇，切花级颜值！",
-        blindBoxTip: "小蝴蝶兰提醒：洋桔梗特别怕水闷根，摸着土干透再浇，一茬能美开一个月！",
+        schedule: { waterWarm: 5, waterCool: 8, waterVerb: "浇水", waterCheck: "手指戳土 2–3cm 干松不沾泥再贴盆边浇，严禁喷湿花苞", fertWarm: 14, fertCool: 14, fertNote: "0.5g 肥兑 2 瓶水(1000ml)/14天；花朵盛开期停肥" },
+        rhyme: ["每天晒4–6h", "戳土3cm干再浇", "花谢剪短复花"],
+        mantra: "没有刺的温柔玫瑰！每天晒 4–6 小时花杆才直，手指戳土 3cm 干松再贴盆边浇！",
+        blindBoxTip: "小蝴蝶兰提醒：洋桔梗根细怕积水，戳土 3cm 干松再沿盆边浇，一茬美开一个月！",
         eggLines: [
           "大家都夸我是「没有刺的玫瑰」！荷叶边花瓣香槟粉、薄荷绿全都有！",
-          "我的小细根最怕潮湿闷烂，土干爽再顺盆边浇，千万别往花苞上喷水！",
+          "我的小细根最怕潮湿闷烂，戳土 3cm 干了再顺盆边浇，千万别往花苞上喷水！",
           "多晒晒南窗台太阳，我花杆才能站得笔直优雅不东倒西歪哦！"
         ],
         rescue: "底部茎干发黑发软是闷出茎腐了：立刻控水通风，把上面完好花枝剪下插水瓶还能漂亮赏 10 天！",
         light: { score: 4, short: "南窗台多晒 4–6h", sub: "晒足花杆挺拔、花色高级", more: "室内南窗台或全阳阳台最佳，缺光易软弱歪倒；盛夏 >32°C 中午稍遮烈日。" },
-        water: { score: 2, short: "干透贴盆边慢浇", sub: "严忌淋花苞，宁干勿湿", more: "土下 2cm 干爽、拎盆轻了再沿盆边浇透倒光托盘水；花瓣沾水易灰霉烂苞。" },
-        fert:  { score: 3, short: "半月减半淡肥", sub: "花多多交替喂，盛花停肥", more: "生长期每两周减半浓度水溶肥，花朵盛开后停肥单茬可优雅赏 3–4 周。" },
+        water: { score: 2, short: "戳土 3cm 干再浇", sub: "贴盆边浇到底孔出水，禁喷花苞", more: "手指戳土 2–3cm 干松不沾泥、端盆变轻后，贴盆边慢浇到底孔出水并立刻倒空托盘；花瓣沾水极易灰霉烂苞。" },
+        fert:  { score: 3, short: "0.5g 兑 2 瓶水 / 14天", sub: "花多多 1/2 号交替，盛花停肥", more: "生长期每 14 天用 0.5g 水溶肥兑 1000ml 清水（2 瓶矿泉水）浇根，花朵盛开后停肥可赏 3–4 周。" },
         temp:  { min: 15, max: 25, short: "15–25°C · 怕闷热", sub: "冬 >5°C 入室 · 常开窗通风", more: "春秋窗台和通风空调房最美；夏天 >30°C 易莲座化不开花，搬凉爽通风处度夏。" },
-        medium: { formula: "高透气营养土 + 30% 珍珠岩/蛭石", ph: "透气防茎腐", detail: "一茬花谢后留基部 2–3 对健壮绿叶剪短补薄肥，两月后再抽新花枝。" },
+        medium: { formula: "高透气营养土 + 30% 珍珠岩/蛭石", ph: "透气防茎腐", detail: "一茬花谢后留基部 2–3 对健壮绿叶剪短补一次稀肥，两月后再抽新花枝。" },
         pitfalls: [
-          { bad: "天天浇水让盆土一直湿漉漉", good: "干透再沿盆边浇透，保持土壤蓬松不沤根" },
+          { bad: "天天浇水让盆土一直湿漉漉", good: "等土下 3cm 全干再贴盆边浇到底孔出水" },
           { bad: "往重瓣花苞和叶面喷水", good: "洋桔梗讨厌沾水，喷水极易灰霉烂花苞" },
           { bad: "放室内暗客厅不见太阳", good: "放亮堂南/东窗台，花杆挺拔花色柔美" }
         ]
@@ -3227,43 +3227,43 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       {
         id: "rieger-begonia", serial: "NO.14", name: "丽格海棠", alias: "室内玫瑰海棠 · 柔光玫瑰", mascot: "orchid",
         difficulty: "室内散光王", tags: ["indoor"],
-        schedule: { waterWarm: 5, waterCool: 8, waterVerb: "浇水", waterCheck: "土干透、拎盆轻再沿盆边慢浇，严禁叶面喷水！", fertWarm: 14, fertCool: 0, fertNote: "满苞花期停肥！花后半月极淡肥；夏 >28°C 停肥" },
-        rhyme: ["室内柔光开", "千万别晒爆", "干透沿边浇"],
-        mantra: "长得像重瓣小玫瑰，却专爱室内柔光窗台！没大太阳也能开满一盆玫瑰！",
+        schedule: { waterWarm: 5, waterCool: 8, waterVerb: "浇水", waterCheck: "手指戳土 3cm 全干、端盆轻一半再沿边慢浇，严禁喷叶！", fertWarm: 14, fertCool: 0, fertNote: "满苞花期 0 肥！花谢后 0.5g 肥兑 2 瓶水；夏 >28°C 停肥" },
+        rhyme: ["室内柔光开", "严禁叶片喷水", "戳土3cm干再浇"],
+        mantra: "长得像重瓣小玫瑰，却专爱室内柔光窗台！戳土 3cm 干了再沿盆边浇，绝对别喷叶！",
         blindBoxTip: "小蝴蝶兰提醒：没大阳台却超爱玫瑰花型？养丽格海棠，东/北窗台就能开爆！",
         eggLines: [
           "家里没有南阳台养不好月季？选我呀！长着玫瑰脸却专爱室内柔光窗台！",
           "千万别给我当头淋水喷雾、也别晒暴太阳——肉肉茎干一潮湿就黑腐！",
-          "放明亮客厅桌边或东窗台，土干沿边给点水，一茬花陪你开两三个月！"
+          "放明亮客厅桌边或东窗台，戳土 3cm 干再沿边浇水，一茬花陪你开两三个月！"
         ],
         rescue: "茎干发软发黑掉花是水多闷热：立刻剪掉烂枝、停水放风扇旁吹干土面，彻底禁止喷水。",
         light: { score: 2, short: "室内东/北窗柔光", sub: "玫瑰平替！严忌大太阳暴晒", more: "没大阳台的室内也能开爆重瓣玫瑰花型；冬天可隔窗晒 2 小时早阳，春夏秋全程柔光。" },
-        water: { score: 2, short: "干透沿盆边慢浇", sub: "严忌叶面喷水！倒光托盘水", more: "戳土 2–3cm 发干、盆轻了再沿盆边浇透或短暂浸盆，水珠留叶上几小时就起黑斑。" },
-        fert:  { score: 2, short: "盛花期零施肥", sub: "花后半月极淡肥，夏天停肥", more: "刚买回来的盛花期只浇清水最稳；花谢长新枝后再每两周喂减半稀释液肥。" },
+        water: { score: 2, short: "戳土 3cm 干再浇", sub: "严禁喷叶！浇到底孔出水即倒托盘", more: "手指戳土 3cm 干松、端盆轻一半，再沿盆边慢浇到底孔出水（或托盘坐水 5 分钟吸饱后倒光），水珠留叶上几小时就起黑斑。" },
+        fert:  { score: 2, short: "花期 0 肥 / 0.5g 兑 2 瓶", sub: "花谢长新枝后再每 14 天喂稀肥", more: "刚买回来的盛花期只浇清水最稳；花谢长新枝后每 14 天用 0.5g 通用肥兑 1000ml 清水浇根，夏天 >28°C 停肥。" },
         temp:  { min: 15, max: 22, short: "15–22°C · 爱空调房", sub: "冬 >10°C · 夏 >28°C 空调避暑", more: "秋冬季室内 18°C 室温狂开几个月，夏天吹空调散射光处是它的续命天堂。" },
         medium: { formula: "极疏松泥炭 + 30% 珍珠岩", ph: "小盆浅种干得快", detail: "满苞期<strong>别换大盆</strong>！开败残花连小梗顺手摘掉，防掉大叶上发霉。" },
         pitfalls: [
           { bad: "往厚叶子和玫瑰花朵喷水", good: "彻底禁止叶面喷水，保持茎叶干爽通风" },
           { bad: "拿去南阳台当月季猛暴晒", good: "放室内明亮散射光窗边就能开爆" },
-          { bad: "土还潮就天天浇水闷根", good: "宁干勿湿！拎盆变轻再沿边慢浇透" }
+          { bad: "土还潮就天天浇水闷根", good: "等土下 3cm 全干、端盆轻一半再沿边慢浇" }
         ]
       },
       {
         id: "marguerite", serial: "NO.15", name: "玛格丽特", alias: "木春菊 · 40cm 爆花球", mascot: "geranium",
         difficulty: "闭眼养", tags: ["beginner", "fullsun"],
-        schedule: { waterWarm: 2, waterCool: 5, waterVerb: "浇水", waterCheck: "爆花时很能喝！土表发白、拎盆轻立刻浇透", fertWarm: 10, fertCool: 14, fertNote: "春秋每 10 天花多多 1/2 号；盛夏 >32°C 停肥" },
-        rhyme: ["晒足大太阳", "勤掐芽变圆", "大水加薄肥"],
-        mantra: "菊花系爆花神花！小苗勤掐顶芽、晒足太阳喝饱水，两月爆成大花球！",
+        schedule: { waterWarm: 2, waterCool: 5, waterVerb: "浇水", waterCheck: "爆花期摸表土 1cm 干了就浇到底孔出水，倒掉托盘水", fertWarm: 10, fertCool: 14, fertNote: "春秋 1g 花多多 1/2 号兑 2 瓶水(1000ml)/10天；夏 >32°C 停肥" },
+        rhyme: ["每天晒≥6h", "小苗勤掐顶芽", "表土1cm干即浇"],
+        mantra: "菊花系爆花神花！小苗勤掐顶芽、晒足 6 小时，摸表土 1cm 干了就浇到底孔出水！",
         blindBoxTip: "小天竺葵提醒：小苗期舍得掐掉顶上小嫩芽（打顶），很快长成 360° 大圆球！",
         eggLines: [
           "想要阳台炸出奶油白大花球？春天买我小苗勤掐顶芽，两个月直接封神！",
-          "我很能喝水哦！晴天摸着土表发白、盆变轻了赶紧大水浇透，别晒垂头！",
+          "我很能喝水哦！晴天摸到表土 1cm 变干就赶紧浇到底孔出水，别晒垂头！",
           "夏天超过 32 度我就犯困怕热，剪短 1/3 搬阴凉吹风睡个觉，秋天又爆花！"
         ],
-        rescue: "枝条突然蔫垂发软多是晒渴了：搬阴凉处浇透水 1 小时弹回；入夏闷黑赶紧掐嫩枝插土 10 天生根备份。",
+        rescue: "枝条突然蔫垂发软多是晒渴了：搬阴凉处慢浇到底孔出水，1 小时弹回；入夏闷黑赶紧掐嫩枝插土 10 天生根备份。",
         light: { score: 5, short: "春秋冬全日晒 ≥6h", sub: "每周转半圈，360° 圆滚滚", more: "南阳台/窗外花架猛晒最壮观；盛夏 >32°C 搬明亮半阴通风处避暑。" },
-        water: { score: 4, short: "花期 2–3 天浇透", sub: "土表发白拎轻就大水浇透", more: "爆花期枝叶密耗水快，晴天隔 1–2 天摸土；盛夏休眠期改等干透再沿边浇。" },
-        fert:  { score: 4, short: "春秋每 10 天薄肥", sub: "长苗 1 号 · 爆花换 2 号磷钾", more: "给点阳光薄肥就灿烂，一次能同时开上百朵雏菊；盛夏高温停肥。" },
+        water: { score: 4, short: "表土 1cm 干即浇", sub: "浇到底孔漏水，盛夏改 3cm 干再浇", more: "爆花期枝叶密耗水快，摸表土 1cm 干了就沿边慢浇到底孔渗水（约 300ml）并倒空托盘；盛夏休眠改戳土 3cm 干再少浇。" },
+        fert:  { score: 4, short: "1g 兑 2 瓶水 / 10天", sub: "长苗 1 号 · 爆花换 2 号磷钾", more: "春秋每 10 天用 1g 花多多 1/2 号兑 1000ml 清水（2 瓶矿泉水）浇根，一次开上百朵；盛夏 >32°C 停肥。" },
         temp:  { min: 12, max: 25, short: "12–25°C · 春秋封神", sub: "冬 >2°C 入室 · 夏 >32°C 轻剪避暑", more: "入夏前把整株剪短 1/3 留透气空隙，放阴凉通风控水度夏最轻松。" },
         medium: { formula: "疏松透气通用营养土 + 20% 珍珠岩", ph: "根系长得飞快", detail: "<strong>爆球秘籍：小苗多打顶！</strong>每长 4–5 对叶就掐掉顶芽，反复 2–3 轮长成小半球再一起开花！" },
         pitfalls: [
@@ -3305,22 +3305,22 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
     const CUSTOM_PRESETS = {
       balanced: {
         label: "常规开花 / 观叶型",
-        schedule: { waterWarm: 4, waterCool: 7, waterVerb: "浇水", waterCheck: "土表发白、拎盆变轻再沿盆边浇透", fertWarm: 14, fertCool: 0, fertNote: "春夏生长期半月薄肥；秋冬休眠停肥" },
+        schedule: { waterWarm: 4, waterCool: 7, waterVerb: "浇水", waterCheck: "手指戳土 2cm 干松不沾泥，再沿盆边浇到底孔出水并倒空托盘", fertWarm: 14, fertCool: 0, fertNote: "春夏 1g 水溶肥兑 2 瓶水(1000ml)/14天；秋冬休眠停肥" },
         bounds:   { warm: [2, 6], cool: [5, 11], fertWarm: [10, 21], fertCool: null, tooShort: "浇水过勤容易盆土闷湿烂根", tooLong: "间隔过长容易缺水垂头黄叶", fertLock: "秋冬低温建议停肥，防止烧根" }
       },
       thirsty: {
-        label: "喜水大水牛型",
-        schedule: { waterWarm: 2, waterCool: 5, waterVerb: "浇水", waterCheck: "表土微干或叶片刚微垂立刻大水浇透", fertWarm: 14, fertCool: 0, fertNote: "春夏生长期半月薄肥；秋冬停肥" },
+        label: "需水频繁型（表土 1cm 干就浇）",
+        schedule: { waterWarm: 2, waterCool: 5, waterVerb: "浇水", waterCheck: "摸表土 1cm 干了或叶片刚微垂，立刻慢浇到底孔流出水", fertWarm: 14, fertCool: 0, fertNote: "春夏 1g 水溶肥兑 2 瓶水(1000ml)/14天；秋冬停肥" },
         bounds:   { warm: [1, 4], cool: [3, 8], fertWarm: [10, 21], fertCool: null, tooShort: "盆土积水不排也会闷伤根系", tooLong: "喜水植物超期不浇极易干枯萎蔫", fertLock: "秋冬低温建议停肥，防止烧根" }
       },
       drought: {
         label: "耐旱控水型",
-        schedule: { waterWarm: 8, waterCool: 14, waterVerb: "浇水", waterCheck: "宁干勿湿！等盆土彻底干透、盆身轻飘飘再浇", fertWarm: 21, fertCool: 0, fertNote: "耐旱植物吃肥极少，春夏偶尔极淡肥即可" },
+        schedule: { waterWarm: 8, waterCool: 14, waterVerb: "浇水", waterCheck: "整盆土全干、端起花盆轻一半，再沿盆边浇到底孔出水", fertWarm: 21, fertCool: 0, fertNote: "耐旱植物极少施肥，春夏每 3 周 0.5g 肥兑 2 瓶水即可" },
         bounds:   { warm: [5, 12], cool: [10, 21], fertWarm: [14, 30], fertCool: null, tooShort: "耐旱植物浇太勤极易黑腐烂根", tooLong: "虽耐旱但过久不浇会干瘪掉叶", fertLock: "耐旱植物秋冬停肥，防烧伤肉质根" }
       },
       hydro: {
         label: "纯水培换水型",
-        schedule: { waterWarm: 4, waterCool: 5, waterVerb: "换清水", waterCheck: "水微浑立刻换晾过清水，水位只泡根部不淹茎心", fertWarm: 0, fertCool: 0, fertNote: "水培清水养护为主，滴几滴观叶营养液即可" },
+        schedule: { waterWarm: 4, waterCool: 5, waterVerb: "换清水", waterCheck: "水微浑立刻换晾过 1 天的清水，水位只泡根部 2/3 不淹茎心", fertWarm: 0, fertCool: 0, fertNote: "纯清水养护为主，可按说明滴 2–3 滴水培营养液" },
         bounds:   { warm: [3, 7], cool: [3, 8], fertWarm: null, fertCool: null, tooShort: "换水太频繁会惊动水生白根", tooLong: "超过 7–8 天不换水容易发浑臭根", fertLock: "水培类型默认免施肥提醒，清水更稳" }
       }
     };
@@ -3422,14 +3422,14 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       "jasmine":        { warm: [1, 4],  cool: [4, 10],  fertWarm: [7, 14],  fertCool: null,     tooShort: "长期积水会导致茉莉黄叶闷根",             tooLong: "春夏暴晒期缺水极易萎蔫掉蕾",               fertLock: "茉莉冬季低温停长，施肥易烧根，本季锁定停肥" },
       "portulaca":      { warm: [4, 10], cool: [7, 15],  fertWarm: [14, 30], fertCool: null,     tooShort: "死不了属多肉质茎，浇太勤极易烂根黑杆",   tooLong: "虽耐旱但超期太久会枯叶休眠",               fertLock: "死不了冬季停长，本季锁定停肥" },
       "tulip-hydro":    { warm: [3, 7],  cool: [3, 7],   fertWarm: null,     fertCool: null,     tooShort: "天天换水易惊动白根，3 天以上换一次即可", tooLong: "超过 7 天不换水容易发浑发臭烂球",          fertLock: "水培种球自带全套营养，纯清水即可，严禁施肥" },
-      "lily-of-valley": { warm: [2, 6],  cool: [5, 11],  fertWarm: [10, 21], fertCool: null,     tooShort: "铃兰喜微潮但忌积水烂芽",                 tooLong: "盆土长期干透容易叶尖焦枯",                 fertLock: "铃兰秋冬低温休眠，本季锁定停肥" },
+      "lily-of-valley": { warm: [2, 6],  cool: [5, 11],  fertWarm: [10, 21], fertCool: null,     tooShort: "铃兰盆土长期积水会烂芽",                 tooLong: "盆土长期干硬容易叶尖焦枯",                 fertLock: "铃兰秋冬低温休眠，本季锁定停肥" },
       "garden-mum":     { warm: [2, 5],  cool: [4, 9],   fertWarm: [7, 15],  fertCool: [10, 21], tooShort: "盆土总潮湿易引发根腐与白粉病",           tooLong: "洋菊需水量较大，久旱会整盆垂头",           fertLock: "盛花期建议暂缓施肥" },
-      "azalea":         { warm: [2, 5],  cool: [3, 8],   fertWarm: [14, 30], fertCool: null,     tooShort: "杜鹃毛细根极怕积水窒息",                 tooLong: "松针土彻底干透极难吸水，会掉叶落蕾",       fertLock: "杜鹃秋冬花期/低温严格停肥，防落蕾烧根" },
+      "azalea":         { warm: [2, 5],  cool: [3, 8],   fertWarm: [14, 30], fertCool: null,     tooShort: "杜鹃毛细根极怕积水窒息",                 tooLong: "松针土彻底干硬后极难吸水，会掉叶落蕾",     fertLock: "杜鹃秋冬花期/低温严格停肥，防落蕾烧根" },
       "geranium":       { warm: [3, 8],  cool: [6, 12],  fertWarm: [10, 21], fertCool: [10, 21], tooShort: "天竺葵肉质茎浇太勤最容易黑腐烂杆",       tooLong: "过久不浇会导致老叶发黄停花",               fertLock: "盛夏高温超过 30°C 建议停肥" },
       "phalaenopsis":   { warm: [6, 12], cool: [9, 18],  fertWarm: [10, 21], fertCool: null,     tooShort: "蝴蝶兰水苔未干就浇极易闷烂肉质气生根",   tooLong: "超过安全上限气生根会干瘪发皱",             fertLock: "蝴蝶兰秋冬花期零施肥，施肥反而加速落花" },
-      "hydrangea":      { warm: [1, 3],  cool: [4, 9],   fertWarm: [10, 21], fertCool: null,     tooShort: "盆土不排水积水会闷根",                   tooLong: "绣球是大水牛，超期不浇会迅速垂头焦球",     fertLock: "绣球冬季落叶休眠，本季锁定停肥" },
+      "hydrangea":      { warm: [1, 3],  cool: [4, 9],   fertWarm: [10, 21], fertCool: null,     tooShort: "盆土不排水积水会闷根",                   tooLong: "绣球蒸发极快，超期不浇会迅速垂头焦球",     fertLock: "绣球冬季落叶休眠，本季锁定停肥" },
       "lisianthus":     { warm: [3, 7],  cool: [6, 12],  fertWarm: [10, 21], fertCool: [10, 21], tooShort: "洋桔梗须根极怕湿闷烂根",                 tooLong: "过干容易导致细软花杆倒伏",                 fertLock: "盛花期建议暂缓施肥" },
-      "rieger-begonia": { warm: [3, 8],  cool: [6, 12],  fertWarm: [10, 21], fertCool: null,     tooShort: "丽格海棠肉质茎浇太勤极易茎基黑腐",       tooLong: "长期干透会导致花苞干枯掉落",               fertLock: "丽格海棠花期与低温建议停肥防烂根" },
+      "rieger-begonia": { warm: [3, 8],  cool: [6, 12],  fertWarm: [10, 21], fertCool: null,     tooShort: "丽格海棠肉质茎浇太勤极易茎基黑腐",       tooLong: "长期断水会导致花苞干枯掉落",               fertLock: "丽格海棠花期与低温建议停肥防烂根" },
       "marguerite":     { warm: [1, 4],  cool: [3, 8],   fertWarm: [7, 14],  fertCool: [10, 21], tooShort: "长期积水易黑根闷死",                     tooLong: "玛格丽特爆花期很能喝，久不浇秒垂头",       fertLock: "盛夏高温超过 32°C 建议停肥" }
     };
 
@@ -3739,7 +3739,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       const days = getEffectiveFertDays(f, rec);
       rec.lastFertAt = Date.now();
       rec.nextFertAt = days > 0 ? startOfDay() + days * DAY_MS : null;
-      rec.logs.unshift({ type: "fert", text: days > 0 ? `完成施肥（下次 ${days} 天后）` : "记录一次薄肥", at: Date.now() });
+      rec.logs.unshift({ type: "fert", text: days > 0 ? `完成施肥（下次 ${days} 天后）` : "记录一次兑水肥", at: Date.now() });
       rec.logs = rec.logs.slice(0, 30);
       saveShelf();
       showToast(`已记录「${f.name}」今天施肥`);
@@ -3877,7 +3877,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
             `DESCRIPTION:${f.schedule.fertNote}`,
             `RRULE:FREQ=DAILY;INTERVAL=${fDays};COUNT=15`,
             "BEGIN:VALARM", "TRIGGER:-PT0M", "ACTION:DISPLAY",
-            `DESCRIPTION:记得给「${f.name}${spotTag}」喂一次薄肥哦`,
+            `DESCRIPTION:记得给「${f.name}${spotTag}」按说明兑水施一次肥哦`,
             "END:VALARM", "END:VEVENT"
           ].join("\r\n"));
         }
@@ -4377,21 +4377,21 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 
     /* ================= MINIMALIST BOTANICAL INFOGRAPHIC RENDERERS ================= */
     const PLANT_VISUALS = {
-      "mini-rose":      { lightZone: "direct",   lightCap: "紧贴南窗直射", waterMode: "mid-dry",       waterCap: "土表发白再浇", cold: "<5°搬屋",     heat: ">32°遮阴", year: "DDGBBBGGBBBD", mix: [["营养土/泥炭", 70, "#141618"], ["珍珠岩/颗粒", 30, "#8FE0F5"]], ph: [6.0, 6.8, "弱酸中性"] },
-      "ranunculus":     { lightZone: "indirect", lightCap: "凉爽亮窗柔光", waterMode: "mid-dry",       waterCap: "戳土 2cm 干",  cold: "<0°进屋",     heat: ">25°休眠", year: "GGBBBDDDDGGG", mix: [["疏松泥炭", 70, "#141618"], ["珍珠岩", 30, "#8FE0F5"]], ph: [6.0, 7.0, "中性透气"] },
-      "blueberry":      { lightZone: "direct",   lightCap: "全阳直晒增甜", waterMode: "shallow-moist", waterCap: "表土微干即浇", cold: "需低温休眠",   heat: ">35°遮阴", year: "DDGBGBBGGGDD", mix: [["酸性泥炭/松针", 70, "#141618"], ["树皮/珍珠岩", 30, "#20B5DC"]], ph: [4.5, 5.5, "强酸专用"] },
-      "jasmine":        { lightZone: "direct",   lightCap: "大太阳猛晒",   waterMode: "shallow-moist", waterCap: "发白即大水",   cold: "<10°搬屋",    heat: "耐热不怕晒", year: "DDGGBBBBBBGD", mix: [["弱酸营养土", 75, "#141618"], ["粗砂/珍珠岩", 25, "#8FE0F5"]], ph: [5.5, 6.5, "微酸性"] },
-      "portulaca":      { lightZone: "direct",   lightCap: "正午暴晒 C 位", waterMode: "deep-dry",      waterCap: "干透拎轻浇",   cold: "<10°搬屋",    heat: "越晒越爆", year: "DDDGBBBBBBDD", mix: [["通用营养土", 65, "#141618"], ["粗砂/珍珠岩", 35, "#8FE0F5"]], ph: [6.0, 7.2, "耐贫瘠"] },
-      "tulip-hydro":    { lightZone: "indirect", lightCap: "先暗后亮柔光", waterMode: "hydro-bulb",    waterCap: "球悬空只沾根", cold: "越凉花越久",   heat: ">22°易消苞", year: "BBBBDDDDDDGG", mix: [["清澈静置水（纯水培免土）", 100, "#8FE0F5"]], ph: null },
-      "lily-of-valley": { lightZone: "shade",    lightCap: "北/东窗阴凉",  waterMode: "shallow-moist", waterCap: "微潮不积水",   cold: "极耐寒 -15°", heat: ">28°早休眠", year: "DDGBBGGGGDDD", mix: [["腐叶土/泥炭", 80, "#141618"], ["珍珠岩", 20, "#8FE0F5"]], ph: [5.8, 6.8, "林下微酸"], soilTip: "bulb-tip" },
-      "garden-mum":     { lightZone: "direct",   lightCap: "南阳台直射",   waterMode: "mid-dry",       waterCap: "贴盆边浇透",   cold: "地下根耐寒",   heat: ">32°略遮", year: "DDGBBGGGBBBD", mix: [["通用营养土", 75, "#141618"], ["珍珠岩", 25, "#8FE0F5"]], ph: [6.0, 7.0, "排水快"] },
-      "azalea":         { lightZone: "indirect", lightCap: "东/北窗柔光",  waterMode: "shallow-moist", waterCap: "慢浇+喷空气",  cold: "<5°搬屋",     heat: ">28°避暑", year: "BBBBBGGDGGGB", mix: [["腐熟松针土", 50, "#141618"], ["酸泥炭", 30, "#4B5560"], ["珍珠岩", 20, "#20B5DC"]], ph: [4.5, 5.5, "强酸松针"] },
-      "geranium":       { lightZone: "direct",   lightCap: "春秋南窗猛晒", waterMode: "mid-dry",       waterCap: "拎轻沿边浇",   cold: "<5°搬屋",     heat: ">30°阴凉", year: "BBBBBGDDGBBB", mix: [["透气营养土", 70, "#141618"], ["珍珠岩/椰壳", 30, "#8FE0F5"]], ph: [6.0, 7.0, "小盆透气"] },
-      "phalaenopsis":   { lightZone: "indirect", lightCap: "室内客厅柔光", waterMode: "orchid-roots",  waterCap: "根变灰白再浇", cold: "<12°保温",    heat: ">30°通风", year: "BBBBGGGGGGGB", mix: [["水苔或松树皮（严禁泥土）", 100, "#20B5DC"]], ph: null },
-      "hydrangea":      { lightZone: "indirect", lightCap: "早晚光/半阴",  waterMode: "shallow-moist", waterCap: "微干即大水",   cold: "冬休眠落叶",   heat: "躲正午毒阳", year: "DDGGBBBGGGDD", mix: [["泥炭/通用土", 70, "#141618"], ["珍珠岩", 30, "#20B5DC"]], ph: [5.0, 6.8, "酸蓝碱粉"] },
-      "lisianthus":     { lightZone: "direct",   lightCap: "南窗台多晒",   waterMode: "mid-dry",       waterCap: "戳土 2cm 干",  cold: "<5°搬屋",     heat: ">30°通风", year: "GGGBBBGGBBGG", mix: [["透气营养土", 70, "#141618"], ["珍珠岩/蛭石", 30, "#8FE0F5"]], ph: [6.2, 7.0, "中性偏微碱"] },
-      "rieger-begonia": { lightZone: "indirect", lightCap: "室内东/北窗",  waterMode: "mid-dry",       waterCap: "沿边浇禁喷叶", cold: "<10°搬屋",    heat: ">28°吹空调", year: "BBBBGGDDGBBB", mix: [["疏松泥炭", 70, "#141618"], ["珍珠岩", 30, "#8FE0F5"]], ph: [5.8, 6.5, "透气防黑腐"] },
-      "marguerite":     { lightZone: "direct",   lightCap: "南阳台全日晒", waterMode: "shallow-moist", waterCap: "花期勤浇透",   cold: "<2°搬屋",     heat: ">32°轻剪避暑", year: "GBBBBGDDGBBB", mix: [["通用营养土", 80, "#141618"], ["珍珠岩", 20, "#8FE0F5"]], ph: [6.0, 7.0, "疏松通用"] }
+      "mini-rose":      { lightZone: "direct",   lightCap: "紧贴南窗直射", waterMode: "mid-dry",       waterCap: "戳土 2cm 干再浇", cold: "<5°搬屋",     heat: ">32°遮阴", year: "DDGBBBGGBBBD", mix: [["营养土/泥炭", 70, "#141618"], ["珍珠岩/颗粒", 30, "#8FE0F5"]], ph: [6.0, 6.8, "弱酸中性"] },
+      "ranunculus":     { lightZone: "indirect", lightCap: "凉爽亮窗柔光", waterMode: "mid-dry",       waterCap: "戳土 3cm 干再浇", cold: "<0°进屋",     heat: ">25°休眠", year: "GGBBBDDDDGGG", mix: [["疏松泥炭", 70, "#141618"], ["珍珠岩", 30, "#8FE0F5"]], ph: [6.0, 7.0, "中性透气"] },
+      "blueberry":      { lightZone: "direct",   lightCap: "全阳直晒增甜", waterMode: "shallow-moist", waterCap: "表土 1cm 干即浇", cold: "需低温休眠",   heat: ">35°遮阴", year: "DDGBGBBGGGDD", mix: [["酸性泥炭/松针", 70, "#141618"], ["树皮/珍珠岩", 30, "#20B5DC"]], ph: [4.5, 5.5, "强酸专用"] },
+      "jasmine":        { lightZone: "direct",   lightCap: "大太阳猛晒",   waterMode: "shallow-moist", waterCap: "表土 1cm 干即浇", cold: "<10°搬屋",    heat: "耐热不怕晒", year: "DDGGBBBBBBGD", mix: [["弱酸营养土", 75, "#141618"], ["粗砂/珍珠岩", 25, "#8FE0F5"]], ph: [5.5, 6.5, "微酸性"] },
+      "portulaca":      { lightZone: "direct",   lightCap: "正午暴晒 C 位", waterMode: "deep-dry",      waterCap: "整盆干轻再浇",   cold: "<10°搬屋",    heat: "越晒越爆", year: "DDDGBBBBBBDD", mix: [["通用营养土", 65, "#141618"], ["粗砂/珍珠岩", 35, "#8FE0F5"]], ph: [6.0, 7.2, "耐贫瘠"] },
+      "tulip-hydro":    { lightZone: "indirect", lightCap: "先暗后亮柔光", waterMode: "hydro-bulb",    waterCap: "球悬空 2mm 泡根", cold: "越凉花越久",   heat: ">22°易消苞", year: "BBBBDDDDDDGG", mix: [["清澈静置水（纯水培免土）", 100, "#8FE0F5"]], ph: null },
+      "lily-of-valley": { lightZone: "shade",    lightCap: "北/东窗阴凉",  waterMode: "shallow-moist", waterCap: "表土 1cm 干即浇", cold: "极耐寒 -15°", heat: ">28°早休眠", year: "DDGBBGGGGDDD", mix: [["腐叶土/泥炭", 80, "#141618"], ["珍珠岩", 20, "#8FE0F5"]], ph: [5.8, 6.8, "林下微酸"], soilTip: "bulb-tip" },
+      "garden-mum":     { lightZone: "direct",   lightCap: "南阳台直射",   waterMode: "mid-dry",       waterCap: "戳土 2cm 贴边浇", cold: "地下根耐寒",   heat: ">32°略遮", year: "DDGBBGGGBBBD", mix: [["通用营养土", 75, "#141618"], ["珍珠岩", 25, "#8FE0F5"]], ph: [6.0, 7.0, "排水快"] },
+      "azalea":         { lightZone: "indirect", lightCap: "东/北窗柔光",  waterMode: "shallow-moist", waterCap: "表土 1cm 干慢浇", cold: "<5°搬屋",     heat: ">28°避暑", year: "BBBBBGGDGGGB", mix: [["腐熟松针土", 50, "#141618"], ["酸泥炭", 30, "#4B5560"], ["珍珠岩", 20, "#20B5DC"]], ph: [4.5, 5.5, "强酸松针"] },
+      "geranium":       { lightZone: "direct",   lightCap: "春秋南窗猛晒", waterMode: "mid-dry",       waterCap: "戳土 3cm 干再浇", cold: "<5°搬屋",     heat: ">30°阴凉", year: "BBBBBGDDGBBB", mix: [["透气营养土", 70, "#141618"], ["珍珠岩/椰壳", 30, "#8FE0F5"]], ph: [6.0, 7.0, "小盆透气"] },
+      "phalaenopsis":   { lightZone: "indirect", lightCap: "室内客厅柔光", waterMode: "orchid-roots",  waterCap: "根变灰白再浇",   cold: "<12°保温",    heat: ">30°通风", year: "BBBBGGGGGGGB", mix: [["水苔或松树皮（严禁泥土）", 100, "#20B5DC"]], ph: null },
+      "hydrangea":      { lightZone: "indirect", lightCap: "早晚光/半阴",  waterMode: "shallow-moist", waterCap: "表土 1cm 干即浇", cold: "冬休眠落叶",   heat: "躲正午毒阳", year: "DDGGBBBGGGDD", mix: [["泥炭/通用土", 70, "#141618"], ["珍珠岩", 30, "#20B5DC"]], ph: [5.0, 6.8, "酸蓝碱粉"] },
+      "lisianthus":     { lightZone: "direct",   lightCap: "南窗台多晒",   waterMode: "mid-dry",       waterCap: "戳土 3cm 干再浇", cold: "<5°搬屋",     heat: ">30°通风", year: "GGGBBBGGBBGG", mix: [["透气营养土", 70, "#141618"], ["珍珠岩/蛭石", 30, "#8FE0F5"]], ph: [6.2, 7.0, "中性偏微碱"] },
+      "rieger-begonia": { lightZone: "indirect", lightCap: "室内东/北窗",  waterMode: "mid-dry",       waterCap: "戳土 3cm 禁喷叶", cold: "<10°搬屋",    heat: ">28°吹空调", year: "BBBBGGDDGBBB", mix: [["疏松泥炭", 70, "#141618"], ["珍珠岩", 30, "#8FE0F5"]], ph: [5.8, 6.5, "透气防黑腐"] },
+      "marguerite":     { lightZone: "direct",   lightCap: "南阳台全日晒", waterMode: "shallow-moist", waterCap: "表土 1cm 干即浇", cold: "<2°搬屋",     heat: ">32°轻剪避暑", year: "GBBBBGDDGBBB", mix: [["通用营养土", 80, "#141618"], ["珍珠岩", 20, "#8FE0F5"]], ph: [6.0, 7.0, "疏松通用"] }
     };
 
     /* Interpolates cool icy-cyan (0°C) -> sky-cyan (18°C) -> warm sunlit apricot (36°C) like Apple Weather */
@@ -4411,9 +4411,9 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 
     function renderSemMeter(score, kind) {
       const labels = {
-        sun:   ["", "极耐阴", "柔光佳", "喜明亮", "喜直晒", "爱暴晒"],
-        water: ["", "极耐旱", "宁干勿湿", "干透浇", "喜微潮", "大水牛"],
-        fert:  ["", "免肥/极少", "少薄肥", "均衡肥", "喜薄肥", "大肥党"]
+        sun:   ["", "无直射光", "柔光1-2h", "柔光3-4h", "直晒4-6h", "直晒≥6h"],
+        water: ["", "全盆干再浇", "戳土3cm干", "戳土2cm干", "表土1cm干", "表土刚干浇"],
+        fert:  ["", "免肥/极少", "0.5g兑2瓶", "半月稀肥", "10天兑水肥", "每周兑水肥"]
       };
       const cls = kind === "sun" ? "on-sun" : kind === "water" ? "on-water" : "on-fert";
       const tCls = kind === "sun" ? "t-sun" : kind === "water" ? "t-water" : "t-fert";
@@ -4477,7 +4477,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       } else {
         const dryH = v.waterMode === "shallow-moist" ? 7 : v.waterMode === "mid-dry" ? 15 : 23;
         const lineY = 10 + dryH;
-        const depthTxt = v.waterMode === "shallow-moist" ? "表土干" : v.waterMode === "mid-dry" ? "干2cm" : "全干透";
+        const depthTxt = v.waterMode === "shallow-moist" ? "干1cm" : v.waterMode === "mid-dry" ? "干2-3cm" : "全盆干";
         svg = `
           <svg class="viz-svg" viewBox="0 0 148 44" aria-hidden="true">
             <defs><clipPath id="pot-soil-${f.id}"><path d="M44 10 h44 l-5 29 h-34 z"/></clipPath></defs>
@@ -4511,7 +4511,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
           <div class="fert-weeks">
             ${[1, 2, 3, 4].map(w => `<span class="fw-wk ${activeWks.includes(w) ? "feed" : ""}">W${w}${activeWks.includes(w) ? "·肥" : ""}</span>`).join("")}
           </div>
-          <div class="viz-cap-row"><span>每月频率</span><span class="viz-cap-hi" style="color:var(--sem-fert-ink);">约每 ${fDays} 天薄肥</span></div>
+          <div class="viz-cap-row"><span>每月频率</span><span class="viz-cap-hi" style="color:var(--sem-fert-ink);">约每 ${fDays} 天兑水浇</span></div>
         </div>`;
     }
 
