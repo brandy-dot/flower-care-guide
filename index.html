@@ -1852,34 +1852,107 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Liquid-Fill Water Droplet Meter on «我的花架» */
-    .rem-timeline-top {
-      display: flex;
+    /* Boarding-Pass Style Watering Timeline: 上次日期 ── 每N天 → 下次日期 (ZERO parentheses!) */
+    .bp-timeline {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
       align-items: center;
-      gap: 11px;
+      gap: 8px;
+      font-variant-numeric: tabular-nums;
     }
 
-    .drop-meter {
-      width: 36px;
-      height: 44px;
-      flex-shrink: 0;
+    .bp-col {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .bp-col.right { text-align: right; align-items: flex-end; }
+
+    .bp-k {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .bp-date {
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--ink-primary);
+      white-space: nowrap;
+    }
+
+    .bp-date.next { color: var(--cyan-ink); }
+    .bp-date.muted { font-size: 0.96rem; color: var(--ink-muted); font-weight: 700; }
+
+    .bp-sub {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+
+    .bp-sub.due-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: var(--r-pill);
+      background: var(--bg-dark);
+      color: var(--cyan);
+      font-size: 0.68rem;
+      font-weight: 800;
+      margin-top: 1px;
+    }
+
+    .bp-sub.soon-pill {
+      color: var(--cyan-ink);
+      font-weight: 800;
+    }
+
+    .bp-mid {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
+      gap: 3px;
+      padding: 0 2px;
+      min-width: 66px;
     }
 
-    .drop-meter-pct {
-      font-size: 0.6rem;
+    .bp-arrow-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      width: 100%;
+    }
+
+    .bp-arrow-row::before,
+    .bp-arrow-row::after {
+      content: "";
+      flex: 1;
+      height: 1.5px;
+      background: rgba(20, 22, 24, 0.16);
+      border-radius: 99px;
+    }
+
+    .bp-cycle-tag {
+      font-size: 0.66rem;
       font-weight: 800;
-      color: var(--cyan-ink);
-      margin-top: -1px;
-      font-variant-numeric: tabular-nums;
-      line-height: 1;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      padding: 1px 6px;
+      border-radius: var(--r-pill);
+      background: rgba(20, 22, 24, 0.06);
     }
 
-    .drop-meter.due .drop-meter-pct { color: var(--bg-dark); }
-    .drop-meter.unrec .drop-meter-pct { color: var(--ink-muted); }
+    .rem-card.is-due .bp-cycle-tag {
+      background: var(--cyan-soft);
+      color: var(--cyan-ink);
+    }
 
     .cb-more {
       display: none;
@@ -3945,21 +4018,9 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
             </div>
           </div>
 
-          <!-- CRYSTAL-CLEAR LAST vs NEXT WATERING TIMELINE WITH LIQUID DROP METER -->
+          <!-- CRYSTAL-CLEAR BOARDING-PASS TIMELINE: 上次日期 ── 每N天 → 下次日期 -->
           <div class="rem-track-box">
-            <div class="rem-timeline-top">
-              ${renderWaterDropMeter(f.id, remMoisturePct, isWaterDue, isUnrecorded)}
-              <div class="rem-dates-row" style="flex:1;min-width:0;">
-                <div class="rem-date-col">
-                  <span class="rem-date-k">上次${f.schedule.waterVerb}</span>
-                  <span class="rem-date-v">${lastWaterLabel}</span>
-                </div>
-                <div class="rem-date-col right">
-                  <span class="rem-date-k">下次提醒（每 ${wDays} 天）</span>
-                  <span class="rem-date-v highlight">${nextWaterLabel}</span>
-                </div>
-              </div>
-            </div>
+            ${renderWaterTimeline(f, rec, wDays, dw, isWaterDue, isUnrecorded, "shelf")}
             ${isUnrecorded ? `
               <div class="unrec-prompt-box">
                 <div style="font-size:0.74rem;font-weight:800;color:var(--cyan-ink);">上次哪天${f.schedule.waterVerb}的？选好后按本季科学周期（每 ${wDays} 天）自动提醒：</div>
@@ -4351,39 +4412,76 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       return bar;
     }
 
-    function renderWaterDropMeter(fid, remPct, isWaterDue, isUnrecorded) {
-      const clipId = `drop-fill-${fid.replace(/[^a-z0-9]/gi, "")}`;
+    function formatCnMonthDay(ts) {
+      if (!ts) return "";
+      const d = new Date(ts);
+      return `${d.getMonth() + 1}月${d.getDate()}日`;
+    }
+
+    function formatPastRelative(ts) {
+      if (!ts) return "选日期开始";
+      const diff = Math.round((startOfDay() - startOfDay(ts)) / DAY_MS);
+      if (diff <= 0) return "今天";
+      if (diff === 1) return "昨天";
+      return `${diff} 天前`;
+    }
+
+    function formatNextRelative(ts, verb) {
+      if (!ts) return "记录后自动算";
+      const diff = daysUntil(ts);
+      if (diff < 0) return `已超 ${Math.abs(diff)} 天`;
+      if (diff === 0) return verb === "浇水" ? "今天该浇" : `今天该${verb}`;
+      if (diff === 1) return "明天";
+      return `还有 ${diff} 天`;
+    }
+
+    function renderMiniDropletSvg(clipSuffix, remPct, isWaterDue, isUnrecorded) {
+      const clipId = `drop-mini-${clipSuffix.replace(/[^a-z0-9]/gi, "")}`;
       if (isUnrecorded) {
-        return `
-          <div class="drop-meter unrec" title="尚未记录上次浇水">
-            <svg width="28" height="32" viewBox="0 0 28 34" aria-hidden="true">
-              <path d="M14 2.5 C14 2.5 4 14.5 4 21.5 A10 10 0 0 0 24 21.5 C24 14.5 14 2.5 14 2.5 Z" fill="#F4F6F8" stroke="#9AA3AB" stroke-width="1.8" stroke-dasharray="3 2"/>
-              <text x="14" y="24.5" text-anchor="middle" font-size="11" font-weight="800" fill="#8A939B">?</text>
-            </svg>
-            <span class="drop-meter-pct">待填</span>
-          </div>`;
+        return `<svg width="20" height="24" viewBox="0 0 28 34" aria-hidden="true">
+          <path d="M14 3 C14 3 4.5 14.5 4.5 21.5 A9.5 9.5 0 0 0 23.5 21.5 C23.5 14.5 14 3 14 3 Z" fill="#F4F6F8" stroke="#9AA3AB" stroke-width="2" stroke-dasharray="3 2"/>
+          <text x="14" y="25" text-anchor="middle" font-size="12" font-weight="800" fill="#8A939B">?</text>
+        </svg>`;
       }
       const clamped = Math.max(0, Math.min(100, Math.round(remPct)));
-      // Droplet interior spans y=3 to y=31.5 (height ~28.5)
       const fillTop = 31.5 - (clamped / 100) * 26.5;
       const strokeCol = isWaterDue ? "#141618" : "#0A4F66";
       const fillCol = isWaterDue ? "#141618" : "#8FE0F5";
+      return `<svg width="20" height="24" viewBox="0 0 28 34" aria-hidden="true">
+        <defs><clipPath id="${clipId}"><path d="M14 3 C14 3 4.5 14.5 4.5 21.5 A9.5 9.5 0 0 0 23.5 21.5 C23.5 14.5 14 3 14 3 Z"/></clipPath></defs>
+        <path d="M14 3 C14 3 4.5 14.5 4.5 21.5 A9.5 9.5 0 0 0 23.5 21.5 C23.5 14.5 14 3 14 3 Z" fill="#EEF2F5"/>
+        <g clip-path="url(#${clipId})"><rect x="2" y="${isWaterDue ? 27.5 : fillTop.toFixed(1)}" width="24" height="32" fill="${fillCol}"/></g>
+        <path d="M14 3 C14 3 4.5 14.5 4.5 21.5 A9.5 9.5 0 0 0 23.5 21.5 C23.5 14.5 14 3 14 3 Z" fill="none" stroke="${strokeCol}" stroke-width="2"/>
+        ${isWaterDue ? `<text x="14" y="24.5" text-anchor="middle" font-size="12" font-weight="900" fill="#141618">!</text>` : ""}
+      </svg>`;
+    }
+
+    function renderWaterTimeline(f, rec, wDays, dw, isWaterDue, isUnrecorded, scopeKey = "shelf") {
+      const remPct = isUnrecorded ? 0 : isWaterDue ? 0 : Math.max(10, Math.min(100, Math.round(((dw || 0) / Math.max(1, wDays)) * 100)));
+      const lastDateTxt = rec.lastWaterAt ? formatCnMonthDay(rec.lastWaterAt) : "未记录";
+      const lastSubTxt  = formatPastRelative(rec.lastWaterAt);
+      const nextDateTxt = isUnrecorded ? "待计算" : formatCnMonthDay(rec.nextWaterAt);
+      const nextSubTxt  = isUnrecorded ? "记录后自动算" : formatNextRelative(rec.nextWaterAt, f.schedule.waterVerb);
+      const nextSubCls  = isUnrecorded ? "" : isWaterDue ? "due-pill" : "soon-pill";
+
       return `
-        <div class="drop-meter ${isWaterDue ? "due" : ""}" title="${isWaterDue ? "水分耗尽，建议检查浇水" : `剩余水分约 ${clamped}%`}">
-          <svg width="28" height="32" viewBox="0 0 28 34" aria-hidden="true">
-            <defs>
-              <clipPath id="${clipId}">
-                <path d="M14 3 C14 3 4.5 14.5 4.5 21.5 A9.5 9.5 0 0 0 23.5 21.5 C23.5 14.5 14 3 14 3 Z"/>
-              </clipPath>
-            </defs>
-            <path d="M14 3 C14 3 4.5 14.5 4.5 21.5 A9.5 9.5 0 0 0 23.5 21.5 C23.5 14.5 14 3 14 3 Z" fill="#EEF2F5"/>
-            <g clip-path="url(#${clipId})">
-              <rect x="2" y="${isWaterDue ? 27.5 : fillTop.toFixed(1)}" width="24" height="32" fill="${fillCol}"/>
-            </g>
-            <path d="M14 3 C14 3 4.5 14.5 4.5 21.5 A9.5 9.5 0 0 0 23.5 21.5 C23.5 14.5 14 3 14 3 Z" fill="none" stroke="${strokeCol}" stroke-width="1.8"/>
-            ${isWaterDue ? `<text x="14" y="24" text-anchor="middle" font-size="11" font-weight="900" fill="#141618">!</text>` : ""}
-          </svg>
-          <span class="drop-meter-pct">${isWaterDue ? "该浇" : `${clamped}%`}</span>
+        <div class="bp-timeline">
+          <div class="bp-col">
+            <span class="bp-k">上次${f.schedule.waterVerb}</span>
+            <span class="bp-date ${rec.lastWaterAt ? "" : "muted"}">${lastDateTxt}</span>
+            <span class="bp-sub">${lastSubTxt}</span>
+          </div>
+          <div class="bp-mid" title="每 ${wDays} 天${f.schedule.waterVerb}一次">
+            ${renderMiniDropletSvg(`${scopeKey}-${f.id}`, remPct, isWaterDue, isUnrecorded)}
+            <div class="bp-arrow-row">
+              <span class="bp-cycle-tag">每${wDays}天 →</span>
+            </div>
+          </div>
+          <div class="bp-col right">
+            <span class="bp-k">下次${f.schedule.waterVerb}</span>
+            <span class="bp-date ${isUnrecorded ? "muted" : "next"}">${nextDateTxt}</span>
+            <span class="bp-sub ${nextSubCls}">${nextSubTxt}</span>
+          </div>
         </div>`;
     }
 
@@ -4550,16 +4648,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 
         body.innerHTML = `
           <div class="rem-track-box" style="background:var(--bg-card);margin-bottom:10px;">
-            <div class="rem-dates-row">
-              <div class="rem-date-col">
-                <span class="rem-date-k">上次${f.schedule.waterVerb}</span>
-                <span class="rem-date-v">${rec.lastWaterAt ? formatShortDate(rec.lastWaterAt) : "未记录"}</span>
-              </div>
-              <div class="rem-date-col right">
-                <span class="rem-date-k">下次提醒（每 ${wDays} 天）</span>
-                <span class="rem-date-v highlight">${isUnrecorded ? "记录后自动算" : formatFutureDate(rec.nextWaterAt)}</span>
-              </div>
-            </div>
+            ${renderWaterTimeline(f, rec, wDays, dw, !isUnrecorded && dw !== null && dw <= 0, isUnrecorded, "detail")}
             ${isUnrecorded ? "" : `<div class="rem-prog-track"><div class="rem-prog-fill ${dw !== null && dw <= 0 ? "due" : ""}" style="transform:scaleX(${(pct / 100).toFixed(3)})"></div></div>`}
             <div style="font-size:0.74rem;color:var(--ink-secondary);">自检：${escHtml(f.schedule.waterCheck)}</div>
             <div class="rem-btn-row">
