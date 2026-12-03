@@ -1625,9 +1625,258 @@
       position: absolute;
       top: 0;
       bottom: 0;
-      background: var(--cyan);
+      background: linear-gradient(90deg, var(--cyan), var(--cyan-strong));
       border-radius: 999px;
     }
+
+    /* ================= MINIMALIST BOTANICAL INFOGRAPHICS (APPLE WEATHER / MUJI STYLE) ================= */
+    .viz-stage {
+      width: 100%;
+      border-radius: 14px;
+      padding: 8px 9px 7px;
+      background: var(--bg-page);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .cb-cyan .viz-stage { background: rgba(255, 255, 255, 0.78); }
+    .cb-dark .viz-stage { background: rgba(255, 255, 255, 0.08); }
+
+    .viz-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .viz-cap-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cb-dark .viz-cap-row { color: rgba(255, 255, 255, 0.68); }
+    .viz-cap-hi { color: var(--cyan-ink); font-weight: 800; }
+    .cb-dark .viz-cap-hi { color: var(--cyan); }
+
+    .fert-weeks {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+    }
+
+    .fw-wk {
+      height: 26px;
+      border-radius: 8px;
+      background: var(--bg-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-size: 0.64rem;
+      font-weight: 800;
+      color: var(--ink-muted);
+    }
+
+    .fw-wk.feed {
+      background: var(--cyan);
+      color: var(--bg-dark);
+    }
+
+    .fert-zero-pill {
+      height: 28px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      color: var(--cyan-ink);
+      font-size: 0.72rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    /* 1–12 Month Bloom & Dormancy Calendar Card */
+    .year-cal-card {
+      background: var(--bg-card);
+      border-radius: 22px;
+      padding: 13px 14px 12px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .year-cal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .year-cal-title { font-size: 0.82rem; font-weight: 800; color: var(--ink-primary); }
+
+    .year-now-pill {
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: var(--r-pill);
+      background: var(--cyan-soft);
+      color: var(--cyan-ink);
+    }
+
+    .year-now-pill.dormant {
+      background: var(--bg-dark);
+      color: var(--cyan);
+    }
+
+    .year-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 4px;
+    }
+
+    .ym-cell {
+      height: 30px;
+      border-radius: 9px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.66rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      position: relative;
+    }
+
+    .ym-B { background: var(--cyan); color: var(--bg-dark); }
+    .ym-G { background: var(--cyan-soft); color: var(--cyan-ink); }
+    .ym-D { background: var(--bg-subtle); color: var(--ink-muted); }
+
+    .ym-cell.is-now {
+      box-shadow: 0 0 0 2px var(--bg-dark);
+      z-index: 1;
+    }
+
+    .ym-now-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--bg-dark);
+      margin-top: 1px;
+    }
+
+    .year-legend {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.68rem;
+      color: var(--ink-muted);
+      font-weight: 700;
+    }
+
+    .yl-group { display: inline-flex; align-items: center; gap: 10px; }
+    .yl-item { display: inline-flex; align-items: center; gap: 4px; }
+    .yl-swatch { width: 9px; height: 9px; border-radius: 3px; display: inline-block; }
+
+    /* Soil Stacked Ratio Bar + pH Scale */
+    .mix-viz-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 8px 0 10px;
+    }
+
+    .mix-bar {
+      height: 12px;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      gap: 2px;
+      background: var(--bg-subtle);
+    }
+
+    .mix-seg { height: 100%; border-radius: 3px; }
+
+    .mix-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+    }
+
+    .ph-box {
+      background: var(--bg-page);
+      border-radius: 12px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .ph-track {
+      height: 7px;
+      border-radius: 999px;
+      background: #E2E7EC;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ph-zone {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--cyan), var(--cyan-strong));
+    }
+
+    .ph-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Liquid-Fill Water Droplet Meter on «我的花架» */
+    .rem-timeline-top {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .drop-meter {
+      width: 36px;
+      height: 44px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .drop-meter-pct {
+      font-size: 0.6rem;
+      font-weight: 800;
+      color: var(--cyan-ink);
+      margin-top: -1px;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+
+    .drop-meter.due .drop-meter-pct { color: var(--bg-dark); }
+    .drop-meter.unrec .drop-meter-pct { color: var(--ink-muted); }
 
     .cb-more {
       display: none;
@@ -3652,6 +3901,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 
       const elapsed = dw === null ? 0 : Math.max(0, wDays - dw);
       const pct = isUnrecorded ? 0 : Math.max(8, Math.min(100, Math.round((elapsed / Math.max(1, wDays)) * 100)));
+      const remMoisturePct = isUnrecorded ? 0 : isWaterDue ? 0 : Math.max(10, Math.min(100, Math.round(((dw || 0) / Math.max(1, wDays)) * 100)));
 
       const pillCls = isUnrecorded ? "now" : (dw !== null && dw < 0) ? "overdue" : isDue ? "now" : "";
       const pillTxt = isUnrecorded
@@ -3692,16 +3942,19 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
             </div>
           </div>
 
-          <!-- CRYSTAL-CLEAR LAST vs NEXT WATERING TIMELINE -->
+          <!-- CRYSTAL-CLEAR LAST vs NEXT WATERING TIMELINE WITH LIQUID DROP METER -->
           <div class="rem-track-box">
-            <div class="rem-dates-row">
-              <div class="rem-date-col">
-                <span class="rem-date-k">上次${f.schedule.waterVerb}</span>
-                <span class="rem-date-v">${lastWaterLabel}</span>
-              </div>
-              <div class="rem-date-col right">
-                <span class="rem-date-k">下次提醒（每 ${wDays} 天）</span>
-                <span class="rem-date-v highlight">${nextWaterLabel}</span>
+            <div class="rem-timeline-top">
+              ${renderWaterDropMeter(f.id, remMoisturePct, isWaterDue, isUnrecorded)}
+              <div class="rem-dates-row" style="flex:1;min-width:0;">
+                <div class="rem-date-col">
+                  <span class="rem-date-k">上次${f.schedule.waterVerb}</span>
+                  <span class="rem-date-v">${lastWaterLabel}</span>
+                </div>
+                <div class="rem-date-col right">
+                  <span class="rem-date-k">下次提醒（每 ${wDays} 天）</span>
+                  <span class="rem-date-v highlight">${nextWaterLabel}</span>
+                </div>
               </div>
             </div>
             ${isUnrecorded ? `
@@ -3903,6 +4156,234 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       }).join("");
     }
 
+    /* ================= MINIMALIST BOTANICAL INFOGRAPHIC RENDERERS ================= */
+    const PLANT_VISUALS = {
+      "mini-rose":      { lightZone: "direct",   lightCap: "紧贴南窗直射", waterMode: "mid-dry",       waterCap: "土表发白再浇", cold: "<5°搬屋",     heat: ">32°遮阴", year: "DDGBBBGGBBBD", mix: [["营养土/泥炭", 70, "#141618"], ["珍珠岩/颗粒", 30, "#8FE0F5"]], ph: [6.0, 6.8, "弱酸中性"] },
+      "ranunculus":     { lightZone: "indirect", lightCap: "凉爽亮窗柔光", waterMode: "mid-dry",       waterCap: "戳土 2cm 干",  cold: "<0°进屋",     heat: ">25°休眠", year: "GGBBBDDDDGGG", mix: [["疏松泥炭", 70, "#141618"], ["珍珠岩", 30, "#8FE0F5"]], ph: [6.0, 7.0, "中性透气"] },
+      "blueberry":      { lightZone: "direct",   lightCap: "全阳直晒增甜", waterMode: "shallow-moist", waterCap: "表土微干即浇", cold: "需低温休眠",   heat: ">35°遮阴", year: "DDGBGBBGGGDD", mix: [["酸性泥炭/松针", 70, "#141618"], ["树皮/珍珠岩", 30, "#20B5DC"]], ph: [4.5, 5.5, "强酸专用"] },
+      "jasmine":        { lightZone: "direct",   lightCap: "大太阳猛晒",   waterMode: "shallow-moist", waterCap: "发白即大水",   cold: "<10°搬屋",    heat: "耐热不怕晒", year: "DDGGBBBBBBGD", mix: [["弱酸营养土", 75, "#141618"], ["粗砂/珍珠岩", 25, "#8FE0F5"]], ph: [5.5, 6.5, "微酸性"] },
+      "portulaca":      { lightZone: "direct",   lightCap: "正午暴晒 C 位", waterMode: "deep-dry",      waterCap: "干透拎轻浇",   cold: "<10°搬屋",    heat: "越晒越爆", year: "DDDGBBBBBBDD", mix: [["通用营养土", 65, "#141618"], ["粗砂/珍珠岩", 35, "#8FE0F5"]], ph: [6.0, 7.2, "耐贫瘠"] },
+      "tulip-hydro":    { lightZone: "indirect", lightCap: "先暗后亮柔光", waterMode: "hydro-bulb",    waterCap: "球悬空只沾根", cold: "越凉花越久",   heat: ">22°易消苞", year: "BBBBDDDDDDGG", mix: [["清澈静置水（纯水培免土）", 100, "#8FE0F5"]], ph: null },
+      "lily-of-valley": { lightZone: "shade",    lightCap: "北/东窗阴凉",  waterMode: "shallow-moist", waterCap: "微潮不积水",   cold: "极耐寒 -15°", heat: ">28°早休眠", year: "DDGBBGGGGDDD", mix: [["腐叶土/泥炭", 80, "#141618"], ["珍珠岩", 20, "#8FE0F5"]], ph: [5.8, 6.8, "林下微酸"], soilTip: "bulb-tip" },
+      "garden-mum":     { lightZone: "direct",   lightCap: "南阳台直射",   waterMode: "mid-dry",       waterCap: "贴盆边浇透",   cold: "地下根耐寒",   heat: ">32°略遮", year: "DDGBBGGGBBBD", mix: [["通用营养土", 75, "#141618"], ["珍珠岩", 25, "#8FE0F5"]], ph: [6.0, 7.0, "排水快"] },
+      "azalea":         { lightZone: "indirect", lightCap: "东/北窗柔光",  waterMode: "shallow-moist", waterCap: "慢浇+喷空气",  cold: "<5°搬屋",     heat: ">28°避暑", year: "BBBBBGGDGGGB", mix: [["腐熟松针土", 50, "#141618"], ["酸泥炭", 30, "#4B5560"], ["珍珠岩", 20, "#20B5DC"]], ph: [4.5, 5.5, "强酸松针"] },
+      "geranium":       { lightZone: "direct",   lightCap: "春秋南窗猛晒", waterMode: "mid-dry",       waterCap: "拎轻沿边浇",   cold: "<5°搬屋",     heat: ">30°阴凉", year: "BBBBBGDDGBBB", mix: [["透气营养土", 70, "#141618"], ["珍珠岩/椰壳", 30, "#8FE0F5"]], ph: [6.0, 7.0, "小盆透气"] },
+      "phalaenopsis":   { lightZone: "indirect", lightCap: "室内客厅柔光", waterMode: "orchid-roots",  waterCap: "根变灰白再浇", cold: "<12°保温",    heat: ">30°通风", year: "BBBBGGGGGGGB", mix: [["水苔或松树皮（严禁泥土）", 100, "#20B5DC"]], ph: null },
+      "hydrangea":      { lightZone: "indirect", lightCap: "早晚光/半阴",  waterMode: "shallow-moist", waterCap: "微干即大水",   cold: "冬休眠落叶",   heat: "躲正午毒阳", year: "DDGGBBBGGGDD", mix: [["泥炭/通用土", 70, "#141618"], ["珍珠岩", 30, "#20B5DC"]], ph: [5.0, 6.8, "酸蓝碱粉"] },
+      "lisianthus":     { lightZone: "direct",   lightCap: "南窗台多晒",   waterMode: "mid-dry",       waterCap: "戳土 2cm 干",  cold: "<5°搬屋",     heat: ">30°通风", year: "GGGBBBGGBBGG", mix: [["透气营养土", 70, "#141618"], ["珍珠岩/蛭石", 30, "#8FE0F5"]], ph: [6.2, 7.0, "中性偏微碱"] },
+      "rieger-begonia": { lightZone: "indirect", lightCap: "室内东/北窗",  waterMode: "mid-dry",       waterCap: "沿边浇禁喷叶", cold: "<10°搬屋",    heat: ">28°吹空调", year: "BBBBGGDDGBBB", mix: [["疏松泥炭", 70, "#141618"], ["珍珠岩", 30, "#8FE0F5"]], ph: [5.8, 6.5, "透气防黑腐"] },
+      "marguerite":     { lightZone: "direct",   lightCap: "南阳台全日晒", waterMode: "shallow-moist", waterCap: "花期勤浇透",   cold: "<2°搬屋",     heat: ">32°轻剪避暑", year: "GBBBBGDDGBBB", mix: [["通用营养土", 80, "#141618"], ["珍珠岩", 20, "#8FE0F5"]], ph: [6.0, 7.0, "疏松通用"] }
+    };
+
+    function renderLightDiagram(f) {
+      const v = PLANT_VISUALS[f.id] || { lightZone: "direct", lightCap: "明亮窗边" };
+      // Minimalist architectural window + sun rays + pot placement cross-section (148x46)
+      const potX = v.lightZone === "direct" ? 42 : v.lightZone === "indirect" ? 84 : 114;
+      const rays = v.lightZone === "direct"
+        ? `<path d="M18 11 L52 38 M22 6 L64 34 M14 19 L42 40" stroke="#20B5DC" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>`
+        : v.lightZone === "indirect"
+          ? `<path d="M22 10 L82 32 M22 18 L74 38" stroke="#8FE0F5" stroke-width="1.6" stroke-dasharray="3 2.5" stroke-linecap="round"/><rect x="20" y="6" width="5" height="32" rx="2" fill="#E5F6FC" stroke="#8FE0F5" stroke-width="1"/>`
+          : `<path d="M22 10 L54 24 M22 18 L46 30" stroke="#CBD2D9" stroke-width="1.5" stroke-dasharray="2.5 2.5" stroke-linecap="round"/><rect x="88" y="8" width="52" height="30" rx="6" fill="rgba(20,22,24,0.05)"/>`;
+      const svg = `
+        <svg class="viz-svg" viewBox="0 0 148 44" aria-hidden="true">
+          <line x1="6" y1="39" x2="142" y2="39" stroke="#D5DCE2" stroke-width="1.5" stroke-linecap="round"/>
+          <rect x="10" y="5" width="8" height="34" rx="2.5" fill="#141618"/>
+          <circle cx="14" cy="12" r="2.2" fill="#8FE0F5"/>
+          ${rays}
+          <g transform="translate(${potX}, 0)">
+            <path d="M-8 27 h16 l-2.5 11.5 h-11 z" fill="#141618"/>
+            <path d="M0 27 v-8 M0 23 c-5 -2 -6 -6 -2 -8 c2 2 2 5 2 8 M0 23 c5 -2 6 -6 2 -8 c-2 2 -2 5 -2 8" fill="none" stroke="#20B5DC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+        </svg>`;
+      return `<div class="viz-stage">${svg}<div class="viz-cap-row"><span>窗户</span><span class="viz-cap-hi">${v.lightCap}</span><span>室内</span></div></div>`;
+    }
+
+    function renderWaterDiagram(f) {
+      const v = PLANT_VISUALS[f.id] || { waterMode: "mid-dry", waterCap: "土干再浇" };
+      let svg = "";
+      if (v.waterMode === "hydro-bulb") {
+        // Glass bottle cross-section showing 2mm air gap under bulb + roots in water
+        svg = `
+          <svg class="viz-svg" viewBox="0 0 148 44" aria-hidden="true">
+            <path d="M56 7 h36 l-6 13 l8 18 a3 3 0 0 1 -3 4 h-34 a3 3 0 0 1 -3 -4 l8 -18 z" fill="#FFFFFF" stroke="#141618" stroke-width="1.6"/>
+            <path d="M59 27 h30 l4 11 a2 2 0 0 1 -2 3 h-34 a2 2 0 0 1 -2 -3 z" fill="#8FE0F5"/>
+            <ellipse cx="74" cy="17" rx="9" ry="7" fill="#141618"/>
+            <path d="M74 10 v-6 M70 24 c-2 5 -3 9 -2 13 M74 24 v14 M78 24 c2 5 3 9 2 13" stroke="#0A4F66" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+            <line x1="96" y1="24" x2="112" y2="24" stroke="#0A4F66" stroke-width="1.1" stroke-dasharray="2 1.5"/>
+            <text x="115" y="26.5" font-size="7.5" font-weight="800" fill="#0A4F66">悬空2mm</text>
+          </svg>`;
+      } else if (v.waterMode === "orchid-roots") {
+        // Side-by-side green root (skip) vs silver-grey root (water now)
+        svg = `
+          <svg class="viz-svg" viewBox="0 0 148 44" aria-hidden="true">
+            <rect x="14" y="6" width="52" height="32" rx="10" fill="#E9F5F2" stroke="#4BA39B" stroke-width="1.3"/>
+            <path d="M27 14 c-2 6 3 12 0 17 M34 13 c3 6 -2 12 1 18" stroke="#2F8E84" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+            <text x="42" y="25" font-size="8.5" font-weight="800" fill="#1D645D">绿根</text>
+            <text x="42" y="33.5" font-size="7" font-weight="700" fill="#1D645D">不浇</text>
+            <rect x="82" y="6" width="52" height="32" rx="10" fill="#FFFFFF" stroke="#141618" stroke-width="1.4"/>
+            <path d="M95 14 c-2 6 3 12 0 17 M102 13 c3 6 -2 12 1 18" stroke="#B6C0C9" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+            <text x="110" y="25" font-size="8.5" font-weight="800" fill="#141618">白根</text>
+            <text x="110" y="33.5" font-size="7" font-weight="800" fill="#0A4F66">该浇</text>
+          </svg>`;
+      } else {
+        // Pot cross-section showing dry top depth vs moist sky-cyan bottom zone
+        const dryH = v.waterMode === "shallow-moist" ? 7 : v.waterMode === "mid-dry" ? 15 : 23;
+        const lineY = 10 + dryH;
+        const depthTxt = v.waterMode === "shallow-moist" ? "表土干" : v.waterMode === "mid-dry" ? "干2cm" : "全干透";
+        svg = `
+          <svg class="viz-svg" viewBox="0 0 148 44" aria-hidden="true">
+            <defs><clipPath id="pot-soil-${f.id}"><path d="M44 10 h44 l-5 29 h-34 z"/></clipPath></defs>
+            <g clip-path="url(#pot-soil-${f.id})">
+              <rect x="40" y="10" width="52" height="30" fill="#F1ECE4"/>
+              <rect x="40" y="${lineY}" width="52" height="${42 - lineY}" fill="#8FE0F5"/>
+            </g>
+            <path d="M44 10 h44 l-5 29 h-34 z" fill="none" stroke="#141618" stroke-width="1.6" stroke-linejoin="round"/>
+            <line x1="42" y1="${lineY}" x2="96" y2="${lineY}" stroke="#0A4F66" stroke-width="1.3" stroke-dasharray="2.5 2"/>
+            <text x="99" y="${Math.min(37, lineY + 3)}" font-size="8" font-weight="800" fill="#0A4F66">${depthTxt}</text>
+          </svg>`;
+      }
+      const wDays = getRecommendedWaterDays(f);
+      return `<div class="viz-stage">${svg}<div class="viz-cap-row"><span>自检标准</span><span class="viz-cap-hi">${v.waterCap} · 约${wDays}天</span></div></div>`;
+    }
+
+    function renderFertDiagram(f) {
+      const fDays = getRecommendedFertDays(f);
+      const seasonTag = currentSeason === "warm" ? "本季" : "秋冬";
+      if (f.id === "tulip-hydro") {
+        return `<div class="viz-stage"><div class="fert-zero-pill">${ICONS.water}<span>纯清水免施肥 · 0 肥最安全</span></div><div class="viz-cap-row"><span>种球自带营养</span><span class="viz-cap-hi">禁倒营养液</span></div></div>`;
+      }
+      if (fDays === 0) {
+        return `<div class="viz-stage"><div class="fert-zero-pill"><span>${seasonTag}休眠/花期 · 科学停肥</span></div><div class="viz-cap-row"><span>防止烧根落蕾</span><span class="viz-cap-hi">本季不喂</span></div></div>`;
+      }
+      // Show 4-week cadence visual (10d -> wks 1,2,4; 14d -> wks 1,3; 21d -> wk 1)
+      const activeWks = fDays <= 10 ? [1, 2, 4] : fDays <= 15 ? [1, 3] : [1];
+      return `
+        <div class="viz-stage">
+          <div class="fert-weeks">
+            ${[1, 2, 3, 4].map(w => `<span class="fw-wk ${activeWks.includes(w) ? "feed" : ""}">W${w}${activeWks.includes(w) ? "·肥" : ""}</span>`).join("")}
+          </div>
+          <div class="viz-cap-row"><span>每月频率</span><span class="viz-cap-hi">约每 ${fDays} 天薄肥</span></div>
+        </div>`;
+    }
+
+    function renderTempDiagram(f) {
+      const v = PLANT_VISUALS[f.id] || { cold: "<5°搬屋", heat: ">32°遮阴" };
+      const clamp = t => Math.max(0, Math.min(100, (t / 36) * 100));
+      const left = clamp(f.temp.min);
+      const width = Math.max(16, clamp(f.temp.max) - left);
+      return `
+        <div class="viz-stage">
+          <div class="viz-cap-row"><span>0°</span><span class="viz-cap-hi">舒适 ${f.temp.min}–${f.temp.max}°C</span><span>36°</span></div>
+          <div class="cb-temp-bar" style="margin:2px 0;"><div class="cb-temp-spot" style="left:${left}%;width:${width}%"></div></div>
+          <div class="viz-cap-row"><span>${v.cold}</span><span>${v.heat}</span></div>
+        </div>`;
+    }
+
+    function renderYearTimeline(f) {
+      const v = PLANT_VISUALS[f.id];
+      if (!v || !v.year) return "";
+      const nowMonth = new Date().getMonth() + 1; // 1..12
+      const codes = Array.from(v.year);
+      const curCode = codes[nowMonth - 1] || "G";
+      const curText = curCode === "B" ? `当前 ${nowMonth} 月：盛花 / 结果期` : curCode === "D" ? `当前 ${nowMonth} 月：休眠控水期` : `当前 ${nowMonth} 月：生长期`;
+      const dormantTip = curCode === "D" ? "（黄叶慢长属正常休眠，别猛浇水施肥！）" : "";
+      return `
+        <div class="year-cal-card">
+          <div class="year-cal-head">
+            <span class="year-cal-title">1–12 月花期与休眠日历</span>
+            <span class="year-now-pill ${curCode === "D" ? "dormant" : ""}">${curText}</span>
+          </div>
+          <div class="year-grid" aria-label="1到12月花期和休眠状态">
+            ${codes.map((c, idx) => {
+              const m = idx + 1;
+              const isNow = m === nowMonth;
+              return `<div class="ym-cell ym-${c} ${isNow ? "is-now" : ""}" title="${m}月：${c === "B" ? "花期" : c === "D" ? "休眠期" : "生长期"}"><span>${m}</span>${isNow ? '<span class="ym-now-dot"></span>' : ""}</div>`;
+            }).join("")}
+          </div>
+          <div class="year-legend">
+            <span class="yl-group">
+              <span class="yl-item"><span class="yl-swatch" style="background:var(--cyan);"></span>盛花/果</span>
+              <span class="yl-item"><span class="yl-swatch" style="background:var(--cyan-soft);"></span>生长</span>
+              <span class="yl-item"><span class="yl-swatch" style="background:var(--bg-subtle);"></span>休眠控水</span>
+            </span>
+            ${dormantTip ? `<span style="color:var(--cyan-ink);">${dormantTip}</span>` : `<span>黑框为当前月份</span>`}
+          </div>
+        </div>`;
+    }
+
+    function renderMediumVisual(f) {
+      const v = PLANT_VISUALS[f.id];
+      if (!v) return "";
+      const bar = `
+        <div class="mix-viz-wrap">
+          <div class="mix-bar">
+            ${v.mix.map(([lbl, pct, col]) => `<div class="mix-seg" style="width:${pct}%;background:${col};" title="${lbl} ${pct}%"></div>`).join("")}
+          </div>
+          <div class="mix-legend">
+            ${v.mix.map(([lbl, pct, col]) => `<span class="yl-item"><span class="yl-swatch" style="background:${col};"></span>${lbl} ${pct}%</span>`).join("")}
+          </div>
+          ${v.ph ? (() => {
+            const pMin = ((v.ph[0] - 4.0) / 3.5) * 100;
+            const pW = Math.max(14, ((v.ph[1] - v.ph[0]) / 3.5) * 100);
+            return `
+              <div class="ph-box">
+                <div class="viz-cap-row"><span>土壤酸碱度</span><span class="viz-cap-hi">pH ${v.ph[0]}–${v.ph[1]}（${v.ph[2]}）</span></div>
+                <div class="ph-track"><div class="ph-zone" style="left:${Math.max(0, pMin)}%;width:${pW}%"></div></div>
+                <div class="ph-ticks"><span>4.0 强酸</span><span>5.5 弱酸</span><span>7.0 中性</span></div>
+              </div>`;
+          })() : ""}
+          ${v.soilTip === "bulb-tip" ? `
+            <div class="ph-box" style="background:var(--cyan-soft);">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <svg width="64" height="38" viewBox="0 0 64 38" aria-hidden="true" style="flex-shrink:0;">
+                  <rect x="4" y="18" width="56" height="17" rx="4" fill="#141618" opacity="0.12"/>
+                  <line x1="4" y1="18" x2="60" y2="18" stroke="#0A4F66" stroke-width="1.5" stroke-dasharray="3 2"/>
+                  <path d="M32 18 v-10 c2 2 3 5 3 10 M32 18 c-2 -3 -3 -6 -1 -9" fill="#20B5DC" stroke="#0A4F66" stroke-width="1.4" stroke-linejoin="round"/>
+                  <path d="M26 24 c2 -3 10 -3 12 0 c-2 5 -4 8 -6 10 c-2 -2 -4 -5 -6 -10 z" fill="#141618"/>
+                </svg>
+                <div style="font-size:0.74rem;font-weight:700;color:var(--cyan-ink);line-height:1.4;">种植关键剖面：种球埋土时，<strong>顶部小芽尖露出土面 1cm</strong>，切勿深埋！</div>
+              </div>
+            </div>` : ""}
+        </div>`;
+      return bar;
+    }
+
+    function renderWaterDropMeter(fid, remPct, isWaterDue, isUnrecorded) {
+      const clipId = `drop-fill-${fid.replace(/[^a-z0-9]/gi, "")}`;
+      if (isUnrecorded) {
+        return `
+          <div class="drop-meter unrec" title="尚未记录上次浇水">
+            <svg width="28" height="32" viewBox="0 0 28 34" aria-hidden="true">
+              <path d="M14 2.5 C14 2.5 4 14.5 4 21.5 A10 10 0 0 0 24 21.5 C24 14.5 14 2.5 14 2.5 Z" fill="#F4F6F8" stroke="#9AA3AB" stroke-width="1.8" stroke-dasharray="3 2"/>
+              <text x="14" y="24.5" text-anchor="middle" font-size="11" font-weight="800" fill="#8A939B">?</text>
+            </svg>
+            <span class="drop-meter-pct">待填</span>
+          </div>`;
+      }
+      const clamped = Math.max(0, Math.min(100, Math.round(remPct)));
+      // Droplet interior spans y=3 to y=31.5 (height ~28.5)
+      const fillTop = 31.5 - (clamped / 100) * 26.5;
+      const strokeCol = isWaterDue ? "#141618" : "#0A4F66";
+      const fillCol = isWaterDue ? "#141618" : "#8FE0F5";
+      return `
+        <div class="drop-meter ${isWaterDue ? "due" : ""}" title="${isWaterDue ? "水分耗尽，建议检查浇水" : `剩余水分约 ${clamped}%`}">
+          <svg width="28" height="32" viewBox="0 0 28 34" aria-hidden="true">
+            <defs>
+              <clipPath id="${clipId}">
+                <path d="M14 3 C14 3 4.5 14.5 4.5 21.5 A9.5 9.5 0 0 0 23.5 21.5 C23.5 14.5 14 3 14 3 Z"/>
+              </clipPath>
+            </defs>
+            <path d="M14 3 C14 3 4.5 14.5 4.5 21.5 A9.5 9.5 0 0 0 23.5 21.5 C23.5 14.5 14 3 14 3 Z" fill="#EEF2F5"/>
+            <g clip-path="url(#${clipId})">
+              <rect x="2" y="${isWaterDue ? 27.5 : fillTop.toFixed(1)}" width="24" height="32" fill="${fillCol}"/>
+            </g>
+            <path d="M14 3 C14 3 4.5 14.5 4.5 21.5 A9.5 9.5 0 0 0 23.5 21.5 C23.5 14.5 14 3 14 3 Z" fill="none" stroke="${strokeCol}" stroke-width="1.8"/>
+            ${isWaterDue ? `<text x="14" y="24" text-anchor="middle" font-size="11" font-weight="900" fill="#141618">!</text>` : ""}
+          </svg>
+          <span class="drop-meter-pct">${isWaterDue ? "该浇" : `${clamped}%`}</span>
+        </div>`;
+    }
+
     /* ================= 3-TAB DETAIL READING SHEET ================= */
     function renderDotGauge(score) {
       return `<div class="dot-gauge">${Array.from({ length: 5 }, (_, i) => `<span class="dg-pip ${i < score ? "on" : ""}"></span>`).join("")}</div>`;
@@ -3957,46 +4438,41 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       const m = POP_MASCOTS[f.mascot];
 
       if (detailTab === "quick") {
-        const clamp = v => Math.max(0, Math.min(100, ((v - (-5)) / 45) * 100));
-        const left = clamp(f.temp.min);
-        const width = Math.max(10, clamp(f.temp.max) - left);
         const safetyHtml = f.safety ? `<div class="safety-pill-alert" role="alert">${ICONS.alert}<span>${f.safety}</span></div>` : "";
 
         body.innerHTML = `
           ${safetyHtml}
           <div class="care-bento-grid">
             <button type="button" class="care-bento-card cb-white" data-expand-card>
-              <div class="cb-head"><span class="cb-k">${ICONS.sun} 晒太阳</span><span class="cb-expand-tag">详情 ▾</span></div>
+              <div class="cb-head"><span class="cb-k">${ICONS.sun} 摆哪晒</span><span class="cb-expand-tag">详情 ▾</span></div>
               <div class="cb-main">${f.light.short}</div>
-              ${renderDotGauge(f.light.score)}
-              <p class="cb-short">${f.light.sub}</p>
+              ${renderLightDiagram(f)}
               <div class="cb-more">${f.light.more}</div>
             </button>
 
             <button type="button" class="care-bento-card cb-cyan" data-expand-card>
               <div class="cb-head"><span class="cb-k">${ICONS.water} 怎么浇</span><span class="cb-expand-tag">详情 ▾</span></div>
               <div class="cb-main">${f.water.short}</div>
-              ${renderDotGauge(f.water.score)}
-              <p class="cb-short">${f.water.sub}</p>
+              ${renderWaterDiagram(f)}
               <div class="cb-more">${f.water.more}</div>
             </button>
 
             <button type="button" class="care-bento-card cb-white" data-expand-card>
               <div class="cb-head"><span class="cb-k">${ICONS.fert} 怎么喂</span><span class="cb-expand-tag">详情 ▾</span></div>
               <div class="cb-main">${f.fert.short}</div>
-              ${renderDotGauge(f.fert.score)}
-              <p class="cb-short">${f.fert.sub}</p>
+              ${renderFertDiagram(f)}
               <div class="cb-more">${f.fert.more}</div>
             </button>
 
             <button type="button" class="care-bento-card cb-dark" data-expand-card>
               <div class="cb-head"><span class="cb-k">${ICONS.temp} 看温度</span><span class="cb-expand-tag">详情 ▾</span></div>
               <div class="cb-main tabular">${f.temp.short}</div>
-              <div class="cb-temp-bar"><div class="cb-temp-spot" style="left:${left}%;width:${width}%"></div></div>
-              <p class="cb-short">${f.temp.sub}</p>
+              ${renderTempDiagram(f)}
               <div class="cb-more">${f.temp.more}</div>
             </button>
           </div>
+
+          ${renderYearTimeline(f)}
 
           <button type="button" class="mascot-mini-banner" data-egg-flower="${f.id}">
             <span class="mm-avatar"><img src="${m.img}" alt="${m.name}" /></span>
@@ -4010,16 +4486,20 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
         body.innerHTML = `
           <div class="info-card">
             <div class="info-card-head">
-              <h3 class="info-card-title">用什么土 / 关键一步</h3>
+              <h3 class="info-card-title">配土比例 &amp; 酸碱度</h3>
               <span class="card-tag tag-cyan">${f.medium.ph}</span>
             </div>
-            <div style="font-size:0.88rem;font-weight:700;margin-bottom:4px;">${f.medium.formula}</div>
-            <p style="margin:0;font-size:0.82rem;color:var(--ink-secondary);line-height:1.55;">${f.medium.detail}</p>
+            <div style="font-size:0.86rem;font-weight:700;">${f.medium.formula}</div>
+            ${renderMediumVisual(f)}
+            <p style="margin:0;font-size:0.8rem;color:var(--ink-secondary);line-height:1.55;">${f.medium.detail}</p>
           </div>
 
           <div class="info-card" style="background:var(--cyan-soft);">
             <div class="info-card-head">
-              <h3 class="info-card-title" style="color:var(--cyan-ink);">黄叶 / 发蔫一秒急救</h3>
+              <h3 class="info-card-title" style="color:var(--cyan-ink);display:inline-flex;align-items:center;gap:6px;">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+                <span>黄叶 / 发蔫一秒急救</span>
+              </h3>
             </div>
             <p style="margin:0;font-size:0.82rem;color:var(--cyan-ink);line-height:1.55;font-weight:600;">${f.rescue}</p>
           </div>
