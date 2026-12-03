@@ -32,6 +32,16 @@
       --cyan-soft:    #E5F6FC;
       --cyan-ink:     #0A4F66;
 
+      /* Restrained Botanical Micro-Semantic Colors (Apple Weather discipline: ONLY inside 4-element micro-gauges!) */
+      --sem-sun:      #EFA634;
+      --sem-sun-soft: #FDF5E6;
+      --sem-sun-ink:  #8A5809;
+      --sem-fert:     #5CA586;
+      --sem-fert-soft:#EDF6F1;
+      --sem-fert-ink: #2B624B;
+      --sem-warm:     #F29C4B;
+      --sem-cool:     #6CC8F2;
+
       --ink-primary:  #141618;
       --ink-secondary:#5B636A;
       --ink-muted:    #8A939B;
@@ -583,7 +593,7 @@
     .card-track-btn:hover { background: var(--cyan); color: var(--bg-dark); }
     .card-track-btn.tracked { background: var(--cyan-soft); color: var(--cyan-ink); }
 
-    .card-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: auto; }
+    .card-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: auto; }
 
     .card-tag {
       font-size: 0.68rem;
@@ -593,9 +603,102 @@
       background: var(--bg-subtle);
       color: var(--ink-secondary);
       white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
 
     .card-tag.tag-cyan { background: var(--cyan-soft); color: var(--cyan-ink); }
+
+    /* Gallery Card Micro-Habit Visual Meters (Sun / Water / Thermal Dot) */
+    .card-habit-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 2px;
+      flex-wrap: wrap;
+    }
+
+    .habit-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      height: 22px;
+      padding: 0 7px;
+      border-radius: var(--r-pill);
+      background: var(--bg-page);
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .habit-chip svg { flex-shrink: 0; }
+    .habit-chip.h-sun { background: var(--sem-sun-soft); color: var(--sem-sun-ink); }
+    .habit-chip.h-water { background: var(--cyan-soft); color: var(--cyan-ink); }
+
+    .mini-bars {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .mini-bar-seg {
+      width: 5px;
+      height: 5px;
+      border-radius: 99px;
+      background: rgba(20, 22, 24, 0.12);
+    }
+
+    .h-sun .mini-bar-seg.on { background: var(--sem-sun); }
+    .h-water .mini-bar-seg.on { background: var(--cyan-strong); }
+
+    .therm-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* Detail Sheet 5-Segment Semantic Intensity Meter */
+    .sem-meter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: -2px;
+    }
+
+    .sem-meter-bars {
+      display: inline-flex;
+      gap: 3px;
+      flex: 1;
+    }
+
+    .sem-seg {
+      flex: 1;
+      height: 5px;
+      border-radius: 99px;
+      background: rgba(20, 22, 24, 0.09);
+    }
+
+    .cb-cyan .sem-seg { background: rgba(10, 79, 102, 0.14); }
+    .sem-seg.on-sun { background: var(--sem-sun); }
+    .sem-seg.on-water { background: var(--cyan-strong); }
+    .sem-seg.on-fert { background: var(--sem-fert); }
+
+    .sem-level-txt {
+      font-size: 0.64rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .sem-level-txt.t-sun { color: var(--sem-sun-ink); }
+    .sem-level-txt.t-water { color: var(--cyan-ink); }
+    .sem-level-txt.t-fert { color: var(--sem-fert-ink); }
 
     /* ================= BUTTON SYSTEM (STRICTLY BLACK / WHITE / SKY-CYAN / NEUTRAL GREY) ================= */
     .btn-pill {
@@ -647,16 +750,43 @@
       gap: 12px;
     }
 
+    .shelf-h-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
     .shelf-h-title { margin: 0; font-size: 1.32rem; font-weight: 800; letter-spacing: -0.025em; }
+
+    .howto-toggle-btn {
+      height: 24px;
+      padding: 0 9px;
+      border-radius: var(--r-pill);
+      background: rgba(255, 255, 255, 0.12);
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 0.68rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .howto-toggle-btn:hover,
+    .howto-toggle-btn.active { background: var(--cyan); color: var(--bg-dark); }
+
     .shelf-h-sub { margin: 4px 0 0; font-size: 0.8rem; color: rgba(255, 255, 255, 0.72); }
     .shelf-h-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
-    /* 3-Step Mini Guide Bar inside Shelf Hero so first-time users instantly understand how it works */
+    /* 3-Step Mini Guide Bar: Shown automatically when shelf is empty; auto-collapsed once user has plants! */
     .howto-strip {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 8px;
     }
+
+    .howto-strip.hidden { display: none; }
 
     .howto-step {
       background: var(--bg-dark-card);
@@ -1684,8 +1814,9 @@
     }
 
     .fw-wk.feed {
-      background: var(--cyan);
-      color: var(--bg-dark);
+      background: var(--sem-fert-soft);
+      color: var(--sem-fert-ink);
+      box-shadow: inset 0 0 0 1px rgba(92, 165, 134, 0.35);
     }
 
     .fert-zero-pill {
@@ -2431,7 +2562,10 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       <div class="shelf-hero">
         <div class="shelf-hero-top">
           <div>
-            <h2 class="shelf-h-title">养护提醒 · 我的花架</h2>
+            <div class="shelf-h-title-row">
+              <h2 class="shelf-h-title">养护提醒 · 我的花架</h2>
+              <button type="button" class="howto-toggle-btn" id="btnToggleHowto" aria-expanded="false">用法 ?</button>
+            </div>
             <p class="shelf-h-sub" id="shelfHeaderSub">清楚记着每盆花「上次哪天浇的、下次哪天该浇」</p>
           </div>
           <div class="shelf-h-actions">
@@ -2445,7 +2579,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
           </div>
         </div>
 
-        <div class="howto-strip" aria-label="三步使用说明">
+        <div class="howto-strip hidden" id="howtoStrip" aria-label="三步使用说明">
           <div class="howto-step">
             <span class="howto-num">第 1 步</span>
             <span class="howto-txt">点「+ 添加」勾选家里养的花</span>
@@ -3765,6 +3899,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
     let currentFlowerId = null;
     let detailTab = "quick";
     let pickerMode = "unrecorded";
+    let howtoManualOpen = null;
     let openInlineEditors = {};
     let eggFlowerId = null;
     let eggLineIdx = 0;
@@ -3857,6 +3992,17 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
         heroChip.textContent = "点进来添加花盆";
       }
 
+      // Auto-hide 3-step shelf guide once user has plants; keep manual toggle via "用法 ?"
+      const showHowto = howtoManualOpen !== null ? howtoManualOpen : (total === 0);
+      const howtoEl = $("howtoStrip");
+      const howtoBtn = $("btnToggleHowto");
+      if (howtoEl) howtoEl.classList.toggle("hidden", !showHowto);
+      if (howtoBtn) {
+        howtoBtn.classList.toggle("active", showHowto);
+        howtoBtn.setAttribute("aria-expanded", String(showHowto));
+        howtoBtn.textContent = showHowto ? "收起用法" : "用法 ?";
+      }
+
       if (activeView === "shelf") renderShelfView();
       if ($("pickerModal").classList.contains("open")) renderPickerGrid();
       renderGrid();
@@ -3944,10 +4090,19 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
                   ${isTracked ? "✓ 已养" : "+ 养了"}
                 </button>
               </div>
-              <div class="card-tags">
-                <span class="card-tag tag-cyan">${f.schedule.waterVerb}约${wDays}天</span>
-                <span class="card-tag">${f.rhyme[0]}</span>
-                <span class="card-tag tabular">${f.temp.min}–${f.temp.max}°C</span>
+              <div class="card-habit-row" aria-label="喜光、喜水与适宜温度">
+                <span class="habit-chip h-sun" title="喜光程度 ${f.light.score}/5">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.2M12 19.8V22M4.93 4.93l1.56 1.56M17.51 17.51l1.56 1.56M2 12h2.2M19.8 12H22M4.93 19.07l1.56-1.56M17.51 6.49l1.56-1.56"/></svg>
+                  <span class="mini-bars">${Array.from({ length: 5 }, (_, i) => `<span class="mini-bar-seg ${i < f.light.score ? "on" : ""}"></span>`).join("")}</span>
+                </span>
+                <span class="habit-chip h-water" title="需水程度 ${f.water.score}/5（${f.schedule.waterVerb}约${wDays}天）">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+                  <span class="mini-bars">${Array.from({ length: 5 }, (_, i) => `<span class="mini-bar-seg ${i < f.water.score ? "on" : ""}"></span>`).join("")}</span>
+                </span>
+                <span class="habit-chip tabular" title="舒适温度 ${f.temp.min}–${f.temp.max}°C">
+                  <span class="therm-dot" style="background:${tempColorAt((f.temp.min + f.temp.max) / 2)};"></span>
+                  <span>${f.temp.min}–${f.temp.max}°C</span>
+                </span>
               </div>
             </div>
           </article>
@@ -4239,34 +4394,65 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       "marguerite":     { lightZone: "direct",   lightCap: "南阳台全日晒", waterMode: "shallow-moist", waterCap: "花期勤浇透",   cold: "<2°搬屋",     heat: ">32°轻剪避暑", year: "GBBBBGDDGBBB", mix: [["通用营养土", 80, "#141618"], ["珍珠岩", 20, "#8FE0F5"]], ph: [6.0, 7.0, "疏松通用"] }
     };
 
+    /* Interpolates cool icy-cyan (0°C) -> sky-cyan (18°C) -> warm sunlit apricot (36°C) like Apple Weather */
+    function tempColorAt(deg) {
+      const t = Math.max(0, Math.min(1, deg / 36));
+      const lerp = (a, b, k) => Math.round(a + (b - a) * k);
+      let r, g, b;
+      if (t < 0.5) {
+        const k = t * 2;
+        r = lerp(108, 42, k); g = lerp(200, 192, k); b = lerp(242, 224, k);
+      } else {
+        const k = (t - 0.5) * 2;
+        r = lerp(42, 242, k); g = lerp(192, 156, k); b = lerp(224, 75, k);
+      }
+      return `rgb(${r}, ${g}, ${b})`;
+    }
+
+    function renderSemMeter(score, kind) {
+      const labels = {
+        sun:   ["", "极耐阴", "柔光佳", "喜明亮", "喜直晒", "爱暴晒"],
+        water: ["", "极耐旱", "宁干勿湿", "干透浇", "喜微潮", "大水牛"],
+        fert:  ["", "免肥/极少", "少薄肥", "均衡肥", "喜薄肥", "大肥党"]
+      };
+      const cls = kind === "sun" ? "on-sun" : kind === "water" ? "on-water" : "on-fert";
+      const tCls = kind === "sun" ? "t-sun" : kind === "water" ? "t-water" : "t-fert";
+      return `
+        <div class="sem-meter-row">
+          <div class="sem-meter-bars" aria-label="${labels[kind][score] || ""}">
+            ${Array.from({ length: 5 }, (_, i) => `<span class="sem-seg ${i < score ? cls : ""}"></span>`).join("")}
+          </div>
+          <span class="sem-level-txt ${tCls}">${labels[kind][score] || ""}</span>
+        </div>`;
+    }
+
     function renderLightDiagram(f) {
       const v = PLANT_VISUALS[f.id] || { lightZone: "direct", lightCap: "明亮窗边" };
-      // Minimalist architectural window + sun rays + pot placement cross-section (148x46)
+      // Warm sunlit amber rays shining through minimalist window onto pot!
       const potX = v.lightZone === "direct" ? 42 : v.lightZone === "indirect" ? 84 : 114;
       const rays = v.lightZone === "direct"
-        ? `<path d="M18 11 L52 38 M22 6 L64 34 M14 19 L42 40" stroke="#20B5DC" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>`
+        ? `<path d="M18 11 L52 38 M22 6 L64 34 M14 19 L42 40" stroke="#EFA634" stroke-width="2" stroke-linecap="round" opacity="0.9"/>`
         : v.lightZone === "indirect"
-          ? `<path d="M22 10 L82 32 M22 18 L74 38" stroke="#8FE0F5" stroke-width="1.6" stroke-dasharray="3 2.5" stroke-linecap="round"/><rect x="20" y="6" width="5" height="32" rx="2" fill="#E5F6FC" stroke="#8FE0F5" stroke-width="1"/>`
+          ? `<path d="M22 10 L82 32 M22 18 L74 38" stroke="#F2BA5A" stroke-width="1.7" stroke-dasharray="3 2.5" stroke-linecap="round"/><rect x="20" y="6" width="5" height="32" rx="2" fill="#FDF5E6" stroke="#EFA634" stroke-width="1"/>`
           : `<path d="M22 10 L54 24 M22 18 L46 30" stroke="#CBD2D9" stroke-width="1.5" stroke-dasharray="2.5 2.5" stroke-linecap="round"/><rect x="88" y="8" width="52" height="30" rx="6" fill="rgba(20,22,24,0.05)"/>`;
       const svg = `
         <svg class="viz-svg" viewBox="0 0 148 44" aria-hidden="true">
           <line x1="6" y1="39" x2="142" y2="39" stroke="#D5DCE2" stroke-width="1.5" stroke-linecap="round"/>
           <rect x="10" y="5" width="8" height="34" rx="2.5" fill="#141618"/>
-          <circle cx="14" cy="12" r="2.2" fill="#8FE0F5"/>
+          <circle cx="14" cy="12" r="2.5" fill="#EFA634"/>
           ${rays}
           <g transform="translate(${potX}, 0)">
             <path d="M-8 27 h16 l-2.5 11.5 h-11 z" fill="#141618"/>
-            <path d="M0 27 v-8 M0 23 c-5 -2 -6 -6 -2 -8 c2 2 2 5 2 8 M0 23 c5 -2 6 -6 2 -8 c-2 2 -2 5 -2 8" fill="none" stroke="#20B5DC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M0 27 v-8 M0 23 c-5 -2 -6 -6 -2 -8 c2 2 2 5 2 8 M0 23 c5 -2 6 -6 2 -8 c-2 2 -2 5 -2 8" fill="none" stroke="#5CA586" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
           </g>
         </svg>`;
-      return `<div class="viz-stage">${svg}<div class="viz-cap-row"><span>窗户</span><span class="viz-cap-hi">${v.lightCap}</span><span>室内</span></div></div>`;
+      return `${renderSemMeter(f.light.score, "sun")}<div class="viz-stage">${svg}<div class="viz-cap-row"><span>窗户</span><span class="viz-cap-hi" style="color:var(--sem-sun-ink);">${v.lightCap}</span><span>室内</span></div></div>`;
     }
 
     function renderWaterDiagram(f) {
       const v = PLANT_VISUALS[f.id] || { waterMode: "mid-dry", waterCap: "土干再浇" };
       let svg = "";
       if (v.waterMode === "hydro-bulb") {
-        // Glass bottle cross-section showing 2mm air gap under bulb + roots in water
         svg = `
           <svg class="viz-svg" viewBox="0 0 148 44" aria-hidden="true">
             <path d="M56 7 h36 l-6 13 l8 18 a3 3 0 0 1 -3 4 h-34 a3 3 0 0 1 -3 -4 l8 -18 z" fill="#FFFFFF" stroke="#141618" stroke-width="1.6"/>
@@ -4277,20 +4463,18 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
             <text x="115" y="26.5" font-size="7.5" font-weight="800" fill="#0A4F66">悬空2mm</text>
           </svg>`;
       } else if (v.waterMode === "orchid-roots") {
-        // Side-by-side green root (skip) vs silver-grey root (water now)
         svg = `
           <svg class="viz-svg" viewBox="0 0 148 44" aria-hidden="true">
-            <rect x="14" y="6" width="52" height="32" rx="10" fill="#E9F5F2" stroke="#4BA39B" stroke-width="1.3"/>
-            <path d="M27 14 c-2 6 3 12 0 17 M34 13 c3 6 -2 12 1 18" stroke="#2F8E84" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-            <text x="42" y="25" font-size="8.5" font-weight="800" fill="#1D645D">绿根</text>
-            <text x="42" y="33.5" font-size="7" font-weight="700" fill="#1D645D">不浇</text>
+            <rect x="14" y="6" width="52" height="32" rx="10" fill="#EDF6F1" stroke="#5CA586" stroke-width="1.3"/>
+            <path d="M27 14 c-2 6 3 12 0 17 M34 13 c3 6 -2 12 1 18" stroke="#3F8E6F" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+            <text x="42" y="25" font-size="8.5" font-weight="800" fill="#2B624B">绿根</text>
+            <text x="42" y="33.5" font-size="7" font-weight="700" fill="#2B624B">不浇</text>
             <rect x="82" y="6" width="52" height="32" rx="10" fill="#FFFFFF" stroke="#141618" stroke-width="1.4"/>
             <path d="M95 14 c-2 6 3 12 0 17 M102 13 c3 6 -2 12 1 18" stroke="#B6C0C9" stroke-width="2.4" fill="none" stroke-linecap="round"/>
             <text x="110" y="25" font-size="8.5" font-weight="800" fill="#141618">白根</text>
             <text x="110" y="33.5" font-size="7" font-weight="800" fill="#0A4F66">该浇</text>
           </svg>`;
       } else {
-        // Pot cross-section showing dry top depth vs moist sky-cyan bottom zone
         const dryH = v.waterMode === "shallow-moist" ? 7 : v.waterMode === "mid-dry" ? 15 : 23;
         const lineY = 10 + dryH;
         const depthTxt = v.waterMode === "shallow-moist" ? "表土干" : v.waterMode === "mid-dry" ? "干2cm" : "全干透";
@@ -4307,26 +4491,27 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
           </svg>`;
       }
       const wDays = getRecommendedWaterDays(f);
-      return `<div class="viz-stage">${svg}<div class="viz-cap-row"><span class="viz-cap-hi">${v.waterCap}</span><span style="white-space:nowrap;">约${wDays}天</span></div></div>`;
+      return `${renderSemMeter(f.water.score, "water")}<div class="viz-stage">${svg}<div class="viz-cap-row"><span class="viz-cap-hi">${v.waterCap}</span><span style="white-space:nowrap;">约${wDays}天</span></div></div>`;
     }
 
     function renderFertDiagram(f) {
       const fDays = getRecommendedFertDays(f);
       const seasonTag = currentSeason === "warm" ? "本季" : "秋冬";
+      const meter = renderSemMeter(f.fert.score, "fert");
       if (f.id === "tulip-hydro") {
-        return `<div class="viz-stage"><div class="fert-zero-pill">${ICONS.water}<span>纯清水 · 0 肥</span></div><div class="viz-cap-row"><span>自带营养</span><span class="viz-cap-hi">禁倒营养液</span></div></div>`;
+        return `${meter}<div class="viz-stage"><div class="fert-zero-pill">${ICONS.water}<span>纯清水 · 0 肥</span></div><div class="viz-cap-row"><span>自带营养</span><span class="viz-cap-hi">禁倒营养液</span></div></div>`;
       }
       if (fDays === 0) {
-        return `<div class="viz-stage"><div class="fert-zero-pill"><span>${seasonTag}科学停肥</span></div><div class="viz-cap-row"><span>休眠/花期</span><span class="viz-cap-hi">防烧根落蕾</span></div></div>`;
+        return `${meter}<div class="viz-stage"><div class="fert-zero-pill" style="color:var(--ink-secondary);"><span>${seasonTag}科学停肥</span></div><div class="viz-cap-row"><span>休眠/花期</span><span class="viz-cap-hi" style="color:var(--sem-fert-ink);">防烧根落蕾</span></div></div>`;
       }
-      // Show 4-week cadence visual (10d -> wks 1,2,4; 14d -> wks 1,3; 21d -> wk 1)
       const activeWks = fDays <= 10 ? [1, 2, 4] : fDays <= 15 ? [1, 3] : [1];
       return `
+        ${meter}
         <div class="viz-stage">
           <div class="fert-weeks">
             ${[1, 2, 3, 4].map(w => `<span class="fw-wk ${activeWks.includes(w) ? "feed" : ""}">W${w}${activeWks.includes(w) ? "·肥" : ""}</span>`).join("")}
           </div>
-          <div class="viz-cap-row"><span>每月频率</span><span class="viz-cap-hi">约每 ${fDays} 天薄肥</span></div>
+          <div class="viz-cap-row"><span>每月频率</span><span class="viz-cap-hi" style="color:var(--sem-fert-ink);">约每 ${fDays} 天薄肥</span></div>
         </div>`;
     }
 
@@ -4335,10 +4520,18 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       const clamp = t => Math.max(0, Math.min(100, (t / 36) * 100));
       const left = clamp(f.temp.min);
       const width = Math.max(16, clamp(f.temp.max) - left);
+      const cStart = tempColorAt(f.temp.min);
+      const cEnd   = tempColorAt(f.temp.max);
+      const midTemp = (f.temp.min + f.temp.max) / 2;
+      const thermalLabel = midTemp <= 16 ? "偏喜凉爽" : midTemp >= 23 ? "偏喜温暖" : "温和舒适";
       return `
+        <div class="sem-meter-row">
+          <span style="font-size:0.64rem;font-weight:700;color:rgba(255,255,255,0.62);">温度偏好</span>
+          <span class="sem-level-txt" style="color:${cEnd};">${thermalLabel}</span>
+        </div>
         <div class="viz-stage">
-          <div class="viz-cap-row"><span>0°</span><span class="viz-cap-hi">舒适 ${f.temp.min}–${f.temp.max}°C</span><span>36°</span></div>
-          <div class="cb-temp-bar" style="margin:2px 0;"><div class="cb-temp-spot" style="left:${left}%;width:${width}%"></div></div>
+          <div class="viz-cap-row"><span>0°</span><span class="viz-cap-hi" style="color:${cStart};">${f.temp.min}–${f.temp.max}°C</span><span>36°</span></div>
+          <div class="cb-temp-bar" style="margin:2px 0;background:linear-gradient(90deg, rgba(108,200,242,0.18), rgba(242,156,75,0.22));"><div class="cb-temp-spot" style="left:${left}%;width:${width}%;background:linear-gradient(90deg, ${cStart}, ${cEnd});"></div></div>
           <div class="viz-cap-row"><span>${v.cold}</span><span>${v.heat}</span></div>
         </div>`;
     }
@@ -4545,28 +4738,28 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
           ${safetyHtml}
           <div class="care-bento-grid">
             <button type="button" class="care-bento-card cb-white" data-expand-card>
-              <div class="cb-head"><span class="cb-k">${ICONS.sun} 摆哪晒</span><span class="cb-expand-tag">详情 ▾</span></div>
+              <div class="cb-head"><span class="cb-k" style="opacity:1;color:var(--sem-sun-ink);"><span style="color:var(--sem-sun);display:inline-flex;">${ICONS.sun}</span> 摆哪晒</span><span class="cb-expand-tag">详情 ▾</span></div>
               <div class="cb-main">${f.light.short}</div>
               ${renderLightDiagram(f)}
               <div class="cb-more">${f.light.more}</div>
             </button>
 
             <button type="button" class="care-bento-card cb-cyan" data-expand-card>
-              <div class="cb-head"><span class="cb-k">${ICONS.water} 怎么浇</span><span class="cb-expand-tag">详情 ▾</span></div>
+              <div class="cb-head"><span class="cb-k" style="opacity:1;color:var(--cyan-ink);"><span style="color:var(--cyan-strong);display:inline-flex;">${ICONS.water}</span> 怎么浇</span><span class="cb-expand-tag">详情 ▾</span></div>
               <div class="cb-main">${f.water.short}</div>
               ${renderWaterDiagram(f)}
               <div class="cb-more">${f.water.more}</div>
             </button>
 
             <button type="button" class="care-bento-card cb-white" data-expand-card>
-              <div class="cb-head"><span class="cb-k">${ICONS.fert} 怎么喂</span><span class="cb-expand-tag">详情 ▾</span></div>
+              <div class="cb-head"><span class="cb-k" style="opacity:1;color:var(--sem-fert-ink);"><span style="color:var(--sem-fert);display:inline-flex;">${ICONS.fert}</span> 怎么喂</span><span class="cb-expand-tag">详情 ▾</span></div>
               <div class="cb-main">${f.fert.short}</div>
               ${renderFertDiagram(f)}
               <div class="cb-more">${f.fert.more}</div>
             </button>
 
             <button type="button" class="care-bento-card cb-dark" data-expand-card>
-              <div class="cb-head"><span class="cb-k">${ICONS.temp} 看温度</span><span class="cb-expand-tag">详情 ▾</span></div>
+              <div class="cb-head"><span class="cb-k" style="opacity:1;color:rgba(255,255,255,0.88);"><span style="color:var(--cyan);display:inline-flex;">${ICONS.temp}</span> 看温度</span><span class="cb-expand-tag">详情 ▾</span></div>
               <div class="cb-main tabular">${f.temp.short}</div>
               ${renderTempDiagram(f)}
               <div class="cb-more">${f.temp.more}</div>
@@ -4974,6 +5167,11 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 
       $("btnBellShelf").addEventListener("click", () => switchView("shelf"));
       $("heroShelfTile").addEventListener("click", () => switchView("shelf"));
+      $("btnToggleHowto").addEventListener("click", () => {
+        const curVisible = !$("howtoStrip").classList.contains("hidden");
+        howtoManualOpen = !curVisible;
+        syncGlobalStatus();
+      });
 
       // Quick Multi-Select Plant Picker Modal
       const openPicker = () => { renderPickerGrid(); $("pickerModal").classList.add("open"); };
