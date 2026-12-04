@@ -367,10 +367,35 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
       margin-bottom: 10px;
       font-size: 0.78rem;
       font-weight: 700;
     }
+
+    .troupe-head-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .clinic-mini-pill {
+      height: 26px;
+      padding: 0 10px;
+      border-radius: var(--r-pill);
+      background: var(--cyan-soft);
+      color: var(--cyan-ink);
+      font-size: 0.71rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .clinic-mini-pill:hover { background: var(--cyan); color: var(--bg-dark); }
 
     .mini-box-pill {
       display: inline-flex;
@@ -1279,6 +1304,173 @@
       line-height: 1.5;
       color: var(--ink-primary);
     }
+
+    /* ================= FLOWER CLINIC TRIAGE MODAL ================= */
+    .clinic-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .clinic-tab {
+      height: 32px;
+      padding: 0 11px;
+      border-radius: var(--r-pill);
+      background: var(--bg-page);
+      color: var(--ink-secondary);
+      font-size: 0.74rem;
+      font-weight: 700;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .clinic-tab:hover { background: var(--cyan-soft); color: var(--cyan-ink); }
+    .clinic-tab.active { background: var(--bg-dark); color: #FFFFFF; }
+
+    .clinic-verdict {
+      background: var(--cyan-soft);
+      color: var(--cyan-ink);
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      line-height: 1.45;
+      text-align: left;
+    }
+
+    .clinic-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      text-align: left;
+    }
+
+    .clinic-step-item {
+      background: var(--bg-page);
+      border-radius: 14px;
+      padding: 9px 11px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.78rem;
+      line-height: 1.5;
+      color: var(--ink-primary);
+    }
+
+    .clinic-step-num {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--bg-dark);
+      color: var(--cyan);
+      font-size: 0.68rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .clinic-avoid {
+      background: var(--alert-soft);
+      color: #8A241A;
+      border-radius: 14px;
+      padding: 9px 12px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      line-height: 1.45;
+      text-align: left;
+    }
+
+    /* ================= SHELF PROTECTIVE STAGE STRIP (ACCLIMATING / BUDDING) ================= */
+    .stage-pill {
+      display: inline-flex;
+      align-items: center;
+      height: 20px;
+      padding: 0 7px;
+      border-radius: var(--r-pill);
+      background: var(--sem-sun-soft);
+      color: var(--sem-sun-ink);
+      font-size: 0.67rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .stage-guard-strip {
+      background: var(--sem-sun-soft);
+      color: var(--sem-sun-ink);
+      border-radius: 14px;
+      padding: 9px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .stage-done-btn {
+      height: 26px;
+      padding: 0 9px;
+      border-radius: var(--r-pill);
+      background: var(--bg-card);
+      color: var(--ink-primary);
+      font-size: 0.68rem;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .stage-done-btn:hover { background: var(--bg-dark); color: #FFFFFF; }
+
+    .stage-opt-chip {
+      height: 28px;
+      padding: 0 10px;
+      border-radius: var(--r-pill);
+      background: var(--bg-card);
+      color: var(--ink-secondary);
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .stage-opt-chip.active {
+      background: var(--bg-dark);
+      color: var(--cyan);
+    }
+
+    /* ================= KEEP vs PRUNE GUIDE CARD ================= */
+    .prune-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 8px;
+    }
+
+    .prune-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.78rem;
+      line-height: 1.45;
+      color: var(--ink-primary);
+    }
+
+    .prune-tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 21px;
+      padding: 0 7px;
+      border-radius: 7px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .prune-tag.keep { background: var(--sem-fert-soft); color: var(--sem-fert-ink); }
+    .prune-tag.cut  { background: var(--bg-dark); color: var(--cyan); }
 
     .sci-banner {
       background: var(--cyan-soft);
@@ -2536,10 +2728,16 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
         <div class="bento-tile tile-troupe" aria-label="5 只 3D 花偶守护团，点击互动">
           <div class="troupe-head">
             <span>3D 守护花偶 · 戳小偶听吐槽</span>
-            <button type="button" class="mini-box-pill" id="btnBlindBox" title="随机抽一盆花看看">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
-              <span>随机抽一盆</span>
-            </button>
+            <div class="troupe-head-actions">
+              <button type="button" class="clinic-mini-pill" data-open-clinic="buds" title="消苞、黄叶、留不留嫩芽 3 秒排查">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                <span>花草急诊</span>
+              </button>
+              <button type="button" class="mini-box-pill" id="btnBlindBox" title="随机抽一盆花看看">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+                <span>随机抽一盆</span>
+              </button>
+            </div>
           </div>
           <div class="troupe-row" id="heroTroupe"></div>
         </div>
@@ -2575,6 +2773,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
               <span>加手机日历</span>
             </button>
+            <button type="button" class="btn-pill btn-dark-ghost" data-open-clinic="buds">花草急诊</button>
             <button type="button" class="btn-pill btn-dark-ghost" id="btnOpenBackup">备份</button>
           </div>
         </div>
@@ -2813,6 +3012,23 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
         <button type="button" class="btn-pill btn-cyan" id="btnWxCopyUrl" style="flex:1;height:40px;">复制网址去浏览器打开</button>
       </div>
       <button type="button" class="text-link-btn" id="btnWxForceIcs" style="margin:0 auto;">仍尝试直接下载 .ics 文件</button>
+    </div>
+  </div>
+
+  <!-- ================= FLOWER CLINIC SYMPTOM TRIAGE MODAL ================= -->
+  <div class="modal-backdrop" id="clinicModal" role="dialog" aria-modal="true" aria-labelledby="clinicTitle">
+    <div class="clean-modal" style="max-width:440px;text-align:left;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <div>
+          <h2 style="margin:0;font-size:1.06rem;font-weight:800;" id="clinicTitle">花草急诊 · 3 秒排雷</h2>
+          <p style="margin:2px 0 0;font-size:0.72rem;color:var(--ink-muted);">点一下你正遇到的问题，直接看怎么处理</p>
+        </div>
+        <button type="button" class="icon-btn" id="btnCloseClinic" aria-label="关闭花草急诊">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="clinic-tabs" id="clinicTabs"></div>
+      <div id="clinicBody" style="display:flex;flex-direction:column;gap:9px;overflow-y:auto;"></div>
     </div>
   </div>
 
@@ -3459,6 +3675,16 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       return { rec, min: pair[0], max: pair[1], locked: false, lockReason: "" };
     }
 
+    const STAGE_META = {
+      normal:      { label: "正常生长", pill: "", strip: "", doneLabel: "", fertPause: "" },
+      acclimating: { label: "刚买缓苗", pill: "缓苗护苞", strip: "刚到家 7 天内：不换盆、不施肥、先放亮堂通风散光处稳花苞", doneLabel: "已缓好 ✓", fertPause: "缓苗期自动停肥（满 7 天再恢复，防烧根掉苞）" },
+      budding:     { label: "带花苞",   pill: "带花苞",   strip: "花苞稳开期：暂停施肥、别猛换位置，戳土干了再沿盆边浇水", doneLabel: "开完了 ✓", fertPause: "带花苞期自动停肥（防花苞发黄早落）" }
+    };
+
+    function getPlantStage(rec) {
+      return (rec && rec.stage && STAGE_META[rec.stage]) ? rec.stage : "normal";
+    }
+
     function getEffectiveWaterDays(f, rec) {
       const wb = getWaterBounds(f);
       if (rec && typeof rec.customWaterDays === "number") {
@@ -3468,6 +3694,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
     }
 
     function getEffectiveFertDays(f, rec) {
+      if (getPlantStage(rec) !== "normal") return 0;
       const fb = getFertBounds(f);
       if (fb.locked) return 0;
       if (rec && typeof rec.customFertDays === "number") {
@@ -3656,6 +3883,31 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       showToast(rec.spot ? `已标注摆放位置：${rec.spot}` : "已清除位置标注");
     }
 
+    function setPlantStage(flowerId, stage) {
+      const f = getPlantById(flowerId);
+      const rec = shelfData[flowerId];
+      if (!f || !rec) return;
+      const nextStage = STAGE_META[stage] ? stage : "normal";
+      rec.stage = nextStage;
+      if (nextStage === "normal") {
+        const fDays = getEffectiveFertDays(f, rec);
+        if (fDays > 0 && !rec.nextFertAt) {
+          const base = rec.lastFertAt ? startOfDay(rec.lastFertAt) : startOfDay();
+          rec.nextFertAt = base + fDays * DAY_MS;
+        }
+      }
+      const logTxt = nextStage === "acclimating"
+        ? "开启「刚买缓苗」护苞模式（自动停肥）"
+        : nextStage === "budding"
+          ? "开启「带花苞」稳开模式（自动停肥）"
+          : "切回「正常生长」状态";
+      rec.logs = rec.logs || [];
+      rec.logs.unshift({ type: "note", text: logTxt, at: Date.now() });
+      rec.logs = rec.logs.slice(0, 30);
+      saveShelf();
+      showToast(`「${f.name}」${logTxt}`);
+    }
+
     function removeFromShelf(flowerId) {
       const f = getPlantById(flowerId);
       delete shelfData[flowerId];
@@ -3731,6 +3983,11 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       const f = getPlantById(flowerId);
       const rec = shelfData[flowerId];
       if (!f || !rec) return;
+      const stage = getPlantStage(rec);
+      if (stage !== "normal") {
+        showToast(STAGE_META[stage].fertPause);
+        return;
+      }
       const fb = getFertBounds(f);
       if (fb.locked) {
         showToast(fb.lockReason);
@@ -3779,6 +4036,11 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
         saveShelf();
         showToast(`已设为每 ${target} 天${f.schedule.waterVerb}（安全范围 ${wb.min}–${wb.max} 天）`);
       } else {
+        const stage = getPlantStage(rec);
+        if (stage !== "normal") {
+          showToast(STAGE_META[stage].fertPause);
+          return;
+        }
         const fb = getFertBounds(f);
         if (fb.locked) {
           showToast(fb.lockReason);
@@ -4127,7 +4389,10 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       const isWaterDue = !isUnrecorded && dw !== null && dw <= 0;
       const isFertDue = fDays > 0 && df !== null && df <= 0;
       const isDue = isUnrecorded || isWaterDue || isFertDue;
-      const isCustomized = (wDays !== wb.rec) || (!fb.locked && fDays !== fb.rec);
+      const stage = getPlantStage(rec);
+      const stageMeta = STAGE_META[stage];
+      const isStagePaused = stage !== "normal";
+      const isCustomized = (wDays !== wb.rec) || (!fb.locked && !isStagePaused && fDays !== fb.rec);
       const seasonTag = currentSeason === "warm" ? "春夏暖季" : "秋冬凉季";
 
       const elapsed = dw === null ? 0 : Math.max(0, wDays - dw);
@@ -4161,6 +4426,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
             <div style="flex:1;min-width:0;">
               <div class="rem-name-row">
                 <h3 class="rem-name" ${thumbClickAttr}>${safeName}</h3>
+                ${isStagePaused ? `<span class="stage-pill">${stageMeta.pill}</span>` : ""}
                 ${safeSpot ? `<span class="spot-pill">${safeSpot}</span>` : ""}
                 <span class="rem-due-pill ${pillCls}">${pillTxt}</span>
               </div>
@@ -4172,6 +4438,13 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
               </button>
             </div>
           </div>
+
+          ${isStagePaused ? `
+            <div class="stage-guard-strip">
+              <span>${stageMeta.strip}</span>
+              <button type="button" class="stage-done-btn" data-set-stage="${f.id}:normal">${stageMeta.doneLabel}</button>
+            </div>
+          ` : ""}
 
           <!-- CRYSTAL-CLEAR BOARDING-PASS TIMELINE: 上次日期 ── 每N天 → 下次日期 -->
           <div class="rem-track-box">
@@ -4202,9 +4475,9 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
           <!-- CLEAR FERTILIZER STATUS ROW -->
           <div class="rem-fert-row">
             <div>
-              <div style="font-weight:800;color:var(--ink-primary);">施肥：${fDays > 0 ? formatFutureDate(rec.nextFertAt) : "本季科学停肥"}</div>
+              <div style="font-weight:800;color:var(--ink-primary);">施肥：${isStagePaused ? (stage === "acclimating" ? "缓苗期自动停肥" : "花苞期自动停肥") : (fDays > 0 ? formatFutureDate(rec.nextFertAt) : "本季科学停肥")}</div>
               <div style="font-size:0.7rem;color:var(--ink-muted);margin-top:1px;">
-                ${fDays > 0 ? `上次：${formatShortDate(rec.lastFertAt)} · 每 ${fDays} 天` : escHtml(f.schedule.fertNote)}
+                ${isStagePaused ? stageMeta.fertPause : (fDays > 0 ? `上次：${formatShortDate(rec.lastFertAt)} · 每 ${fDays} 天` : escHtml(f.schedule.fertNote))}
               </div>
             </div>
             ${fDays > 0 ? `<button type="button" class="fert-mini-btn" data-do-fert="${f.id}">今天施了肥</button>` : ""}
@@ -4250,10 +4523,10 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
             <div class="cycle-row">
               <div>
                 <div style="font-size:0.78rem;font-weight:800;">施肥周期</div>
-                <div class="sci-range-sub">${fb.locked ? fb.lockReason : `科学安全范围 ${fb.min}–${fb.max} 天（推荐 ${fb.rec} 天，可减至停肥）`}</div>
+                <div class="sci-range-sub">${isStagePaused ? stageMeta.fertPause : (fb.locked ? fb.lockReason : `科学安全范围 ${fb.min}–${fb.max} 天（推荐 ${fb.rec} 天，可减至停肥）`)}</div>
               </div>
-              ${fb.locked ? `
-                <button type="button" class="fert-locked-pill" data-shelf-adj="${f.id}:fert:2">本季科学停肥</button>
+              ${(isStagePaused || fb.locked) ? `
+                <button type="button" class="fert-locked-pill" data-shelf-adj="${f.id}:fert:2">${isStagePaused ? (stage === "acclimating" ? "缓苗期停肥" : "花苞期停肥") : "本季科学停肥"}</button>
               ` : `
                 <div class="stepper">
                   <button type="button" class="step-btn ${fDays === 0 ? "is-capped" : ""}" data-shelf-adj="${f.id}:fert:-2" aria-label="缩短施肥周期">-</button>
@@ -4261,6 +4534,14 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
                   <button type="button" class="step-btn ${fDays >= fb.max ? "is-capped" : ""}" data-shelf-adj="${f.id}:fert:2" aria-label="延长施肥周期">+</button>
                 </div>
               `}
+            </div>
+            <div class="spot-edit-row">
+              <span style="font-size:0.74rem;font-weight:700;color:var(--ink-secondary);">当前状态（护苞 / 缓苗自动停肥）：</span>
+              <div class="when-chips">
+                <button type="button" class="stage-opt-chip ${stage === "normal" ? "active" : ""}" data-set-stage="${f.id}:normal">正常生长</button>
+                <button type="button" class="stage-opt-chip ${stage === "acclimating" ? "active" : ""}" data-set-stage="${f.id}:acclimating">刚买缓苗 (7天)</button>
+                <button type="button" class="stage-opt-chip ${stage === "budding" ? "active" : ""}" data-set-stage="${f.id}:budding">带花苞</button>
+              </div>
             </div>
             <div class="spot-edit-row">
               <span style="font-size:0.74rem;font-weight:700;color:var(--ink-secondary);">摆放位置 / 备注：</span>
@@ -4568,6 +4849,190 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
         </div>`;
     }
 
+    /* ================= FLOWER CLINIC TRIAGE & KEEP-VS-PRUNE DATA ================= */
+    const CLINIC_GUIDES = [
+      {
+        key: "buds",
+        tab: "花苞黄了 / 没开就掉",
+        verdict: "90% 的消苞不是缺肥，而是「刚搬家换环境、光照骤减、或带苞施肥/浇太勤闷根」引起的自我保命。",
+        steps: [
+          "先看是不是刚买或刚挪位置：从大棚强光搬进室内，头 7 天容易掉 1–2 个小苞，放明亮通风窗边（每天 3–4 小时柔光），别反复搬来搬去。",
+          "手指戳土 2–3cm 测干湿：月季、天竺葵、死不了土一直湿潮最爱闷根掉苞；等土干到对应深度再浇到底孔出水，5 分钟后倒空托盘。",
+          "已有花苞立刻停肥，只给清水：等这茬花全开完剪掉残花，再按「1g 水溶肥兑 2 瓶矿泉水(1000ml)」恢复补肥；非缓苗期给月季/死不了补足每天 4–6 小时直射光。"
+        ],
+        avoid: "千万别做：看到掉花苞就狂浇水、乱加催花肥、或立刻换大盆洗根——这三件事会让剩下花苞在 3 天内全掉光。"
+      },
+      {
+        key: "shoots",
+        tab: "新嫩芽要不要剪？",
+        verdict: "苗旺、带 2–5 个花苞且冒出 1–2 根浅红/嫩绿壮芽 → 全部留着别剪！新叶做光合作用反而帮花苞鼓大。",
+        steps: [
+          "浅红或嫩绿壮芽（茎杆饱满、顶端带小叶尖）：坚决留着！它能制造养分喂花苞，这茬开完它就是下一批开花主力枝。",
+          "只有「盲枝」或「超密侧蕾」才剪：芽长到 5–8cm 顶头秃没花苞，或一根枝上挤着 4 个以上细弱侧芽时，剪掉最弱那几根。",
+          "月季土表下嫁接口蹿出的「砧木野芽」（7 片小叶、细长多刺、叶色明显不同）：直接从最基部掰掉，避免白抢养分。"
+        ],
+        avoid: "千万别做：新买的旺盛月季带着 3 个花苞刚长 1 根浅红嫩芽就顺手掐掉——既伤元气，也不会让现有花苞开得更快。"
+      },
+      {
+        key: "newpot",
+        tab: "刚买带花苞怎么养？",
+        verdict: "新花带苞到家头 7 天牢记「3 个不」：不换盆、不施肥、不暴晒，稳过缓苗期花苞就能顺利绽放。",
+        steps: [
+          "放亮堂且有空气流动的窗边（散射光或早晚 2 小时柔光），远离空调与暖气出风口，7 天内固定位置别折腾。",
+          "保留原装塑料盆（嫌不好看直接套进外盆里），手指戳土 2cm 干了再沿盆边慢浇到底孔出水，倒掉托盘余水。",
+          "在「我的花架」点开这盆花的「改日期 / 调天数」→ 切换为「刚买缓苗 (7天)」，系统会自动暂停施肥提醒帮你护苞。"
+        ],
+        avoid: "千万别做：花市抱回家或快递刚拆箱，就急着抖掉原土换大瓷盆 + 埋底肥 + 端去正午大太阳下猛晒。"
+      },
+      {
+        key: "yellow",
+        tab: "黄叶 / 叶尖焦枯",
+        verdict: "先看黄叶长在「底部老叶」还是「顶部新叶」，再戳土 2cm 摸干湿，3 秒分清是涝了、旱了还是缺酸。",
+        steps: [
+          "底部老叶发黄一碰就掉 + 盆土还潮：多半是浇太勤闷根。立刻停水搬通风处，等手指戳土 3cm 干松再浇。",
+          "叶尖发焦发脆 + 端盆发轻：空气太干或缺水。沿盆边浇到底孔出水；杜鹃、铃兰、绣球可向周围空气喷细雾（别喷花朵）。",
+          "顶部新叶发黄但叶脉仍绿（蓝莓、杜鹃、茉莉常见）：土变碱缺铁。用 1g 螯合铁兑 2 瓶矿泉水(1000ml) 灌根，10 天 1 次连用 2 次。"
+        ],
+        avoid: "千万别做：不摸土就凭感觉浇水，或在叶黄虚弱时盲目加浓肥——烂根和烧根都会加速整盆黄叶。"
+      },
+      {
+        key: "droop",
+        tab: "突然垂头 / 茎干发黑",
+        verdict: "先捏一下茎干基部：硬挺只是干渴，浇水 2 小时弹回；发黑发软就是沤烂黑腐，必须立刻剪枝保种！",
+        steps: [
+          "茎干硬挺、土干盆轻（绣球、洋菊、玛格丽特常见）：搬阴凉处，沿盆边慢浇到底孔渗水，2–3 小时基本完全支棱回来。",
+          "茎基发黑发软（天竺葵、丽格海棠、死不了常见）：用干净剪刀在黑斑上方 2cm 处剪下健康绿枝（切口必须纯绿无黑点）。",
+          "健康绿枝晾干切口 2 小时，插进微润新土或珍珠岩（手捏成团不滴水），放亮堂散射光处 10–14 天生根成新盆。"
+        ],
+        avoid: "千万别做：看到垂头就搬去烈日下晒，或者茎干已经发黑变软了还继续猛浇水泡盆。"
+      }
+    ];
+
+    let clinicTabKey = "buds";
+
+    function renderClinic() {
+      const cur = CLINIC_GUIDES.find(g => g.key === clinicTabKey) || CLINIC_GUIDES[0];
+      $("clinicTabs").innerHTML = CLINIC_GUIDES.map(g => `
+        <button type="button" class="clinic-tab ${g.key === cur.key ? "active" : ""}" data-clinic-tab="${g.key}">${g.tab}</button>
+      `).join("");
+      $("clinicBody").innerHTML = `
+        <div class="clinic-verdict">${cur.verdict}</div>
+        <div class="clinic-steps">
+          ${cur.steps.map((s, i) => `
+            <div class="clinic-step-item">
+              <span class="clinic-step-num">${i + 1}</span>
+              <span>${s}</span>
+            </div>
+          `).join("")}
+        </div>
+        <div class="clinic-avoid">${cur.avoid}</div>
+      `;
+    }
+
+    function openClinic(tabKey = "buds") {
+      clinicTabKey = CLINIC_GUIDES.some(g => g.key === tabKey) ? tabKey : "buds";
+      renderClinic();
+      $("clinicModal").classList.add("open");
+    }
+
+    const PRUNE_RULES = {
+      "mini-rose": [
+        ["keep", "浅红嫩芽 / 新长壮芽", "苗旺带花苞时完全不用剪！新叶做光合作用反而帮花苞鼓大，这茬开完它接力复花。"],
+        ["cut",  "开败残花（向下剪 2 节）", "花瓣发蔫时从花下数 2 片完整 5 小叶处斜剪，15–20 天就能冒下一批新苞。"],
+        ["cut",  "瘦弱盲枝 / 底部黄叶", "长到 6cm 顶头秃没花苞的细枝、贴土发黄老叶顺手剪掉，通风防红蜘蛛。"]
+      ],
+      "ranunculus": [
+        ["keep", "底部翠绿羽状新叶", "叶片越多积累养分越足，地下块根才能撑起多朵饱满重瓣花。"],
+        ["cut",  "开败的残花杆", "花瓣掉完从花杆底部剪掉，省下营养让旁边新花苞接着开。"],
+        ["cut",  "初夏自然枯黄叶片", "温度超 25°C 黄叶休眠，等叶片全部枯干后再剪齐停水。"]
+      ],
+      "blueberry": [
+        ["keep", "枝顶圆润胖花芽", "冬季枝顶圆鼓鼓的大芽是来年花果芽，绝不能随便打顶剪掉。"],
+        ["cut",  "细如牙签的交叉弱枝", "冬天休眠期剪掉内膛过密细弱枝，把养分集中留给粗壮结果枝。"],
+        ["cut",  "1 年小苗过多花苞", "刚买幼苗若花苞超 10 个，掐掉一半先养壮根系再丰收。"]
+      ],
+      "jasmine": [
+        ["keep", "枝顶新抽嫩梢", "茉莉只在当年生新枝顶端开花，长出新嫩芽千万留着等冒苞。"],
+        ["cut",  "开完残花（剪短一半）", "一茬花谢后把开花枝剪掉半截（留 2–3 对健壮叶），7 天爆新芽、20 天复花。"],
+        ["cut",  "只长高不开花的徒长枝", "剪短一半促侧枝分叉，枝头越多下一波白花越满盆。"]
+      ],
+      "portulaca": [
+        ["keep", "粗壮带花苞的主枝", "见太阳天天爆花，有花苞的壮枝别剪，每天晒够 6 小时直射光就行。"],
+        ["cut",  "过长垂出盆外的老枝", "随时剪短 1/3 直接插回旁边空土里，5 天生根变双倍爆盆。"],
+        ["cut",  "茎脚发黑变软的烂枝", "浇水多沤烂时立刻在黑斑上方剪下健康绿枝重插保种。"]
+      ],
+      "tulip-hydro": [
+        ["keep", "全部健康绿叶（别剪！）", "水培郁金香靠绿叶维持整株挺立，只要叶子没烂就完整保留。"],
+        ["cut",  "彻底开败发软的花头", "花瓣散落时只剪掉花头留绿叶，避免烂瓣掉进水瓶污染水质。"],
+        ["cut",  "发黄发黏的腐烂白根", "换水时冲净并剪去发黑发软烂根，水位保持种球悬空 2mm。"]
+      ],
+      "lily-of-valley": [
+        ["keep", "健康宽大绿叶（花后必留）", "花谢后千万别剪叶子！叶子养到秋天存够营养，种球明年才复花。"],
+        ["cut",  "发黄枯萎的残花梗", "小铃铛花全部谢完后，从基部剪掉残花梗，避免结籽消耗养分。"],
+        ["cut",  "焦边严重的枯叶尖", "仅沿焦边修齐美观，保留健康绿色叶片继续光合作用。"]
+      ],
+      "garden-mum": [
+        ["keep", "枝顶已鼓起的圆花苞", "花苞显色后不再打顶，稳稳等整盆开成饱满大花球。"],
+        ["cut",  "开完一茬的老枝（留 6cm）", "整盆开败后离土面 5–8cm 统一平剪，补点通用肥下季再爆大球。"],
+        ["cut",  "贴土面的闷湿黄老叶", "顺手剪掉盆底过密黄叶，让土面见风防白粉病和烂茎。"]
+      ],
+      "azalea": [
+        ["keep", "满头未开的花苞", "刚买带花苞绝不修剪也不换盆，稳稳放亮堂散射光处赏完花。"],
+        ["cut",  "谢掉的残花（别伤旁边芽）", "花谢后轻摘残花朵，注意别碰断花托下面紧挨着的新叶芽。"],
+        ["cut",  "花后蹿出的过长徒长枝", "全盆开完后 2 周内轻剪塑形；夏末以后绝不重剪，免得剪掉明年花芽。"]
+      ],
+      "geranium": [
+        ["keep", "新抽出的饱满花剑", "天竺葵花剑自带一簇小苞，等戳土 3cm 干了再浇水就能全开。"],
+        ["cut",  "开败的整根残花杆", "花球谢完直接从花杆最底部掰掉，清理黄叶后很快蹿新花剑。"],
+        ["cut",  "发黑变软的茎干（急救）", "一旦黑腐立刻在黑斑上方 2cm 剪健康绿枝，晾 2 小时插微润珍珠岩保种。"]
+      ],
+      "phalaenopsis": [
+        ["keep", "青绿或银灰饱满气生根", "爬出杯外的健康气生根不要全剪，它们是蝴蝶兰呼吸的重要器官。"],
+        ["cut",  "干枯变黄的残花箭", "整根花箭枯黄后离基部留 2cm 剪掉；若仍翠绿，留底 2–3 节可二次抽花。"],
+        ["cut",  "发黑中空的腐烂空根", "仅在花后换水苔时剪去一捏就瘪的空根烂根，健康硬实根全部保留。"]
+      ],
+      "hydrangea": [
+        ["keep", "秋季枝顶的饱满芽点", "多数大花绣球 9 月以后别重剪，剪掉饱满顶芽明年就不开花。"],
+        ["cut",  "盛夏开败的残花球", "花球变绿发褐后，从花下第 2 对大叶上方 1cm 剪掉（8 月底前完成）。"],
+        ["cut",  "冬季完全枯死的空老枝", "冬天休眠落叶后只剪去干脆枯死枝，带绿色饱满芽的枝条全留。"]
+      ],
+      "lisianthus": [
+        ["keep", "花茎下方健康的侧芽", "主花苞开着时下方侧芽会接力长成第二批花，千万留着别掐。"],
+        ["cut",  "单朵谢掉的残花", "单朵花蔫了顺手剪掉残花，让同一枝上其余花苞全部打开。"],
+        ["cut",  "整茬开完的高花茎", "一茬全开完后离土面留 2–3 对健壮绿叶剪短，补肥 1 个月再复花。"]
+      ],
+      "rieger-begonia": [
+        ["keep", "饱满紧实的新生花苞", "满盆重瓣花苞期间只控水通风不乱剪，切忌往花叶喷水。"],
+        ["cut",  "发蔫发褐的残花与烂叶", "残花粘在绿叶上极易引发灰霉病，发现一朵立刻用小剪刀清干净。"],
+        ["cut",  "茎基发软发黑的病枝", "立刻剪除病枝并晾干盆土；健康枝条剪下晾伤口后可插珍珠岩备份。"]
+      ],
+      "marguerite": [
+        ["keep", "均匀饱满的外圈新芽", "春秋生长期分枝越多花球越圆，正常健壮新芽全部留着壮株。"],
+        ["cut",  "开败干瘪的残花头", "顺着花梗底部剪掉残花，防止结籽消耗，一茬接一茬爆花。"],
+        ["cut",  "盛夏超 32°C 前轻剪 1/3", "入夏前修剪外围 1/3 过密枝叶、保留绿色嫩叶（别剃光头），通风度夏。"]
+      ]
+    };
+
+    function renderPruneGuide(f) {
+      const rules = PRUNE_RULES[f.id];
+      if (!rules || !rules.length) return "";
+      return `
+        <div class="info-card">
+          <div class="info-card-head">
+            <h3 class="info-card-title">新芽 / 残花：留还是剪？</h3>
+            <button type="button" class="text-link-btn" style="font-size:0.72rem;color:var(--cyan-ink);" data-open-clinic="shoots">花草急诊 →</button>
+          </div>
+          <div class="prune-list">
+            ${rules.map(([act, title, desc]) => `
+              <div class="prune-row">
+                <span class="prune-tag ${act === "keep" ? "keep" : "cut"}">${act === "keep" ? "✓ 留" : "✂ 剪"}</span>
+                <div><strong>${title}：</strong>${desc}</div>
+              </div>
+            `).join("")}
+          </div>
+        </div>`;
+    }
+
     function renderMediumVisual(f) {
       const v = PLANT_VISUALS[f.id];
       if (!v) return "";
@@ -4798,6 +5263,8 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
             <p style="margin:0;font-size:0.82rem;color:var(--cyan-ink);line-height:1.55;font-weight:600;">${f.rescue}</p>
           </div>
 
+          ${renderPruneGuide(f)}
+
           <div style="font-size:0.88rem;font-weight:800;margin:14px 0 8px;">3 个最容易养死的坑</div>
           ${f.pitfalls.map(p => `
             <div class="pf-row">
@@ -4832,7 +5299,10 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
         const dw = daysUntil(rec.nextWaterAt);
         const elapsed = dw === null ? 0 : Math.max(0, wDays - dw);
         const pct = isUnrecorded ? 0 : Math.max(8, Math.min(100, Math.round((elapsed / Math.max(1, wDays)) * 100)));
-        const isCustomized = (wDays !== wb.rec) || (!fb.locked && fDays !== fb.rec);
+        const stage = getPlantStage(rec);
+        const stageMeta = STAGE_META[stage];
+        const isStagePaused = stage !== "normal";
+        const isCustomized = (wDays !== wb.rec) || (!fb.locked && !isStagePaused && fDays !== fb.rec);
         const seasonTag = currentSeason === "warm" ? "春夏暖季" : "秋冬凉季";
         const doneVerbBtn = f.schedule.waterVerb === "浇水" ? "✓ 今天刚浇过" : "✓ 今天已" + f.schedule.waterVerb;
         const calBtnLabel = rec.lastWaterAt
@@ -4840,6 +5310,12 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
           : "选日期";
 
         body.innerHTML = `
+          ${isStagePaused ? `
+            <div class="stage-guard-strip" style="margin-bottom:10px;">
+              <span>${stageMeta.strip}</span>
+              <button type="button" class="stage-done-btn" data-set-stage="${f.id}:normal">${stageMeta.doneLabel}</button>
+            </div>
+          ` : ""}
           <div class="rem-track-box" style="background:var(--bg-card);margin-bottom:10px;">
             ${renderWaterTimeline(f, rec, wDays, dw, !isUnrecorded && dw !== null && dw <= 0, isUnrecorded, "detail")}
             ${isUnrecorded ? "" : `<div class="rem-prog-track"><div class="rem-prog-fill ${dw !== null && dw <= 0 ? "due" : ""}" style="transform:scaleX(${(pct / 100).toFixed(3)})"></div></div>`}
@@ -4879,11 +5355,11 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
             </div>
             <div class="cycle-row">
               <div>
-                <div style="font-size:0.82rem;font-weight:800;">施肥周期${fb.locked ? "" : `（上次：${formatShortDate(rec.lastFertAt)}）`}</div>
-                <div class="sci-range-sub">${fb.locked ? fb.lockReason : `科学安全范围 ${fb.min}–${fb.max} 天 · ${f.schedule.fertNote}`}</div>
+                <div style="font-size:0.82rem;font-weight:800;">施肥周期${(isStagePaused || fb.locked) ? "" : `（上次：${formatShortDate(rec.lastFertAt)}）`}</div>
+                <div class="sci-range-sub">${isStagePaused ? stageMeta.fertPause : (fb.locked ? fb.lockReason : `科学安全范围 ${fb.min}–${fb.max} 天 · ${f.schedule.fertNote}`)}</div>
               </div>
-              ${fb.locked ? `
-                <button type="button" class="fert-locked-pill" data-adj-fert="2">本季科学停肥</button>
+              ${(isStagePaused || fb.locked) ? `
+                <button type="button" class="fert-locked-pill" data-adj-fert="2">${isStagePaused ? (stage === "acclimating" ? "缓苗期停肥" : "花苞期停肥") : "本季科学停肥"}</button>
               ` : `
                 <div class="stepper">
                   <button type="button" class="step-btn ${fDays === 0 ? "is-capped" : ""}" data-adj-fert="-2" aria-label="缩短施肥周期">-</button>
@@ -4891,6 +5367,14 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
                   <button type="button" class="step-btn ${fDays >= fb.max ? "is-capped" : ""}" data-adj-fert="2" aria-label="延长施肥周期">+</button>
                 </div>
               `}
+            </div>
+            <div class="spot-edit-row">
+              <span style="font-size:0.74rem;font-weight:700;color:var(--ink-secondary);">当前状态（护苞 / 缓苗自动停肥）：</span>
+              <div class="when-chips">
+                <button type="button" class="stage-opt-chip ${stage === "normal" ? "active" : ""}" style="${stage === "normal" ? "" : "background:var(--bg-subtle);"}" data-set-stage="${f.id}:normal">正常生长</button>
+                <button type="button" class="stage-opt-chip ${stage === "acclimating" ? "active" : ""}" style="${stage === "acclimating" ? "" : "background:var(--bg-subtle);"}" data-set-stage="${f.id}:acclimating">刚买缓苗 (7天)</button>
+                <button type="button" class="stage-opt-chip ${stage === "budding" ? "active" : ""}" style="${stage === "budding" ? "" : "background:var(--bg-subtle);"}" data-set-stage="${f.id}:budding">带花苞</button>
+              </div>
             </div>
             ${fDays > 0 ? `<button type="button" class="btn-pill btn-soft" data-do-fert="${f.id}" style="width:100%;height:36px;">✓ 记录今天已施肥</button>` : ""}
           </div>
@@ -5161,8 +5645,18 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       });
 
       document.addEventListener("click", e => {
+        const clBtn = e.target.closest("[data-open-clinic]");
+        if (clBtn) { openClinic(clBtn.dataset.openClinic || "buds"); return; }
         const vBtn = e.target.closest("[data-view]");
         if (vBtn) { switchView(vBtn.dataset.view); return; }
+      });
+
+      // Flower Clinic Symptom Triage Modal
+      $("btnCloseClinic").addEventListener("click", () => $("clinicModal").classList.remove("open"));
+      $("clinicModal").addEventListener("click", e => {
+        if (e.target === $("clinicModal")) { $("clinicModal").classList.remove("open"); return; }
+        const ct = e.target.closest("[data-clinic-tab]");
+        if (ct) { clinicTabKey = ct.dataset.clinicTab; renderClinic(); }
       });
 
       $("btnBellShelf").addEventListener("click", () => switchView("shelf"));
@@ -5386,6 +5880,13 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
         const cal = e.target.closest("[data-open-cal]");
         if (cal) { openCalModal(cal.dataset.openCal, false); return; }
 
+        const st = e.target.closest("[data-set-stage]");
+        if (st) {
+          const [fid, stageVal] = st.dataset.setStage.split(":");
+          setPlantStage(fid, stageVal);
+          return;
+        }
+
         const sp = e.target.closest("[data-set-spot]");
         if (sp) {
           const [fid, spotVal] = sp.dataset.setSpot.split(":");
@@ -5460,6 +5961,13 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       $("detailContent").addEventListener("click", e => {
         const cal = e.target.closest("[data-open-cal]");
         if (cal) { openCalModal(cal.dataset.openCal, false); return; }
+
+        const st = e.target.closest("[data-set-stage]");
+        if (st) {
+          const [fid, stageVal] = st.dataset.setStage.split(":");
+          setPlantStage(fid, stageVal);
+          return;
+        }
 
         const tab = e.target.closest("[data-dtab]");
         if (tab) { detailTab = tab.dataset.dtab; renderDetailShell(); return; }
@@ -5614,7 +6122,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 
       window.addEventListener("keydown", e => {
         if (e.key === "Escape") {
-          ["datePickerModal", "customPlantModal", "wechatIcsModal", "pickerModal", "firstWaterModal", "posterModal", "backupModal", "mascotEggModal", "blindBoxModal"].forEach(id => $(id).classList.remove("open"));
+          ["clinicModal", "datePickerModal", "customPlantModal", "wechatIcsModal", "pickerModal", "firstWaterModal", "posterModal", "backupModal", "mascotEggModal", "blindBoxModal"].forEach(id => $(id).classList.remove("open"));
           if ($("detailBackdrop").classList.contains("open")) closeFlower(true);
         }
       });
