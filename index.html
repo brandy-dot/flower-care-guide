@@ -1438,6 +1438,167 @@
       color: var(--cyan);
     }
 
+    /* ================= VISUAL SETTINGS BENTO CARDS + 3-COL STAGES + RANGE GAUGE ================= */
+    .set-card {
+      background: var(--bg-card);
+      border-radius: 16px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .set-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .set-card-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--ink-primary);
+    }
+
+    .set-ico {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      background: var(--bg-page);
+      color: var(--ink-primary);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .set-ico.ico-water { background: var(--cyan-soft); color: var(--cyan-ink); }
+    .set-ico.ico-stage { background: var(--sem-sun-soft); color: var(--sem-sun-ink); }
+    .set-ico.ico-spot  { background: var(--sem-fert-soft); color: var(--sem-fert-ink); }
+    .set-card .when-chip { background: var(--bg-page); }
+    .set-card .spot-input { background: var(--bg-page); }
+    .set-divider { height: 1px; background: var(--rule-light); margin: 2px 0; }
+
+    .stage-seg-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .stage-seg-card {
+      padding: 8px 6px;
+      border-radius: 13px;
+      background: var(--bg-page);
+      color: var(--ink-primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      text-align: center;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .stage-seg-card:hover { background: var(--cyan-soft); }
+
+    .stage-seg-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .stage-seg-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .stage-seg-sub {
+      font-size: 0.64rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .stage-seg-card.active {
+      background: var(--bg-dark);
+      color: #FFFFFF;
+    }
+
+    .stage-seg-card.active .stage-seg-sub { color: var(--cyan); }
+    .stage-seg-card.active.is-guard .stage-seg-sub { color: #F6C56B; }
+
+    .range-gauge {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 2px 2px 0;
+    }
+
+    .range-track {
+      position: relative;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+    }
+
+    .range-fill {
+      position: absolute;
+      inset: 0 auto 0 0;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--cyan), var(--cyan-strong));
+    }
+
+    .range-fill.fert-fill {
+      background: linear-gradient(90deg, #8ECBB0, var(--sem-fert));
+    }
+
+    .range-rec-mark {
+      position: absolute;
+      top: -2px;
+      width: 2px;
+      height: 10px;
+      border-radius: 2px;
+      background: rgba(20, 22, 24, 0.34);
+      transform: translateX(-50%);
+    }
+
+    .range-dot {
+      position: absolute;
+      top: 50%;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--bg-dark);
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 1px 4px rgba(15, 20, 24, 0.25);
+      transform: translate(-50%, -50%);
+    }
+
+    .range-ends {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .range-rec-lbl {
+      color: var(--cyan-ink);
+      font-weight: 800;
+    }
+
     /* ================= KEEP vs PRUNE GUIDE CARD ================= */
     .prune-list {
       display: flex;
@@ -2324,7 +2485,7 @@
     .tracker-cta-box h3 { margin: 0 0 6px; font-size: 1.06rem; font-weight: 800; }
     .tracker-cta-box p { margin: 0 0 16px; font-size: 0.82rem; color: rgba(255, 255, 255, 0.74); }
 
-    .cycle-editor { background: var(--bg-card); border-radius: 20px; padding: 14px 16px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 10px; }
+    .cycle-editor { background: transparent; border-radius: 0; padding: 0; margin-bottom: 10px; display: flex; flex-direction: column; gap: 8px; }
     .cycle-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 
     .stepper {
@@ -4375,6 +4536,53 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
     /* ================= RENDER ZERO-LEARNING-CURVE «我的花架» ================= */
     const CAL_SVG = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>`;
 
+    const SET_ICONS = {
+      cal:   `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>`,
+      water: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>`,
+      stage: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
+      spot:  `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>`
+    };
+
+    function renderCycleRangeGauge(cur, min, max, rec, kind = "water") {
+      if (max <= min || cur <= 0) return "";
+      const span = max - min;
+      const curPct = Math.max(0, Math.min(100, ((cur - min) / span) * 100));
+      const recPct = Math.max(0, Math.min(100, ((rec - min) / span) * 100));
+      const leftTxt = kind === "water" ? `${min}天 偏勤` : `${min}天 偏勤`;
+      const rightTxt = kind === "water" ? `${max}天 偏干` : `${max}天 偏稀`;
+      const midTxt = cur === rec ? `当前 = 推荐 ${rec}天` : `推荐 ${rec}天`;
+      return `
+        <div class="range-gauge" aria-label="安全周期刻度：${min}到${max}天，推荐${rec}天，当前${cur}天">
+          <div class="range-track">
+            <div class="range-fill ${kind === "fert" ? "fert-fill" : ""}" style="width:${curPct.toFixed(1)}%;"></div>
+            <span class="range-rec-mark" style="left:${recPct.toFixed(1)}%;" title="科学推荐 ${rec} 天"></span>
+            <span class="range-dot" style="left:${curPct.toFixed(1)}%;"></span>
+          </div>
+          <div class="range-ends">
+            <span>${leftTxt}</span>
+            <span class="range-rec-lbl" style="${kind === "fert" ? "color:var(--sem-fert-ink);" : ""}">${midTxt}</span>
+            <span>${rightTxt}</span>
+          </div>
+        </div>`;
+    }
+
+    function renderStageSegCards(fid, stage) {
+      const items = [
+        { key: "normal",      title: "正常生长", sub: "正常提醒", dot: "#5CA586", guard: false },
+        { key: "acclimating", title: "刚买缓苗", sub: "7天停肥",  dot: "#EFA634", guard: true  },
+        { key: "budding",     title: "带花苞",   sub: "停肥稳开", dot: "#EFA634", guard: true  }
+      ];
+      return `
+        <div class="stage-seg-grid" role="group" aria-label="当前养护阶段">
+          ${items.map(it => `
+            <button type="button" class="stage-seg-card ${stage === it.key ? "active" : ""} ${it.guard ? "is-guard" : ""}" data-set-stage="${fid}:${it.key}">
+              <span class="stage-seg-top"><span class="stage-seg-dot" style="background:${it.dot};"></span><span>${it.title}</span></span>
+              <span class="stage-seg-sub">${it.sub}</span>
+            </button>
+          `).join("")}
+        </div>`;
+    }
+
     function renderShelfCard(fid) {
       const f = getPlantById(fid);
       const rec = shelfData[fid];
@@ -4492,14 +4700,17 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
             </button>
           </div>
 
-          <!-- INLINE EDITOR: IN-APP CALENDAR + SCIENTIFIC GUARDRAILS + PLACEMENT + RESET -->
+          <!-- INLINE EDITOR: BENTO SUB-CARDS + RANGE GAUGE + 3-COL STAGES + PLACEMENT -->
           <div class="rem-inline-editor ${editorOpen ? "open" : ""}">
             <div class="sci-banner">
               <span>${seasonTag}科学标准：每 ${wb.rec} 天${f.schedule.waterVerb}（安全 ${wb.min}–${wb.max} 天）${fb.locked ? " · 停肥" : ` · 每 ${fb.rec} 天施肥`}</span>
               ${isCustomized ? `<button type="button" class="reset-sci-btn" data-reset-sci="${f.id}">恢复科学推荐</button>` : ""}
             </div>
-            <div class="quick-when-row">
-              <span style="font-weight:700;color:var(--ink-secondary);">补记上次${f.schedule.waterVerb}时间：</span>
+
+            <div class="set-card">
+              <div class="set-card-head">
+                <span class="set-card-title"><span class="set-ico">${SET_ICONS.cal}</span><span>补记上次${f.schedule.waterVerb}时间</span></span>
+              </div>
               <div class="when-chips">
                 <button type="button" class="when-chip" data-set-ago="${f.id}:0">今天</button>
                 <button type="button" class="when-chip" data-set-ago="${f.id}:1">昨天</button>
@@ -4507,44 +4718,56 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
                 <button type="button" class="when-chip" data-set-ago="${f.id}:3">3天前</button>
                 <button type="button" class="cal-trigger-btn" data-open-cal="${f.id}">${CAL_SVG}<span>${calBtnLabel}</span></button>
               </div>
+              <div class="sci-guard-note">点「选日期」打开专属日历（仅可选今天及过去 60 天内）</div>
             </div>
-            <div class="sci-guard-note">点「选日期」打开专属日历（仅可选今天及过去 60 天内）</div>
-            <div class="cycle-row">
-              <div>
-                <div style="font-size:0.78rem;font-weight:800;">${f.schedule.waterVerb}周期</div>
-                <div class="sci-range-sub">科学安全范围 ${wb.min}–${wb.max} 天（推荐 ${wb.rec} 天）</div>
+
+            <div class="set-card">
+              <div class="set-card-head">
+                <span class="set-card-title"><span class="set-ico ico-water">${SET_ICONS.water}</span><span>浇水与施肥周期</span></span>
               </div>
-              <div class="stepper">
-                <button type="button" class="step-btn ${wDays <= wb.min ? "is-capped" : ""}" data-shelf-adj="${f.id}:water:-1" aria-label="缩短浇水周期">-</button>
-                <span class="step-val">${wDays} 天</span>
-                <button type="button" class="step-btn ${wDays >= wb.max ? "is-capped" : ""}" data-shelf-adj="${f.id}:water:1" aria-label="延长浇水周期">+</button>
-              </div>
-            </div>
-            <div class="cycle-row">
-              <div>
-                <div style="font-size:0.78rem;font-weight:800;">施肥周期</div>
-                <div class="sci-range-sub">${isStagePaused ? stageMeta.fertPause : (fb.locked ? fb.lockReason : `科学安全范围 ${fb.min}–${fb.max} 天（推荐 ${fb.rec} 天，可减至停肥）`)}</div>
-              </div>
-              ${(isStagePaused || fb.locked) ? `
-                <button type="button" class="fert-locked-pill" data-shelf-adj="${f.id}:fert:2">${isStagePaused ? (stage === "acclimating" ? "缓苗期停肥" : "花苞期停肥") : "本季科学停肥"}</button>
-              ` : `
-                <div class="stepper">
-                  <button type="button" class="step-btn ${fDays === 0 ? "is-capped" : ""}" data-shelf-adj="${f.id}:fert:-2" aria-label="缩短施肥周期">-</button>
-                  <span class="step-val">${fDays > 0 ? `${fDays} 天` : "停肥"}</span>
-                  <button type="button" class="step-btn ${fDays >= fb.max ? "is-capped" : ""}" data-shelf-adj="${f.id}:fert:2" aria-label="延长施肥周期">+</button>
+              <div class="cycle-row">
+                <div>
+                  <div style="font-size:0.78rem;font-weight:800;">${f.schedule.waterVerb}周期</div>
+                  <div class="sci-range-sub">科学安全范围 ${wb.min}–${wb.max} 天（推荐 ${wb.rec} 天）</div>
                 </div>
-              `}
-            </div>
-            <div class="spot-edit-row">
-              <span style="font-size:0.74rem;font-weight:700;color:var(--ink-secondary);">当前状态（护苞 / 缓苗自动停肥）：</span>
-              <div class="when-chips">
-                <button type="button" class="stage-opt-chip ${stage === "normal" ? "active" : ""}" data-set-stage="${f.id}:normal">正常生长</button>
-                <button type="button" class="stage-opt-chip ${stage === "acclimating" ? "active" : ""}" data-set-stage="${f.id}:acclimating">刚买缓苗 (7天)</button>
-                <button type="button" class="stage-opt-chip ${stage === "budding" ? "active" : ""}" data-set-stage="${f.id}:budding">带花苞</button>
+                <div class="stepper">
+                  <button type="button" class="step-btn ${wDays <= wb.min ? "is-capped" : ""}" data-shelf-adj="${f.id}:water:-1" aria-label="缩短浇水周期">-</button>
+                  <span class="step-val">${wDays} 天</span>
+                  <button type="button" class="step-btn ${wDays >= wb.max ? "is-capped" : ""}" data-shelf-adj="${f.id}:water:1" aria-label="延长浇水周期">+</button>
+                </div>
               </div>
+              ${renderCycleRangeGauge(wDays, wb.min, wb.max, wb.rec, "water")}
+              <div class="set-divider"></div>
+              <div class="cycle-row">
+                <div>
+                  <div style="font-size:0.78rem;font-weight:800;">施肥周期</div>
+                  <div class="sci-range-sub">${isStagePaused ? stageMeta.fertPause : (fb.locked ? fb.lockReason : `科学安全范围 ${fb.min}–${fb.max} 天（推荐 ${fb.rec} 天，可减至停肥）`)}</div>
+                </div>
+                ${(isStagePaused || fb.locked) ? `
+                  <button type="button" class="fert-locked-pill" data-shelf-adj="${f.id}:fert:2">${isStagePaused ? (stage === "acclimating" ? "缓苗期停肥" : "花苞期停肥") : "本季科学停肥"}</button>
+                ` : `
+                  <div class="stepper">
+                    <button type="button" class="step-btn ${fDays === 0 ? "is-capped" : ""}" data-shelf-adj="${f.id}:fert:-2" aria-label="缩短施肥周期">-</button>
+                    <span class="step-val">${fDays > 0 ? `${fDays} 天` : "停肥"}</span>
+                    <button type="button" class="step-btn ${fDays >= fb.max ? "is-capped" : ""}" data-shelf-adj="${f.id}:fert:2" aria-label="延长施肥周期">+</button>
+                  </div>
+                `}
+              </div>
+              ${(!isStagePaused && !fb.locked && fDays > 0) ? renderCycleRangeGauge(fDays, fb.min, fb.max, fb.rec, "fert") : ""}
             </div>
-            <div class="spot-edit-row">
-              <span style="font-size:0.74rem;font-weight:700;color:var(--ink-secondary);">摆放位置 / 备注：</span>
+
+            <div class="set-card">
+              <div class="set-card-head">
+                <span class="set-card-title"><span class="set-ico ico-stage">${SET_ICONS.stage}</span><span>当前状态</span></span>
+                <span style="font-size:0.68rem;font-weight:700;color:var(--ink-muted);">护苞 / 缓苗自动停肥</span>
+              </div>
+              ${renderStageSegCards(f.id, stage)}
+            </div>
+
+            <div class="set-card">
+              <div class="set-card-head">
+                <span class="set-card-title"><span class="set-ico ico-spot">${SET_ICONS.spot}</span><span>摆放位置 / 备注</span></span>
+              </div>
               <div class="when-chips">
                 <button type="button" class="when-chip" data-set-spot="${f.id}:南阳台">南阳台</button>
                 <button type="button" class="when-chip" data-set-spot="${f.id}:客厅">客厅</button>
@@ -4557,7 +4780,8 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
                 <button type="button" class="when-chip" style="background:var(--bg-dark);color:#FFFFFF;" data-save-spot="${f.id}">保存</button>
               </div>
             </div>
-            <div style="display:flex;justify-content:space-between;align-items:center;padding-top:4px;">
+
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:2px 2px 0;">
               <button type="button" class="text-link-btn" data-open-tracker="${f.id}">查看全部日志 &amp; 写笔记 →</button>
               <button type="button" class="text-link-btn" style="color:var(--alert-fg);" data-tracker-remove="${f.id}">移出花架</button>
             </div>
@@ -5331,52 +5555,64 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
               <span>${seasonTag}科学标准：每 ${wb.rec} 天${f.schedule.waterVerb}（安全 ${wb.min}–${wb.max} 天）${fb.locked ? " · 停肥" : ` · 每 ${fb.rec} 天施肥`}</span>
               ${isCustomized ? `<button type="button" class="reset-sci-btn" data-reset-sci="${f.id}">恢复科学推荐</button>` : ""}
             </div>
-            <div class="quick-when-row">
-              <span style="font-weight:700;color:var(--ink-secondary);">补记上次${f.schedule.waterVerb}：</span>
+
+            <div class="set-card">
+              <div class="set-card-head">
+                <span class="set-card-title"><span class="set-ico">${SET_ICONS.cal}</span><span>补记上次${f.schedule.waterVerb}时间</span></span>
+              </div>
               <div class="when-chips">
-                <button type="button" class="when-chip" style="background:var(--bg-subtle);" data-set-ago="${f.id}:0">今天</button>
-                <button type="button" class="when-chip" style="background:var(--bg-subtle);" data-set-ago="${f.id}:1">昨天</button>
-                <button type="button" class="when-chip" style="background:var(--bg-subtle);" data-set-ago="${f.id}:2">2天前</button>
-                <button type="button" class="when-chip" style="background:var(--bg-subtle);" data-set-ago="${f.id}:3">3天前</button>
+                <button type="button" class="when-chip" data-set-ago="${f.id}:0">今天</button>
+                <button type="button" class="when-chip" data-set-ago="${f.id}:1">昨天</button>
+                <button type="button" class="when-chip" data-set-ago="${f.id}:2">2天前</button>
+                <button type="button" class="when-chip" data-set-ago="${f.id}:3">3天前</button>
                 <button type="button" class="cal-trigger-btn" data-open-cal="${f.id}">${CAL_SVG}<span>${calBtnLabel}</span></button>
               </div>
+              <div class="sci-guard-note">点「选日期」打开专属日历（仅可选今天及过去 60 天内）</div>
             </div>
-            <div class="sci-guard-note">点「选日期」打开专属日历（仅可选今天及过去 60 天内）</div>
-            <div class="cycle-row">
-              <div>
-                <div style="font-size:0.82rem;font-weight:800;">${f.schedule.waterVerb}周期</div>
-                <div class="sci-range-sub">科学安全范围 ${wb.min}–${wb.max} 天（推荐 ${wb.rec} 天）</div>
+
+            <div class="set-card">
+              <div class="set-card-head">
+                <span class="set-card-title"><span class="set-ico ico-water">${SET_ICONS.water}</span><span>浇水与施肥周期</span></span>
               </div>
-              <div class="stepper">
-                <button type="button" class="step-btn ${wDays <= wb.min ? "is-capped" : ""}" data-adj-water="-1" aria-label="缩短浇水周期">-</button>
-                <span class="step-val">${wDays} 天</span>
-                <button type="button" class="step-btn ${wDays >= wb.max ? "is-capped" : ""}" data-adj-water="1" aria-label="延长浇水周期">+</button>
-              </div>
-            </div>
-            <div class="cycle-row">
-              <div>
-                <div style="font-size:0.82rem;font-weight:800;">施肥周期${(isStagePaused || fb.locked) ? "" : `（上次：${formatShortDate(rec.lastFertAt)}）`}</div>
-                <div class="sci-range-sub">${isStagePaused ? stageMeta.fertPause : (fb.locked ? fb.lockReason : `科学安全范围 ${fb.min}–${fb.max} 天 · ${f.schedule.fertNote}`)}</div>
-              </div>
-              ${(isStagePaused || fb.locked) ? `
-                <button type="button" class="fert-locked-pill" data-adj-fert="2">${isStagePaused ? (stage === "acclimating" ? "缓苗期停肥" : "花苞期停肥") : "本季科学停肥"}</button>
-              ` : `
-                <div class="stepper">
-                  <button type="button" class="step-btn ${fDays === 0 ? "is-capped" : ""}" data-adj-fert="-2" aria-label="缩短施肥周期">-</button>
-                  <span class="step-val">${fDays > 0 ? `${fDays} 天` : "停肥"}</span>
-                  <button type="button" class="step-btn ${fDays >= fb.max ? "is-capped" : ""}" data-adj-fert="2" aria-label="延长施肥周期">+</button>
+              <div class="cycle-row">
+                <div>
+                  <div style="font-size:0.82rem;font-weight:800;">${f.schedule.waterVerb}周期</div>
+                  <div class="sci-range-sub">科学安全范围 ${wb.min}–${wb.max} 天（推荐 ${wb.rec} 天）</div>
                 </div>
-              `}
-            </div>
-            <div class="spot-edit-row">
-              <span style="font-size:0.74rem;font-weight:700;color:var(--ink-secondary);">当前状态（护苞 / 缓苗自动停肥）：</span>
-              <div class="when-chips">
-                <button type="button" class="stage-opt-chip ${stage === "normal" ? "active" : ""}" style="${stage === "normal" ? "" : "background:var(--bg-subtle);"}" data-set-stage="${f.id}:normal">正常生长</button>
-                <button type="button" class="stage-opt-chip ${stage === "acclimating" ? "active" : ""}" style="${stage === "acclimating" ? "" : "background:var(--bg-subtle);"}" data-set-stage="${f.id}:acclimating">刚买缓苗 (7天)</button>
-                <button type="button" class="stage-opt-chip ${stage === "budding" ? "active" : ""}" style="${stage === "budding" ? "" : "background:var(--bg-subtle);"}" data-set-stage="${f.id}:budding">带花苞</button>
+                <div class="stepper">
+                  <button type="button" class="step-btn ${wDays <= wb.min ? "is-capped" : ""}" data-adj-water="-1" aria-label="缩短浇水周期">-</button>
+                  <span class="step-val">${wDays} 天</span>
+                  <button type="button" class="step-btn ${wDays >= wb.max ? "is-capped" : ""}" data-adj-water="1" aria-label="延长浇水周期">+</button>
+                </div>
               </div>
+              ${renderCycleRangeGauge(wDays, wb.min, wb.max, wb.rec, "water")}
+              <div class="set-divider"></div>
+              <div class="cycle-row">
+                <div>
+                  <div style="font-size:0.82rem;font-weight:800;">施肥周期${(isStagePaused || fb.locked) ? "" : `（上次：${formatShortDate(rec.lastFertAt)}）`}</div>
+                  <div class="sci-range-sub">${isStagePaused ? stageMeta.fertPause : (fb.locked ? fb.lockReason : `科学安全范围 ${fb.min}–${fb.max} 天 · ${f.schedule.fertNote}`)}</div>
+                </div>
+                ${(isStagePaused || fb.locked) ? `
+                  <button type="button" class="fert-locked-pill" data-adj-fert="2">${isStagePaused ? (stage === "acclimating" ? "缓苗期停肥" : "花苞期停肥") : "本季科学停肥"}</button>
+                ` : `
+                  <div class="stepper">
+                    <button type="button" class="step-btn ${fDays === 0 ? "is-capped" : ""}" data-adj-fert="-2" aria-label="缩短施肥周期">-</button>
+                    <span class="step-val">${fDays > 0 ? `${fDays} 天` : "停肥"}</span>
+                    <button type="button" class="step-btn ${fDays >= fb.max ? "is-capped" : ""}" data-adj-fert="2" aria-label="延长施肥周期">+</button>
+                  </div>
+                `}
+              </div>
+              ${(!isStagePaused && !fb.locked && fDays > 0) ? renderCycleRangeGauge(fDays, fb.min, fb.max, fb.rec, "fert") : ""}
+              ${fDays > 0 ? `<button type="button" class="btn-pill btn-soft" data-do-fert="${f.id}" style="width:100%;height:36px;">✓ 记录今天已施肥</button>` : ""}
             </div>
-            ${fDays > 0 ? `<button type="button" class="btn-pill btn-soft" data-do-fert="${f.id}" style="width:100%;height:36px;">✓ 记录今天已施肥</button>` : ""}
+
+            <div class="set-card">
+              <div class="set-card-head">
+                <span class="set-card-title"><span class="set-ico ico-stage">${SET_ICONS.stage}</span><span>当前状态</span></span>
+                <span style="font-size:0.68rem;font-weight:700;color:var(--ink-muted);">护苞 / 缓苗自动停肥</span>
+              </div>
+              ${renderStageSegCards(f.id, stage)}
+            </div>
           </div>
 
           <div style="display:flex;gap:8px;margin-bottom:10px;">
