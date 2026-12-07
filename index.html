@@ -1574,6 +1574,97 @@
       font-size: 0.67rem;
       font-weight: 800;
       white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stage-pill.is-ready {
+      background: var(--sem-fert-soft);
+      color: var(--sem-fert-ink);
+    }
+
+    .pot-nick-pill {
+      display: inline-flex;
+      align-items: center;
+      height: 20px;
+      padding: 0 8px;
+      border-radius: var(--r-pill);
+      background: var(--cyan-soft);
+      color: var(--cyan-ink);
+      font-size: 0.68rem;
+      font-weight: 800;
+      white-space: nowrap;
+      max-width: 130px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .rem-card.is-due .pot-nick-pill {
+      background: var(--bg-card);
+      color: var(--cyan-ink);
+    }
+
+    .clone-mini-btn {
+      height: 24px;
+      padding: 0 9px;
+      border-radius: var(--r-pill);
+      background: var(--cyan-soft);
+      color: var(--cyan-ink);
+      font-size: 0.68rem;
+      font-weight: 800;
+      white-space: nowrap;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .clone-mini-btn:hover { background: var(--bg-dark); color: #FFFFFF; }
+
+    .pick-item-wrap {
+      display: flex;
+      align-items: stretch;
+      gap: 4px;
+    }
+
+    .pick-item-wrap .pick-item { flex: 1; min-width: 0; }
+
+    .pick-plus-btn {
+      width: 34px;
+      border-radius: 14px;
+      background: var(--bg-dark);
+      color: var(--cyan);
+      font-size: 0.72rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .pick-plus-btn:hover { background: var(--cyan); color: var(--bg-dark); }
+
+    .pot-switcher-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      padding: 8px 10px;
+      border-radius: 16px;
+      background: var(--bg-card);
+    }
+
+    .pot-sw-chip {
+      height: 28px;
+      padding: 0 11px;
+      border-radius: var(--r-pill);
+      background: var(--bg-page);
+      color: var(--ink-secondary);
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .pot-sw-chip.active {
+      background: var(--bg-dark);
+      color: #FFFFFF;
     }
 
     .stage-guard-strip {
@@ -1589,6 +1680,36 @@
       font-weight: 700;
       line-height: 1.4;
     }
+
+    .stage-guard-strip.is-ready {
+      background: var(--sem-fert-soft);
+      color: var(--sem-fert-ink);
+    }
+
+    .stage-guard-main {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .acclim-dots {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      max-width: 168px;
+    }
+
+    .acclim-dot {
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(138, 90, 8, 0.16);
+    }
+
+    .acclim-dot.on { background: var(--sem-sun); }
+    .stage-guard-strip.is-ready .acclim-dot.on { background: var(--sem-fert); }
+    .stage-guard-strip.is-ready .stage-done-btn { background: var(--bg-dark); color: #FFFFFF; }
 
     .stage-done-btn {
       height: 26px;
@@ -3893,9 +4014,42 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       catch (e) { return defaultSeason(); }
     })();
 
-    function saveSeason(s) {
+    function saveSeason(s, recalc = true) {
       currentSeason = s;
       try { localStorage.setItem(SEASON_KEY, s); } catch (e) {}
+      if (recalc && typeof shelfData === "object") {
+        recalcAllShelfForSeason();
+      }
+    }
+
+    function recalcAllShelfForSeason() {
+      const todayTs = startOfDay();
+      let changed = false;
+      Object.keys(shelfData).forEach(fid => {
+        const f = getPlantById(fid);
+        const rec = shelfData[fid];
+        if (!f || !rec) return;
+        if (rec.lastWaterAt) {
+          const wDays = getEffectiveWaterDays(f, rec);
+          const recalcNext = startOfDay(rec.lastWaterAt) + wDays * DAY_MS;
+          const snoozedToday = rec.todayAction && rec.todayAction.day === todayTs && rec.todayAction.kind === "snooze";
+          if (!snoozedToday || recalcNext > (rec.nextWaterAt || 0)) {
+            if (rec.nextWaterAt !== recalcNext) {
+              rec.nextWaterAt = recalcNext;
+              changed = true;
+            }
+          }
+        }
+        const fDays = getEffectiveFertDays(f, rec);
+        const nextFert = fDays > 0 ? (rec.lastFertAt ? startOfDay(rec.lastFertAt) : todayTs) + fDays * DAY_MS : null;
+        if (rec.nextFertAt !== nextFert) {
+          rec.nextFertAt = nextFert;
+          changed = true;
+        }
+      });
+      if (changed) {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(shelfData)); } catch (e) {}
+      }
     }
 
     let customPlants = (() => {
@@ -3909,13 +4063,39 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       try { localStorage.setItem(CUSTOM_KEY, JSON.stringify(customPlants)); } catch (e) {}
     }
 
+    function getBaseFlowerId(id) {
+      if (!id) return "";
+      const s = String(id);
+      const idx = s.indexOf("__p");
+      return idx > 0 ? s.slice(0, idx) : s;
+    }
+
+    function getPotsOfSpecies(baseId) {
+      const cleanBase = getBaseFlowerId(baseId);
+      return Object.keys(shelfData).filter(k => getBaseFlowerId(k) === cleanBase && !!getPlantById(k));
+    }
+
+    function getPotLabel(f, rec) {
+      if (!f) return "";
+      const nick = rec && rec.potName ? rec.potName.trim() : "";
+      return nick ? `${f.name} · ${nick}` : f.name;
+    }
+
     function getPlantById(id) {
-      return FLOWERS.find(x => x.id === id) || customPlants[id] || null;
+      if (!id) return null;
+      const direct = FLOWERS.find(x => x.id === id) || customPlants[id];
+      if (direct) return direct;
+      if (String(id).includes("__p")) {
+        const base = FLOWERS.find(x => x.id === getBaseFlowerId(id));
+        if (base) return { ...base, id: String(id), baseId: base.id, isClone: true };
+      }
+      return null;
     }
 
     function getPlantThumb(f) {
       if (!f) return "";
-      if (!f.isCustom && REAL_PHOTOS[f.id]) return REAL_PHOTOS[f.id];
+      const baseId = f.baseId || f.id;
+      if (!f.isCustom && REAL_PHOTOS[baseId]) return REAL_PHOTOS[baseId];
       const m = POP_MASCOTS[f.mascot] || POP_MASCOTS.sun;
       return m.img;
     }
@@ -3996,7 +4176,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 
     function getWaterBounds(f) {
       const rec = getRecommendedWaterDays(f);
-      const b = f.bounds || SCIENTIFIC_BOUNDS[f.id] || {};
+      const b = f.bounds || SCIENTIFIC_BOUNDS[f.baseId || f.id] || {};
       const pair = currentSeason === "warm" ? b.warm : b.cool;
       const min = pair ? pair[0] : Math.max(1, rec - 2);
       const max = pair ? pair[1] : rec + 4;
@@ -4009,7 +4189,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 
     function getFertBounds(f) {
       const rec = getRecommendedFertDays(f);
-      const b = f.bounds || SCIENTIFIC_BOUNDS[f.id] || {};
+      const b = f.bounds || SCIENTIFIC_BOUNDS[f.baseId || f.id] || {};
       const pair = currentSeason === "warm" ? b.fertWarm : b.fertCool;
       if (rec === 0 || !pair) {
         return { rec: 0, min: 0, max: 0, locked: true, lockReason: b.fertLock || "本季科学建议停肥，避免烧根或落蕾" };
@@ -4025,6 +4205,47 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 
     function getPlantStage(rec) {
       return (rec && rec.stage && STAGE_META[rec.stage]) ? rec.stage : "normal";
+    }
+
+    function getAcclimatingInfo(rec) {
+      const startTs = rec && rec.stageAt ? startOfDay(rec.stageAt) : startOfDay((rec && rec.addedAt) || Date.now());
+      const dayNum = Math.max(1, Math.floor((startOfDay() - startTs) / DAY_MS) + 1);
+      const completed = dayNum >= 7;
+      const remain = Math.max(0, 7 - dayNum);
+      return {
+        dayNum,
+        completed,
+        remain,
+        pill: completed ? "缓苗满 7 天 ✓" : `缓苗 ${dayNum}/7 天`,
+        strip: completed
+          ? `缓苗已满 7 天（第 ${dayNum} 天）！现在可切回正常生长并按季施肥`
+          : `缓苗第 ${dayNum} / 7 天（还剩 ${remain} 天）：不换盆、不施肥、放亮堂通风散光处稳花苞`,
+        doneLabel: completed ? "切回正常 ✓" : "已缓好 ✓"
+      };
+    }
+
+    function renderStageGuardBanner(f, rec, stage, extraStyle = "") {
+      if (stage === "normal") return "";
+      if (stage === "acclimating") {
+        const ac = getAcclimatingInfo(rec);
+        const filled = Math.min(7, ac.dayNum);
+        return `
+          <div class="stage-guard-strip ${ac.completed ? "is-ready" : ""}" ${extraStyle ? `style="${extraStyle}"` : ""}>
+            <div class="stage-guard-main">
+              <span>${ac.strip}</span>
+              <div class="acclim-dots" aria-label="缓苗进度第 ${ac.dayNum} 天，共 7 天">
+                ${Array.from({ length: 7 }, (_, i) => `<span class="acclim-dot ${i < filled ? "on" : ""}"></span>`).join("")}
+              </div>
+            </div>
+            <button type="button" class="stage-done-btn" data-set-stage="${f.id}:normal">${ac.doneLabel}</button>
+          </div>`;
+      }
+      const sm = STAGE_META[stage];
+      return `
+        <div class="stage-guard-strip" ${extraStyle ? `style="${extraStyle}"` : ""}>
+          <span>${sm.strip}</span>
+          <button type="button" class="stage-done-btn" data-set-stage="${f.id}:normal">${sm.doneLabel}</button>
+        </div>`;
     }
 
     function getEffectiveWaterDays(f, rec) {
@@ -4083,7 +4304,8 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       const seasonLabel = currentSeason === "warm" ? "春夏暖季" : "秋冬凉季";
       $("fwThumbImg").src = getPlantThumb(f);
       $("fwThumbImg").alt = f.name;
-      $("fwTitle").textContent = `「${f.name}」上次哪天${f.schedule.waterVerb}的？`;
+      const potLbl = getPotLabel(f, shelfData[flowerId]);
+      $("fwTitle").textContent = `「${potLbl}」上次哪天${f.schedule.waterVerb}的？`;
       $("fwSciSub").textContent = `${seasonLabel}科学建议每 ${wb.rec} 天${f.schedule.waterVerb}（安全范围 ${wb.min}–${wb.max} 天）`;
       const primaryBtn = $("fwQuickGrid").querySelector('[data-fw-ago="0"]');
       if (primaryBtn) primaryBtn.textContent = f.schedule.waterVerb === "浇水" ? "今天刚浇过" : `今天已${f.schedule.waterVerb}`;
@@ -4115,7 +4337,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       const d = new Date(calSelectedTs);
       calViewYear = d.getFullYear();
       calViewMonth = d.getMonth();
-      $("calModalTitle").textContent = `选「${f.name}」上次${f.schedule.waterVerb}日期`;
+      $("calModalTitle").textContent = `选「${getPotLabel(f, rec)}」上次${f.schedule.waterVerb}日期`;
       renderCalModal();
       $("datePickerModal").classList.add("open");
     }
@@ -4225,12 +4447,72 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       showToast(rec.spot ? `已标注摆放位置：${rec.spot}` : "已清除位置标注");
     }
 
+    function setPotName(flowerId, nameText) {
+      const f = getPlantById(flowerId);
+      const rec = shelfData[flowerId];
+      if (!f || !rec) return;
+      rec.potName = (nameText || "").trim().slice(0, 18);
+      saveShelf();
+      showToast(rec.potName ? `已命名花盆：${f.name} · ${rec.potName}` : `已清除「${f.name}」盆名备注`);
+    }
+
+    function addClonePot(sourceId, mode = "unrecorded", askFirstWater = true) {
+      const baseId = getBaseFlowerId(sourceId);
+      const base = FLOWERS.find(x => x.id === baseId);
+      if (!base) return null;
+      const existing = getPotsOfSpecies(baseId);
+      if (!existing.length) {
+        addToShelf(baseId, mode, askFirstWater);
+        return baseId;
+      }
+      let idx = existing.length + 1;
+      while (shelfData[`${baseId}__p${idx}`]) idx++;
+      const newId = `${baseId}__p${idx}`;
+      const today = startOfDay();
+      const wDays = getRecommendedWaterDays(base);
+      const fDays = getRecommendedFertDays(base);
+      const isToday = mode === "today";
+      const defaultNick = `${idx}号盆`;
+      shelfData[newId] = {
+        addedAt: Date.now(),
+        potName: defaultNick,
+        spot: "",
+        lastWaterAt: isToday ? Date.now() : null,
+        lastFertAt: null,
+        customWaterDays: null,
+        customFertDays: null,
+        nextWaterAt: isToday ? (today + wDays * DAY_MS) : null,
+        nextFertAt: fDays > 0 ? today + fDays * DAY_MS : null,
+        logs: [{
+          type: isToday ? "water" : "note",
+          text: isToday ? `新增同款花盆（${defaultNick}）· 今天已${base.schedule.waterVerb}` : `新增同款花盆（${defaultNick}，可改昵称如品种名）`,
+          at: Date.now()
+        }]
+      };
+      openInlineEditors[newId] = true;
+      saveShelf();
+      if (askFirstWater) {
+        openFirstWaterModal(newId);
+      } else {
+        showToast(`已再加一盆「${base.name} · ${defaultNick}」，可在花架里改名区分`);
+      }
+      return newId;
+    }
+
     function setPlantStage(flowerId, stage) {
       const f = getPlantById(flowerId);
       const rec = shelfData[flowerId];
       if (!f || !rec) return;
       const nextStage = STAGE_META[stage] ? stage : "normal";
+      const prevStage = getPlantStage(rec);
       rec.stage = nextStage;
+      if (nextStage === "acclimating") {
+        if (prevStage !== "acclimating" || !rec.stageAt) rec.stageAt = startOfDay();
+      } else if (nextStage === "budding") {
+        rec.stageAt = startOfDay();
+      } else {
+        rec.stageAt = null;
+      }
       if (nextStage === "normal") {
         const fDays = getEffectiveFertDays(f, rec);
         if (fDays > 0 && !rec.nextFertAt) {
@@ -4239,7 +4521,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
         }
       }
       const logTxt = nextStage === "acclimating"
-        ? "开启「刚买缓苗」护苞模式（自动停肥）"
+        ? "开启「刚买缓苗」护苞倒计时（7天自动停肥）"
         : nextStage === "budding"
           ? "开启「带花苞」稳开模式（自动停肥）"
           : "切回「正常生长」状态";
@@ -4247,7 +4529,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       rec.logs.unshift({ type: "note", text: logTxt, at: Date.now() });
       rec.logs = rec.logs.slice(0, 30);
       saveShelf();
-      showToast(`「${f.name}」${logTxt}`);
+      showToast(`「${getPotLabel(f, rec)}」${logTxt}`);
     }
 
     function removeFromShelf(flowerId) {
@@ -4552,6 +4834,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       validIds.forEach(fid => {
         const f = getPlantById(fid);
         const rec = shelfData[fid];
+        const potLbl = getPotLabel(f, rec);
         const spotTag = rec.spot ? `（${rec.spot}）` : "";
         const wDays = getEffectiveWaterDays(f, rec);
         const wStart = toIcsDate(rec.nextWaterAt || (startOfDay() + wDays * DAY_MS));
@@ -4560,11 +4843,11 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
           `UID:florapop-water-${f.id}-${Date.now()}@local`,
           `DTSTAMP:${nowStamp}`,
           `DTSTART:${wStart}`,
-          `SUMMARY:【花间小偶】检查「${f.name}${spotTag}」是否该${f.schedule.waterVerb}`,
+          `SUMMARY:【花间小偶】检查「${potLbl}${spotTag}」是否该${f.schedule.waterVerb}`,
           `DESCRIPTION:一秒自检：${f.schedule.waterCheck}`,
           `RRULE:FREQ=DAILY;INTERVAL=${wDays};COUNT=30`,
           "BEGIN:VALARM", "TRIGGER:-PT0M", "ACTION:DISPLAY",
-          `DESCRIPTION:该看看「${f.name}${spotTag}」是否需要${f.schedule.waterVerb}啦`,
+          `DESCRIPTION:该看看「${potLbl}${spotTag}」是否需要${f.schedule.waterVerb}啦`,
           "END:VALARM", "END:VEVENT"
         ].join("\r\n"));
 
@@ -4576,11 +4859,11 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
             `UID:florapop-fert-${f.id}-${Date.now()}@local`,
             `DTSTAMP:${nowStamp}`,
             `DTSTART:${fStart}`,
-            `SUMMARY:【花间小偶】给「${f.name}${spotTag}」施肥`,
+            `SUMMARY:【花间小偶】给「${potLbl}${spotTag}」施肥`,
             `DESCRIPTION:${f.schedule.fertNote}`,
             `RRULE:FREQ=DAILY;INTERVAL=${fDays};COUNT=15`,
             "BEGIN:VALARM", "TRIGGER:-PT0M", "ACTION:DISPLAY",
-            `DESCRIPTION:记得给「${f.name}${spotTag}」按说明兑水施一次肥哦`,
+            `DESCRIPTION:记得给「${potLbl}${spotTag}」按说明兑水施一次肥哦`,
             "END:VALARM", "END:VEVENT"
           ].join("\r\n"));
         }
@@ -4631,18 +4914,19 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       ids.forEach(fid => {
         const f = getPlantById(fid);
         const rec = shelfData[fid];
+        const potLbl = getPotLabel(f, rec);
         if (!rec.lastWaterAt && !rec.nextWaterAt) {
-          unrecordedNames.push(f.name);
+          unrecordedNames.push(potLbl);
           return;
         }
         const dw = daysUntil(rec.nextWaterAt);
         const df = daysUntil(rec.nextFertAt);
         const fDays = getEffectiveFertDays(f, rec);
         if ((dw !== null && dw <= 0) || (fDays > 0 && df !== null && df <= 0)) {
-          dueNames.push(f.name);
+          dueNames.push(potLbl);
         }
         if (dw !== null && (!soonest || dw < soonest.days)) {
-          soonest = { name: f.name, verb: f.schedule.waterVerb, days: dw, ts: rec.nextWaterAt };
+          soonest = { name: potLbl, verb: f.schedule.waterVerb, days: dw, ts: rec.nextWaterAt };
         }
       });
       return { total: ids.length, dueNames, unrecordedNames, soonest };
@@ -4768,7 +5052,8 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 
       grid.innerHTML = list.map((f, idx) => {
         const m = POP_MASCOTS[f.mascot];
-        const isTracked = !!shelfData[f.id];
+        const potCount = getPotsOfSpecies(f.id).length;
+        const isTracked = potCount > 0;
         const wDays = getRecommendedWaterDays(f);
         const loadAttr = idx < 3 ? 'decoding="async" fetchpriority="high"' : 'loading="lazy" decoding="async"';
         const toxicBadge = f.safety
@@ -4791,7 +5076,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
               <div class="card-head">
                 <h2 class="card-name">${f.name}</h2>
                 <button type="button" class="card-track-btn ${isTracked ? "tracked" : ""}" data-track-toggle="${f.id}">
-                  ${isTracked ? "✓ 已养" : "+ 养了"}
+                  ${potCount > 1 ? `✓ 已养 ${potCount} 盆` : isTracked ? "✓ 已养" : "+ 养了"}
                 </button>
               </div>
               <div class="card-habit-row" aria-label="喜光、喜水与适宜温度">
@@ -4847,10 +5132,12 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
         </div>`;
     }
 
-    function renderStageSegCards(fid, stage) {
+    function renderStageSegCards(fid, stage, rec = null) {
+      const ac = stage === "acclimating" && rec ? getAcclimatingInfo(rec) : null;
+      const acSub = ac ? (ac.completed ? "已满 7 天 ✓" : `第 ${ac.dayNum}/7 天`) : "7天停肥";
       const items = [
         { key: "normal",      title: "正常生长", sub: "正常提醒", dot: "#5CA586", guard: false },
-        { key: "acclimating", title: "刚买缓苗", sub: "7天停肥",  dot: "#EFA634", guard: true  },
+        { key: "acclimating", title: "刚买缓苗", sub: acSub,      dot: "#EFA634", guard: true  },
         { key: "budding",     title: "带花苞",   sub: "停肥稳开", dot: "#EFA634", guard: true  }
       ];
       return `
@@ -4924,7 +5211,11 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
         ? `${new Date(rec.lastWaterAt).getMonth() + 1}/${new Date(rec.lastWaterAt).getDate()} 改期`
         : "选日期";
       const safeName = escHtml(f.name);
+      const safePotName = escHtml(rec.potName || "");
       const safeSpot = escHtml(rec.spot || "");
+      const acInfo = stage === "acclimating" ? getAcclimatingInfo(rec) : null;
+      const stagePillTxt = acInfo ? acInfo.pill : stageMeta.pill;
+      const stagePillCls = acInfo && acInfo.completed ? "stage-pill is-ready" : "stage-pill";
       const thumbClickAttr = f.isCustom ? `data-open-tracker="${f.id}"` : `data-open-guide="${f.id}"`;
 
       return `
@@ -4936,7 +5227,8 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
             <div style="flex:1;min-width:0;">
               <div class="rem-name-row">
                 <h3 class="rem-name" ${thumbClickAttr}>${safeName}</h3>
-                ${isStagePaused ? `<span class="stage-pill">${stageMeta.pill}</span>` : ""}
+                ${safePotName ? `<span class="pot-nick-pill">${safePotName}</span>` : ""}
+                ${isStagePaused ? `<span class="${stagePillCls}">${stagePillTxt}</span>` : ""}
                 ${safeSpot ? `<span class="spot-pill">${safeSpot}</span>` : ""}
                 <span class="rem-due-pill ${pillCls}">${pillTxt}</span>
               </div>
@@ -4949,12 +5241,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
             </div>
           </div>
 
-          ${isStagePaused ? `
-            <div class="stage-guard-strip">
-              <span>${stageMeta.strip}</span>
-              <button type="button" class="stage-done-btn" data-set-stage="${f.id}:normal">${stageMeta.doneLabel}</button>
-            </div>
-          ` : ""}
+          ${renderStageGuardBanner(f, rec, stage)}
 
           <!-- CRYSTAL-CLEAR BOARDING-PASS TIMELINE: 上次日期 ── 每N天 → 下次日期 -->
           <div class="rem-track-box">
@@ -5075,13 +5362,21 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
                 <span class="set-card-title"><span class="set-ico ico-stage">${SET_ICONS.stage}</span><span>当前状态</span></span>
                 <span style="font-size:0.68rem;font-weight:700;color:var(--ink-muted);">护苞 / 缓苗自动停肥</span>
               </div>
-              ${renderStageSegCards(f.id, stage)}
+              ${renderStageSegCards(f.id, stage, rec)}
             </div>
 
             <div class="set-card">
               <div class="set-card-head">
-                <span class="set-card-title"><span class="set-ico ico-spot">${SET_ICONS.spot}</span><span>摆放位置 / 备注</span></span>
+                <span class="set-card-title"><span class="set-ico ico-spot">${SET_ICONS.spot}</span><span>花盆昵称 &amp; 摆放位置</span></span>
+                ${!f.isCustom ? `<button type="button" class="clone-mini-btn" data-clone-pot="${f.id}">+ 再加一盆同款</button>` : ""}
               </div>
+              ${!f.isCustom ? `
+                <div class="spot-input-row">
+                  <input type="text" class="spot-input" data-potname-input="${f.id}" maxlength="18" value="${safePotName}" placeholder="区分同款盆名（如：果汁阳台 1号、浅紫色）" />
+                  <button type="button" class="when-chip" style="background:var(--bg-dark);color:#FFFFFF;" data-save-potname="${f.id}">改名</button>
+                </div>
+                <div class="set-divider"></div>
+              ` : ""}
               <div class="when-chips">
                 <button type="button" class="when-chip" data-set-spot="${f.id}:南阳台">南阳台</button>
                 <button type="button" class="when-chip" data-set-spot="${f.id}:客厅">客厅</button>
@@ -5225,15 +5520,19 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 
     function renderPickerGrid() {
       $("pickerGrid").innerHTML = FLOWERS.map(f => {
-        const picked = !!shelfData[f.id];
+        const count = getPotsOfSpecies(f.id).length;
+        const picked = count > 0;
         return `
-          <button type="button" class="pick-item ${picked ? "picked" : ""}" data-pick-toggle="${f.id}">
-            <span class="pick-img"><img src="${REAL_PHOTOS[f.id]}" alt="${f.name}" /></span>
-            <span style="flex:1;min-width:0;">
-              <span class="pick-name" style="display:block;">${f.name}</span>
-              <span class="pick-sub" style="display:block;">${picked ? "✓ 已在花架" : `${f.schedule.waterVerb}约${getRecommendedWaterDays(f)}天`}</span>
-            </span>
-          </button>
+          <div class="pick-item-wrap">
+            <button type="button" class="pick-item ${picked ? "picked" : ""}" data-pick-toggle="${f.id}">
+              <span class="pick-img"><img src="${REAL_PHOTOS[f.id]}" alt="${f.name}" /></span>
+              <span style="flex:1;min-width:0;">
+                <span class="pick-name" style="display:block;">${f.name}</span>
+                <span class="pick-sub" style="display:block;">${picked ? (count > 1 ? `✓ 已养 ${count} 盆` : "✓ 已在花架") : `${f.schedule.waterVerb}约${getRecommendedWaterDays(f)}天`}</span>
+              </span>
+            </button>
+            ${picked ? `<button type="button" class="pick-plus-btn" data-pick-clone="${f.id}" title="再加一盆「${f.name}」" aria-label="再加一盆 ${f.name}">+1</button>` : ""}
+          </div>
         `;
       }).join("");
     }
@@ -5290,7 +5589,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
     }
 
     function renderLightDiagram(f) {
-      const v = PLANT_VISUALS[f.id] || { lightZone: "direct", lightCap: "明亮窗边" };
+      const v = PLANT_VISUALS[f.baseId || f.id] || { lightZone: "direct", lightCap: "明亮窗边" };
       // Warm sunlit amber rays shining through minimalist window onto pot!
       const potX = v.lightZone === "direct" ? 42 : v.lightZone === "indirect" ? 84 : 114;
       const rays = v.lightZone === "direct"
@@ -5313,7 +5612,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
     }
 
     function renderWaterDiagram(f) {
-      const v = PLANT_VISUALS[f.id] || { waterMode: "mid-dry", waterCap: "土干再浇" };
+      const v = PLANT_VISUALS[f.baseId || f.id] || { waterMode: "mid-dry", waterCap: "土干再浇" };
       let svg = "";
       if (v.waterMode === "hydro-bulb") {
         svg = `
@@ -5361,7 +5660,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       const fDays = getRecommendedFertDays(f);
       const seasonTag = currentSeason === "warm" ? "本季" : "秋冬";
       const meter = renderSemMeter(f.fert.score, "fert");
-      if (f.id === "tulip-hydro") {
+      if ((f.baseId || f.id) === "tulip-hydro") {
         return `${meter}<div class="viz-stage"><div class="fert-zero-pill">${ICONS.water}<span>纯清水 · 0 肥</span></div><div class="viz-cap-row"><span>自带营养</span><span class="viz-cap-hi">禁倒营养液</span></div></div>`;
       }
       if (fDays === 0) {
@@ -5379,7 +5678,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
     }
 
     function renderTempDiagram(f) {
-      const v = PLANT_VISUALS[f.id] || { cold: "<5°搬屋", heat: ">32°遮阴" };
+      const v = PLANT_VISUALS[f.baseId || f.id] || { cold: "<5°搬屋", heat: ">32°遮阴" };
       const clamp = t => Math.max(0, Math.min(100, (t / 36) * 100));
       const left = clamp(f.temp.min);
       const width = Math.max(16, clamp(f.temp.max) - left);
@@ -5400,7 +5699,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
     }
 
     function renderYearTimeline(f) {
-      const v = PLANT_VISUALS[f.id];
+      const v = PLANT_VISUALS[f.baseId || f.id];
       if (!v || !v.year) return "";
       const nowMonth = new Date().getMonth() + 1; // 1..12
       const codes = Array.from(v.year);
@@ -5596,7 +5895,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
     };
 
     function renderPruneGuide(f) {
-      const rules = PRUNE_RULES[f.id];
+      const rules = PRUNE_RULES[f.baseId || f.id];
       if (!rules || !rules.length) return "";
       return `
         <div class="info-card">
@@ -5616,7 +5915,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
     }
 
     function renderMediumVisual(f) {
-      const v = PLANT_VISUALS[f.id];
+      const v = PLANT_VISUALS[f.baseId || f.id];
       if (!v) return "";
       const bar = `
         <div class="mix-viz-wrap">
@@ -5735,6 +6034,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       if (!f) return;
       const isCustom = !!f.isCustom;
       const rec = shelfData[f.id];
+      const nickTxt = rec && rec.potName ? ` · ${rec.potName}` : "";
       const spotTxt = rec && rec.spot ? ` · ${rec.spot}` : "";
       $("sheetCounter").textContent = isCustom ? "自定义花盆" : `${f.serial} / ${String(FLOWERS.length).padStart(2, "0")}`;
       $("btnPrevFlower").style.visibility = isCustom ? "hidden" : "visible";
@@ -5749,7 +6049,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
           <div class="detail-hero-row">
             <div class="detail-thumb"><img src="${getPlantThumb(f)}" alt="${escHtml(f.name)}" /></div>
             <div style="flex:1;min-width:0;">
-              <h2 class="detail-name" id="detailName">${escHtml(f.name)}</h2>
+              <h2 class="detail-name" id="detailName">${escHtml(f.name)}${nickTxt ? `<span style="font-size:0.86rem;font-weight:700;color:var(--cyan-ink);">${escHtml(nickTxt)}</span>` : ""}</h2>
               <div class="detail-alias">${escHtml(f.alias)}${escHtml(spotTxt)} · ${escHtml(f.difficulty)}</div>
               ${!isCustom && f.rhyme ? `
                 <div class="detail-rhyme-pills">
@@ -5856,7 +6156,14 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
           `).join("")}
         `;
       } else {
-        const rec = shelfData[f.id];
+        const speciesPots = f.isCustom ? [f.id] : getPotsOfSpecies(f.id);
+        let activePotId = f.id;
+        if (!shelfData[activePotId] && speciesPots.length) {
+          activePotId = speciesPots[0];
+          currentFlowerId = activePotId;
+        }
+        const activeF = getPlantById(activePotId) || f;
+        const rec = shelfData[activePotId];
         if (!rec) {
           const wb = getWaterBounds(f);
           const fb = getFertBounds(f);
@@ -5865,22 +6172,22 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
               <h3>把「${f.name}」加入我的花架</h3>
               <p>${currentSeason === "warm" ? "春夏暖季" : "秋冬凉季"}科学标准：每 ${wb.rec} 天${f.schedule.waterVerb}（安全 ${wb.min}–${wb.max} 天）${fb.locked ? " · 本季科学停肥" : ` · 每 ${fb.rec} 天施肥`}</p>
               <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
-                <button type="button" class="btn-pill btn-cyan" data-tracker-add="${f.id}:ask" style="height:40px;">+ 加入花架并选上次浇水</button>
-                <button type="button" class="btn-pill btn-dark-ghost" data-tracker-add="${f.id}:unrecorded" style="height:40px;">先加入（暂不记录）</button>
+                <button type="button" class="btn-pill btn-cyan" data-tracker-add="${f.baseId || f.id}:ask" style="height:40px;">+ 加入花架并选上次浇水</button>
+                <button type="button" class="btn-pill btn-dark-ghost" data-tracker-add="${f.baseId || f.id}:unrecorded" style="height:40px;">先加入（暂不记录）</button>
               </div>
             </div>
           `;
           return;
         }
 
-        const wb = getWaterBounds(f);
-        const fb = getFertBounds(f);
-        const wDays = getEffectiveWaterDays(f, rec);
-        const fDays = getEffectiveFertDays(f, rec);
+        const wb = getWaterBounds(activeF);
+        const fb = getFertBounds(activeF);
+        const wDays = getEffectiveWaterDays(activeF, rec);
+        const fDays = getEffectiveFertDays(activeF, rec);
         const isUnrecorded = !rec.lastWaterAt && !rec.nextWaterAt;
         const dw = daysUntil(rec.nextWaterAt);
         const isWaterDue = !isUnrecorded && dw !== null && dw <= 0;
-        const todayDone = getTodayDoneInfo(f, rec);
+        const todayDone = getTodayDoneInfo(activeF, rec);
         const elapsed = dw === null ? 0 : Math.max(0, wDays - dw);
         const pct = isUnrecorded ? 0 : Math.max(8, Math.min(100, Math.round((elapsed / Math.max(1, wDays)) * 100)));
         const stage = getPlantStage(rec);
@@ -5888,58 +6195,65 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
         const isStagePaused = stage !== "normal";
         const isCustomized = (wDays !== wb.rec) || (!fb.locked && !isStagePaused && fDays !== fb.rec);
         const seasonTag = currentSeason === "warm" ? "春夏暖季" : "秋冬凉季";
-        const doneVerbBtn = f.schedule.waterVerb === "浇水" ? "✓ 今天刚浇过" : "✓ 今天已" + f.schedule.waterVerb;
-        const earlyVerbBtn = f.schedule.waterVerb === "浇水" ? "提前浇过（记录今天）" : `提前${f.schedule.waterVerb}（记录今天）`;
+        const doneVerbBtn = activeF.schedule.waterVerb === "浇水" ? "✓ 今天刚浇过" : "✓ 今天已" + activeF.schedule.waterVerb;
+        const earlyVerbBtn = activeF.schedule.waterVerb === "浇水" ? "提前浇过（记录今天）" : `提前${activeF.schedule.waterVerb}（记录今天）`;
         const calBtnLabel = rec.lastWaterAt
           ? `${new Date(rec.lastWaterAt).getMonth() + 1}/${new Date(rec.lastWaterAt).getDate()} 改期`
           : "选日期";
 
+        const potSwitcherHtml = (!activeF.isCustom && speciesPots.length > 1) ? `
+          <div class="pot-switcher-bar" role="group" aria-label="切换同品种花盆">
+            <span style="font-size:0.72rem;font-weight:800;color:var(--ink-muted);">共养 ${speciesPots.length} 盆：</span>
+            ${speciesPots.map((pid, idx) => {
+              const pr = shelfData[pid];
+              const lbl = (pr && pr.potName) ? pr.potName : (idx === 0 ? "1号盆" : `${idx + 1}号盆`);
+              return `<button type="button" class="pot-sw-chip ${pid === activePotId ? "active" : ""}" data-switch-pot="${pid}">${escHtml(lbl)}</button>`;
+            }).join("")}
+            <button type="button" class="clone-mini-btn" data-clone-pot="${activePotId}">+ 再加一盆</button>
+          </div>` : "";
+
         body.innerHTML = `
-          ${isStagePaused ? `
-            <div class="stage-guard-strip" style="margin-bottom:10px;">
-              <span>${stageMeta.strip}</span>
-              <button type="button" class="stage-done-btn" data-set-stage="${f.id}:normal">${stageMeta.doneLabel}</button>
-            </div>
-          ` : ""}
+          ${potSwitcherHtml}
+          ${renderStageGuardBanner(activeF, rec, stage, "margin-bottom:10px;")}
           <div class="rem-track-box" style="background:var(--bg-card);margin-bottom:10px;">
-            ${renderWaterTimeline(f, rec, wDays, dw, isWaterDue, isUnrecorded, "detail")}
+            ${renderWaterTimeline(activeF, rec, wDays, dw, isWaterDue, isUnrecorded, "detail")}
             ${isUnrecorded ? "" : `<div class="rem-prog-track"><div class="rem-prog-fill ${isWaterDue ? "due" : ""}" style="transform:scaleX(${(pct / 100).toFixed(3)})"></div></div>`}
-            <div style="font-size:0.74rem;color:var(--ink-secondary);">自检：${escHtml(f.schedule.waterCheck)}</div>
+            <div style="font-size:0.74rem;color:var(--ink-secondary);">自检：${escHtml(activeF.schedule.waterCheck)}</div>
             ${isUnrecorded ? `
               <div class="rem-btn-row">
-                <button type="button" class="rem-primary-btn" data-do-water="${f.id}">${doneVerbBtn}（立即计时）</button>
+                <button type="button" class="rem-primary-btn" data-do-water="${activeF.id}">${doneVerbBtn}（立即计时）</button>
               </div>
             ` : isWaterDue ? `
               <div class="rem-btn-row">
-                <button type="button" class="rem-primary-btn" data-do-water="${f.id}">${doneVerbBtn}</button>
-                <button type="button" class="rem-sub-btn" style="background:var(--bg-subtle);" data-snooze-water="${f.id}">土还潮 · 晚2天</button>
+                <button type="button" class="rem-primary-btn" data-do-water="${activeF.id}">${doneVerbBtn}</button>
+                <button type="button" class="rem-sub-btn" style="background:var(--bg-subtle);" data-snooze-water="${activeF.id}">土还潮 · 晚2天</button>
               </div>
             ` : (todayDone.done && (todayDone.kind === "water" || todayDone.kind === "snooze")) ? `
               <div class="rem-done-bar">
                 <span class="rem-done-txt">${ICONS.check}<span>${todayDone.barText}</span></span>
-                ${todayDone.canUndo ? `<button type="button" class="rem-undo-btn" data-undo-today="${f.id}">撤回</button>` : ""}
+                ${todayDone.canUndo ? `<button type="button" class="rem-undo-btn" data-undo-today="${activeF.id}">撤回</button>` : ""}
               </div>
             ` : `
-              <button type="button" class="rem-quiet-btn" style="background:var(--bg-page);" data-do-water="${f.id}">${earlyVerbBtn}</button>
+              <button type="button" class="rem-quiet-btn" style="background:var(--bg-page);" data-do-water="${activeF.id}">${earlyVerbBtn}</button>
             `}
           </div>
 
           <div class="cycle-editor">
             <div class="sci-banner">
-              <span>${seasonTag}科学标准：每 ${wb.rec} 天${f.schedule.waterVerb}（安全 ${wb.min}–${wb.max} 天）${fb.locked ? " · 停肥" : ` · 每 ${fb.rec} 天施肥`}</span>
-              ${isCustomized ? `<button type="button" class="reset-sci-btn" data-reset-sci="${f.id}">恢复科学推荐</button>` : ""}
+              <span>${seasonTag}科学标准：每 ${wb.rec} 天${activeF.schedule.waterVerb}（安全 ${wb.min}–${wb.max} 天）${fb.locked ? " · 停肥" : ` · 每 ${fb.rec} 天施肥`}</span>
+              ${isCustomized ? `<button type="button" class="reset-sci-btn" data-reset-sci="${activeF.id}">恢复科学推荐</button>` : ""}
             </div>
 
             <div class="set-card">
               <div class="set-card-head">
-                <span class="set-card-title"><span class="set-ico">${SET_ICONS.cal}</span><span>补记上次${f.schedule.waterVerb}时间</span></span>
+                <span class="set-card-title"><span class="set-ico">${SET_ICONS.cal}</span><span>补记上次${activeF.schedule.waterVerb}时间</span></span>
               </div>
               <div class="when-chips">
-                <button type="button" class="when-chip" data-set-ago="${f.id}:0">今天</button>
-                <button type="button" class="when-chip" data-set-ago="${f.id}:1">昨天</button>
-                <button type="button" class="when-chip" data-set-ago="${f.id}:2">2天前</button>
-                <button type="button" class="when-chip" data-set-ago="${f.id}:3">3天前</button>
-                <button type="button" class="cal-trigger-btn" data-open-cal="${f.id}">${CAL_SVG}<span>${calBtnLabel}</span></button>
+                <button type="button" class="when-chip" data-set-ago="${activeF.id}:0">今天</button>
+                <button type="button" class="when-chip" data-set-ago="${activeF.id}:1">昨天</button>
+                <button type="button" class="when-chip" data-set-ago="${activeF.id}:2">2天前</button>
+                <button type="button" class="when-chip" data-set-ago="${activeF.id}:3">3天前</button>
+                <button type="button" class="cal-trigger-btn" data-open-cal="${activeF.id}">${CAL_SVG}<span>${calBtnLabel}</span></button>
               </div>
               <div class="sci-guard-note">点「选日期」打开专属日历（仅可选今天及过去 60 天内）</div>
             </div>
@@ -5950,7 +6264,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
               </div>
               <div class="cycle-row">
                 <div>
-                  <div style="font-size:0.82rem;font-weight:800;">${f.schedule.waterVerb}周期</div>
+                  <div style="font-size:0.82rem;font-weight:800;">${activeF.schedule.waterVerb}周期</div>
                   <div class="sci-range-sub">科学安全范围 ${wb.min}–${wb.max} 天（推荐 ${wb.rec} 天）</div>
                 </div>
                 <div class="stepper">
@@ -5964,7 +6278,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
               <div class="cycle-row">
                 <div>
                   <div style="font-size:0.82rem;font-weight:800;">施肥周期${(isStagePaused || fb.locked) ? "" : `（上次：${formatShortDate(rec.lastFertAt)}）`}</div>
-                  <div class="sci-range-sub">${isStagePaused ? stageMeta.fertPause : (fb.locked ? fb.lockReason : `科学安全范围 ${fb.min}–${fb.max} 天 · ${f.schedule.fertNote}`)}</div>
+                  <div class="sci-range-sub">${isStagePaused ? stageMeta.fertPause : (fb.locked ? fb.lockReason : `科学安全范围 ${fb.min}–${fb.max} 天 · ${activeF.schedule.fertNote}`)}</div>
                 </div>
                 ${(isStagePaused || fb.locked) ? `
                   <button type="button" class="fert-locked-pill" data-adj-fert="2">${isStagePaused ? (stage === "acclimating" ? "缓苗期停肥" : "花苞期停肥") : "本季科学停肥"}</button>
@@ -5977,7 +6291,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
                 `}
               </div>
               ${(!isStagePaused && !fb.locked && fDays > 0) ? renderCycleRangeGauge(fDays, fb.min, fb.max, fb.rec, "fert") : ""}
-              ${fDays > 0 ? `<button type="button" class="btn-pill btn-soft" data-do-fert="${f.id}" style="width:100%;height:36px;">✓ 记录今天已施肥</button>` : ""}
+              ${fDays > 0 ? `<button type="button" class="btn-pill btn-soft" data-do-fert="${activeF.id}" style="width:100%;height:36px;">✓ 记录今天已施肥</button>` : ""}
             </div>
 
             <div class="set-card">
@@ -5985,13 +6299,14 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
                 <span class="set-card-title"><span class="set-ico ico-stage">${SET_ICONS.stage}</span><span>当前状态</span></span>
                 <span style="font-size:0.68rem;font-weight:700;color:var(--ink-muted);">护苞 / 缓苗自动停肥</span>
               </div>
-              ${renderStageSegCards(f.id, stage)}
+              ${renderStageSegCards(activeF.id, stage, rec)}
             </div>
           </div>
 
-          <div style="display:flex;gap:8px;margin-bottom:10px;">
-            <button type="button" class="btn-pill btn-cyan" data-ics-one="${f.id}" style="flex:1;">+ 加到手机日历 (.ics)</button>
-            <button type="button" class="btn-pill btn-soft" data-tracker-remove="${f.id}">移出花架</button>
+          <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+            <button type="button" class="btn-pill btn-cyan" data-ics-one="${activeF.id}" style="flex:1;">+ 加到手机日历 (.ics)</button>
+            ${!activeF.isCustom ? `<button type="button" class="btn-pill btn-soft" data-clone-pot="${activeF.id}">+ 再加一盆同款</button>` : ""}
+            <button type="button" class="btn-pill btn-soft" data-tracker-remove="${activeF.id}">移出花架</button>
           </div>
 
           <div class="note-input-row">
@@ -6024,7 +6339,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       $("detailBackdrop").classList.add("open");
       document.body.style.overflow = "hidden";
       if (pushHash && !f.isCustom) {
-        const h = `#flower=${id}`;
+        const h = `#flower=${f.baseId || f.id}`;
         if (location.hash !== h) history.replaceState(null, "", h);
       }
     }
@@ -6040,7 +6355,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 
     function stepFlower(delta) {
       if (!currentFlowerId) return;
-      const idx = FLOWERS.findIndex(f => f.id === currentFlowerId);
+      const idx = FLOWERS.findIndex(f => f.id === getBaseFlowerId(currentFlowerId));
       openFlower(FLOWERS[(idx + delta + FLOWERS.length) % FLOWERS.length].id, detailTab, true);
     }
 
@@ -6167,7 +6482,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       drawRoundRect(ctx, ax, ay, aw, ah, 26);
       ctx.fillStyle = "#EFF2F5"; ctx.fill(); ctx.clip();
       try {
-        const ph = await loadImage(REAL_PHOTOS[flower.id]);
+        const ph = await loadImage(REAL_PHOTOS[flower.baseId || flower.id]);
         const s = Math.max(aw / ph.width, ah / ph.height);
         ctx.drawImage(ph, ax + (aw - ph.width * s) / 2, ay + (ah - ph.height * s) / 2, ph.width * s, ph.height * s);
       } catch (e) {}
@@ -6249,9 +6564,11 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
     /* ================= EVENT WIRING ================= */
     function initEvents() {
       $("btnSeasonToggle").addEventListener("click", () => {
-        saveSeason(currentSeason === "warm" ? "cool" : "warm");
+        saveSeason(currentSeason === "warm" ? "cool" : "warm", true);
         syncGlobalStatus();
-        showToast(currentSeason === "warm" ? "已切至春夏暖季周期" : "已切至秋冬凉季周期");
+        showToast(currentSeason === "warm"
+          ? "已切至春夏暖季周期 · 已同步重算下次浇水日"
+          : "已切至秋冬凉季周期 · 已同步重算下次浇水日");
       });
 
       document.addEventListener("click", e => {
@@ -6290,11 +6607,22 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
           document.querySelectorAll("[data-pick-mode]").forEach(b => b.classList.toggle("active", b.dataset.pickMode === pickerMode));
           return;
         }
+        const pc = e.target.closest("[data-pick-clone]");
+        if (pc) {
+          addClonePot(pc.dataset.pickClone, pickerMode, false);
+          return;
+        }
         const pt = e.target.closest("[data-pick-toggle]");
         if (pt) {
           const fid = pt.dataset.pickToggle;
-          if (shelfData[fid]) removeFromShelf(fid);
-          else addToShelf(fid, pickerMode);
+          const pots = getPotsOfSpecies(fid);
+          if (pots.length > 1) {
+            showToast(`已养 ${pots.length} 盆，请点「+1」继续加盆，或在花架逐盆管理`);
+          } else if (pots.length === 1) {
+            removeFromShelf(pots[0]);
+          } else {
+            addToShelf(fid, pickerMode);
+          }
         }
       });
 
@@ -6474,8 +6802,16 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
         if (trk) {
           e.stopPropagation();
           const fid = trk.dataset.trackToggle;
-          if (shelfData[fid]) removeFromShelf(fid);
-          else addToShelf(fid, "unrecorded", true);
+          const pots = getPotsOfSpecies(fid);
+          if (pots.length > 1) {
+            const f = getPlantById(fid);
+            switchView("shelf");
+            showToast(`已在花架养了 ${pots.length} 盆「${f ? f.name : ""}」，可在此逐盆照看或改名`);
+          } else if (pots.length === 1) {
+            removeFromShelf(pots[0]);
+          } else {
+            addToShelf(fid, "unrecorded", true);
+          }
           return;
         }
         const card = e.target.closest(".flower-card");
@@ -6509,6 +6845,20 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
           const fid = sv.dataset.saveSpot;
           const inp = $("shelfContent").querySelector(`[data-spot-input="${fid}"]`);
           setPlantSpot(fid, inp ? inp.value : "");
+          return;
+        }
+
+        const spn = e.target.closest("[data-save-potname]");
+        if (spn) {
+          const fid = spn.dataset.savePotname;
+          const inp = $("shelfContent").querySelector(`[data-potname-input="${fid}"]`);
+          setPotName(fid, inp ? inp.value : "");
+          return;
+        }
+
+        const clp = e.target.closest("[data-clone-pot]");
+        if (clp) {
+          addClonePot(clp.dataset.clonePot, "unrecorded", true);
           return;
         }
 
@@ -6584,6 +6934,23 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 
         const tab = e.target.closest("[data-dtab]");
         if (tab) { detailTab = tab.dataset.dtab; renderDetailShell(); return; }
+
+        const swp = e.target.closest("[data-switch-pot]");
+        if (swp) {
+          currentFlowerId = swp.dataset.switchPot;
+          renderDetailShell();
+          return;
+        }
+
+        const clp = e.target.closest("[data-clone-pot]");
+        if (clp) {
+          const newId = addClonePot(clp.dataset.clonePot, "unrecorded", true);
+          if (newId) {
+            currentFlowerId = newId;
+            renderDetailShell();
+          }
+          return;
+        }
 
         const exp = e.target.closest("[data-expand-card]");
         if (exp) {
@@ -6675,20 +7042,20 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 
       // Share & Poster
       $("btnCopyLink").addEventListener("click", () => {
-        const f = FLOWERS.find(x => x.id === currentFlowerId);
+        const f = FLOWERS.find(x => x.id === getBaseFlowerId(currentFlowerId));
         if (!f) return;
         copyToClipboard(location.href.split("#")[0] + `#flower=${f.id}`, `已复制「${f.name}」直达链接`);
       });
 
       $("btnCopyText").addEventListener("click", () => {
-        const f = FLOWERS.find(x => x.id === currentFlowerId);
+        const f = FLOWERS.find(x => x.id === getBaseFlowerId(currentFlowerId));
         if (!f) return;
         const txt = `【花间小偶 · ${f.name}】\n3招：${f.rhyme.join(" → ")}\n晒太阳：${f.light.short}\n怎么浇：${f.water.short}\n怎么喂：${f.fert.short}\n看温度：${f.temp.short}\n一句大白话：${f.mantra}`;
         copyToClipboard(txt, `已复制「${f.name}」精简口诀`);
       });
 
       $("btnSavePoster").addEventListener("click", async () => {
-        const f = FLOWERS.find(x => x.id === currentFlowerId);
+        const f = FLOWERS.find(x => x.id === getBaseFlowerId(currentFlowerId));
         if (!f) return;
         latestPosterDataUrl = await generateCarePoster(f);
         $("posterPreviewWrap").innerHTML = `<img src="${latestPosterDataUrl}" alt="${f.name} 高清养护卡" />`;
@@ -6697,7 +7064,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       });
 
       $("btnDownloadPoster").addEventListener("click", () => {
-        const f = FLOWERS.find(x => x.id === currentFlowerId);
+        const f = FLOWERS.find(x => x.id === getBaseFlowerId(currentFlowerId));
         if (!latestPosterDataUrl || !f) return;
         const a = document.createElement("a");
         a.href = latestPosterDataUrl; a.download = `花间小偶-${f.name}-养护卡.png`; a.click();
@@ -6728,7 +7095,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
               customPlants = parsed.customPlants;
               saveCustomPlants();
             }
-            if (parsed.season === "warm" || parsed.season === "cool") saveSeason(parsed.season);
+            if (parsed.season === "warm" || parsed.season === "cool") saveSeason(parsed.season, false);
             saveShelf();
             $("backupModal").classList.remove("open");
             showToast("花架记录已恢复 ✓");
