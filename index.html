@@ -855,7 +855,80 @@
     .shelf-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
     @media (min-width: 800px) { .shelf-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } }
 
-    /* Clear, Self-Explanatory Plant Reminder Card */
+    /* Clear, Self-Explanatory Plant Reminder Card (3 Distinct Visual Tiers) */
+    .shelf-today-bar {
+      background: var(--bg-card);
+      border-radius: 20px;
+      padding: 13px 15px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .shelf-today-bar.all-done {
+      background: var(--sem-fert-soft);
+      color: var(--sem-fert-ink);
+      box-shadow: inset 0 0 0 1px rgba(92, 165, 134, 0.28);
+    }
+
+    .stb-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .stb-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.88rem;
+      font-weight: 800;
+    }
+
+    .stb-count {
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: var(--r-pill);
+      background: var(--cyan-soft);
+      color: var(--cyan-ink);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .shelf-today-bar.all-done .stb-count {
+      background: var(--bg-card);
+      color: var(--sem-fert-ink);
+    }
+
+    .stb-sub {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      line-height: 1.35;
+    }
+
+    .shelf-today-bar.all-done .stb-sub { color: var(--sem-fert-ink); opacity: 0.85; }
+
+    .stb-track {
+      height: 6px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      overflow: hidden;
+    }
+
+    .stb-fill {
+      width: 100%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--cyan-strong), var(--sem-fert));
+      transform-origin: left center;
+      transition: transform 0.3s var(--ease-out);
+    }
+
     .rem-card {
       background: var(--bg-card);
       border-radius: var(--r-xl);
@@ -870,7 +943,33 @@
 
     .rem-card.is-due {
       background: var(--cyan-soft);
-      box-shadow: 0 12px 30px -14px rgba(32, 174, 214, 0.28);
+      border: 1.5px solid rgba(32, 174, 214, 0.38);
+      box-shadow: 0 12px 28px -16px rgba(15, 20, 24, 0.2);
+    }
+
+    .rem-card.is-due.is-overdue {
+      border-color: rgba(214, 62, 47, 0.38);
+    }
+
+    .rem-card.is-done-today {
+      background: var(--bg-card);
+      border: 1.5px solid rgba(92, 165, 134, 0.38);
+      box-shadow: none;
+    }
+
+    .rem-card.is-upcoming {
+      background: var(--bg-card);
+      border: 1px solid rgba(20, 22, 24, 0.07);
+      box-shadow: none;
+    }
+
+    .rem-card.just-acted {
+      animation: cardSettle 0.45s var(--ease-out);
+    }
+
+    @keyframes cardSettle {
+      0% { transform: scale(0.985); }
+      100% { transform: scale(1); }
     }
 
     .rem-head {
@@ -912,8 +1011,11 @@
 
     .rem-due-pill.now { background: var(--bg-dark); color: var(--cyan); }
     .rem-due-pill.overdue { background: var(--alert-fg); color: #FFFFFF; }
+    .rem-due-pill.done-today { background: var(--sem-fert-soft); color: var(--sem-fert-ink); }
 
     .rem-cue { margin: 3px 0 0; font-size: 0.76rem; color: var(--ink-secondary); }
+    .rem-card.is-upcoming .rem-cue,
+    .rem-card.is-done-today .rem-cue { color: var(--ink-muted); }
 
     .rem-head-tools {
       display: flex;
@@ -966,6 +1068,85 @@
     }
 
     .rem-prog-fill.due { background: var(--bg-dark); }
+    .rem-card.is-done-today .rem-prog-fill { background: var(--sem-fert); }
+    .rem-card.is-upcoming .rem-prog-fill { background: rgba(32, 174, 214, 0.5); }
+
+    .rem-done-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 36px;
+      padding: 6px 10px 6px 12px;
+      border-radius: var(--r-pill);
+      background: var(--sem-fert-soft);
+      color: var(--sem-fert-ink);
+      font-size: 0.76rem;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .rem-done-txt {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .rem-undo-btn {
+      height: 24px;
+      padding: 0 10px;
+      border-radius: var(--r-pill);
+      background: var(--bg-card);
+      color: var(--sem-fert-ink);
+      font-size: 0.7rem;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .rem-undo-btn:hover { background: var(--bg-dark); color: #FFFFFF; }
+
+    .rem-quiet-btn {
+      width: 100%;
+      height: 32px;
+      border-radius: var(--r-pill);
+      background: var(--bg-card);
+      border: 1px solid rgba(20, 22, 24, 0.09);
+      color: var(--ink-secondary);
+      font-size: 0.74rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      margin-top: 2px;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .rem-quiet-btn:hover { background: var(--bg-dark); color: #FFFFFF; border-color: var(--bg-dark); }
+
+    .fert-mini-btn.is-due-fert {
+      background: var(--bg-dark);
+      color: #FFFFFF;
+    }
+
+    .fert-mini-btn.is-due-fert:hover { background: var(--cyan); color: var(--bg-dark); }
+
+    .fert-done-pill {
+      display: inline-flex;
+      align-items: center;
+      height: 26px;
+      padding: 0 9px;
+      border-radius: var(--r-pill);
+      background: var(--sem-fert-soft);
+      color: var(--sem-fert-ink);
+      font-size: 0.7rem;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
 
     .rem-btn-row {
       display: flex;
@@ -4100,12 +4281,21 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 
       const wDays = getEffectiveWaterDays(f, rec);
       const daysAgo = Math.round((todayTs - dayTs) / DAY_MS);
-      rec.lastWaterAt = daysAgo === 0 ? Date.now() : dayTs;
+      const prevLastWaterAt = rec.lastWaterAt || null;
+      const prevNextWaterAt = rec.nextWaterAt || null;
+      const nowTs = Date.now();
+      rec.lastWaterAt = daysAgo === 0 ? nowTs : dayTs;
       rec.nextWaterAt = dayTs + wDays * DAY_MS;
+      if (daysAgo === 0) {
+        rec.todayAction = { kind: "water", day: todayTs, at: nowTs, prevLastWaterAt, prevNextWaterAt };
+        lastActedId = flowerId;
+      } else {
+        rec.todayAction = null;
+      }
       const d = new Date(dayTs);
       const md = `${d.getMonth() + 1}/${d.getDate()}`;
       const logLabel = labelText || (daysAgo === 0 ? "今天" : daysAgo === 1 ? "昨天" : `${md}`);
-      rec.logs.unshift({ type: "water", text: `记录 ${logLabel} 已${f.schedule.waterVerb}`, at: Date.now() });
+      rec.logs.unshift({ type: "water", text: `记录 ${logLabel} 已${f.schedule.waterVerb}`, at: nowTs });
       rec.logs = rec.logs.slice(0, 30);
       saveShelf();
 
@@ -4113,7 +4303,9 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       if (nextDiff <= 0) {
         showToast(`已记 ${md} ${f.schedule.waterVerb}：距今 ${daysAgo} 天（已达本季 ${wDays} 天周期），今日建议检查`);
       } else {
-        showToast(`已记「${f.name}」${logLabel}已${f.schedule.waterVerb} → 下次：${formatFutureDate(rec.nextWaterAt)}`);
+        showToast(daysAgo === 0
+          ? `「${f.name}」今日已打卡 ✓ · 已移至「今日已完成」（可随时撤回）`
+          : `已记「${f.name}」${logLabel}已${f.schedule.waterVerb} → 下次：${formatFutureDate(rec.nextWaterAt)}`);
       }
       return true;
     }
@@ -4132,12 +4324,18 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       const f = getPlantById(flowerId);
       const rec = shelfData[flowerId];
       if (!f || !rec) return;
-      const base = rec.nextWaterAt ? Math.max(startOfDay(), startOfDay(rec.nextWaterAt)) : startOfDay();
+      const todayTs = startOfDay();
+      const nowTs = Date.now();
+      const prevLastWaterAt = rec.lastWaterAt || null;
+      const prevNextWaterAt = rec.nextWaterAt || null;
+      const base = rec.nextWaterAt ? Math.max(todayTs, startOfDay(rec.nextWaterAt)) : todayTs;
       rec.nextWaterAt = base + extraDays * DAY_MS;
-      rec.logs.unshift({ type: "note", text: `检查土还潮，推迟 ${extraDays} 天再看`, at: Date.now() });
+      rec.todayAction = { kind: "snooze", day: todayTs, at: nowTs, prevLastWaterAt, prevNextWaterAt };
+      lastActedId = flowerId;
+      rec.logs.unshift({ type: "note", text: `检查土还潮，推迟 ${extraDays} 天再看`, at: nowTs });
       rec.logs = rec.logs.slice(0, 30);
       saveShelf();
-      showToast(`已推迟 ${extraDays} 天再提醒检查`);
+      showToast(`「${f.name}」已推迟 ${extraDays} 天 · 归入「今日已完成」（可撤回）`);
     }
 
     function recordFertDone(flowerId) {
@@ -4155,12 +4353,94 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
         return;
       }
       const days = getEffectiveFertDays(f, rec);
-      rec.lastFertAt = Date.now();
-      rec.nextFertAt = days > 0 ? startOfDay() + days * DAY_MS : null;
-      rec.logs.unshift({ type: "fert", text: days > 0 ? `完成施肥（下次 ${days} 天后）` : "记录一次兑水肥", at: Date.now() });
+      const todayTs = startOfDay();
+      const nowTs = Date.now();
+      const prevLastFertAt = rec.lastFertAt || null;
+      const prevNextFertAt = rec.nextFertAt || null;
+      rec.lastFertAt = nowTs;
+      rec.nextFertAt = days > 0 ? todayTs + days * DAY_MS : null;
+      if (!rec.todayAction || rec.todayAction.day !== todayTs) {
+        rec.todayAction = { kind: "fert", day: todayTs, at: nowTs, prevLastFertAt, prevNextFertAt };
+      }
+      lastActedId = flowerId;
+      rec.logs.unshift({ type: "fert", text: days > 0 ? `完成施肥（下次 ${days} 天后）` : "记录一次兑水肥", at: nowTs });
       rec.logs = rec.logs.slice(0, 30);
       saveShelf();
-      showToast(`已记录「${f.name}」今天施肥`);
+      showToast(`已记录「${f.name}」今天施肥 ✓`);
+    }
+
+    function getTodayDoneInfo(f, rec) {
+      const todayTs = startOfDay();
+      const act = rec && rec.todayAction && rec.todayAction.day === todayTs ? rec.todayAction : null;
+      const wateredToday = !!(rec && rec.lastWaterAt && startOfDay(rec.lastWaterAt) === todayTs);
+      const fertedToday = !!(rec && rec.lastFertAt && startOfDay(rec.lastFertAt) === todayTs);
+      const verb = f.schedule.waterVerb;
+
+      if (act && act.kind === "water" && wateredToday) {
+        return {
+          done: true, kind: "water",
+          badge: `✓ 今日已${verb}`,
+          barText: `今日已${verb} · 下次 ${formatCnMonthDay(rec.nextWaterAt)}`,
+          canUndo: true, actedAt: act.at || rec.lastWaterAt || 0
+        };
+      }
+      if (act && act.kind === "snooze" && rec.nextWaterAt && startOfDay(rec.nextWaterAt) > todayTs) {
+        return {
+          done: true, kind: "snooze",
+          badge: "✓ 今日已推迟",
+          barText: `土还潮 · 已推迟至 ${formatCnMonthDay(rec.nextWaterAt)} 再看`,
+          canUndo: true, actedAt: act.at || 0
+        };
+      }
+      if (wateredToday) {
+        return {
+          done: true, kind: "water",
+          badge: `✓ 今日已${verb}`,
+          barText: `今日已${verb} · 下次 ${formatCnMonthDay(rec.nextWaterAt)}`,
+          canUndo: false, actedAt: rec.lastWaterAt || 0
+        };
+      }
+      if (act && act.kind === "fert" && fertedToday) {
+        return {
+          done: true, kind: "fert",
+          badge: "✓ 今日已施肥",
+          barText: rec.nextFertAt ? `今日已施肥 · 下次 ${formatCnMonthDay(rec.nextFertAt)}` : "今日已完成施肥",
+          canUndo: true, actedAt: act.at || rec.lastFertAt || 0
+        };
+      }
+      if (fertedToday) {
+        return {
+          done: true, kind: "fert",
+          badge: "✓ 今日已施肥",
+          barText: rec.nextFertAt ? `今日已施肥 · 下次 ${formatCnMonthDay(rec.nextFertAt)}` : "今日已完成施肥",
+          canUndo: false, actedAt: rec.lastFertAt || 0
+        };
+      }
+      return { done: false, kind: null, badge: "", barText: "", canUndo: false, actedAt: 0 };
+    }
+
+    function undoTodayAction(flowerId) {
+      const f = getPlantById(flowerId);
+      const rec = shelfData[flowerId];
+      if (!f || !rec || !rec.todayAction || rec.todayAction.day !== startOfDay()) {
+        showToast("当前记录不支持快捷撤回，可在下方「改日期」调整");
+        return;
+      }
+      const act = rec.todayAction;
+      if (act.kind === "water" || act.kind === "snooze") {
+        rec.lastWaterAt = act.prevLastWaterAt ?? null;
+        rec.nextWaterAt = act.prevNextWaterAt ?? null;
+      } else if (act.kind === "fert") {
+        rec.lastFertAt = act.prevLastFertAt ?? null;
+        rec.nextFertAt = act.prevNextFertAt ?? null;
+      }
+      if (rec.logs && rec.logs.length && rec.logs[0].at === act.at) {
+        rec.logs.shift();
+      }
+      rec.todayAction = null;
+      lastActedId = flowerId;
+      saveShelf();
+      showToast(`已撤回「${f.name}」刚才的操作`);
     }
 
     function addPlantNote(flowerId, text) {
@@ -4324,6 +4604,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
     let pickerMode = "unrecorded";
     let howtoManualOpen = null;
     let openInlineEditors = {};
+    let lastActedId = null;
     let eggFlowerId = null;
     let eggLineIdx = 0;
     let eggPokeCount = 0;
@@ -4597,6 +4878,10 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       const isWaterDue = !isUnrecorded && dw !== null && dw <= 0;
       const isFertDue = fDays > 0 && df !== null && df <= 0;
       const isDue = isUnrecorded || isWaterDue || isFertDue;
+      const todayDone = getTodayDoneInfo(f, rec);
+      const isDoneToday = !isUnrecorded && !isDue && todayDone.done;
+      const isUpcoming = !isUnrecorded && !isDue && !isDoneToday;
+      const fertedToday = !!(rec.lastFertAt && startOfDay(rec.lastFertAt) === startOfDay());
       const stage = getPlantStage(rec);
       const stageMeta = STAGE_META[stage];
       const isStagePaused = stage !== "normal";
@@ -4605,19 +4890,36 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 
       const elapsed = dw === null ? 0 : Math.max(0, wDays - dw);
       const pct = isUnrecorded ? 0 : Math.max(8, Math.min(100, Math.round((elapsed / Math.max(1, wDays)) * 100)));
-      const remMoisturePct = isUnrecorded ? 0 : isWaterDue ? 0 : Math.max(10, Math.min(100, Math.round(((dw || 0) / Math.max(1, wDays)) * 100)));
 
-      const pillCls = isUnrecorded ? "now" : (dw !== null && dw < 0) ? "overdue" : isDue ? "now" : "";
+      const pillCls = isUnrecorded
+        ? "now"
+        : isWaterDue
+          ? (dw < 0 ? "overdue" : "now")
+          : isFertDue
+            ? "now"
+            : isDoneToday
+              ? "done-today"
+              : "";
       const pillTxt = isUnrecorded
         ? `待记上次${f.schedule.waterVerb}`
         : isWaterDue
           ? (dw < 0 ? `已超期 ${Math.abs(dw)} 天` : `今天该${f.schedule.waterVerb}！`)
-          : isFertDue ? "今天可施肥" : `${dw} 天后${f.schedule.waterVerb}`;
+          : isFertDue
+            ? "今天可施肥"
+            : isDoneToday
+              ? todayDone.badge
+              : `${dw} 天后${f.schedule.waterVerb}`;
 
-      const lastWaterLabel = rec.lastWaterAt ? formatShortDate(rec.lastWaterAt) : "未记录";
-      const nextWaterLabel = isUnrecorded ? "记录后自动算" : formatFutureDate(rec.nextWaterAt);
+      const cardTierCls = isDue
+        ? `is-due${isWaterDue && dw < 0 ? " is-overdue" : ""}`
+        : isDoneToday
+          ? "is-done-today"
+          : "is-upcoming";
+      const justActedCls = lastActedId === fid ? " just-acted" : "";
+
       const editorOpen = !!openInlineEditors[fid];
       const doneVerbBtn = f.schedule.waterVerb === "浇水" ? "✓ 今天刚浇过" : "✓ 今天已" + f.schedule.waterVerb;
+      const earlyVerbBtn = f.schedule.waterVerb === "浇水" ? "提前浇过（记录今天）" : `提前${f.schedule.waterVerb}（记录今天）`;
       const calBtnLabel = rec.lastWaterAt
         ? `${new Date(rec.lastWaterAt).getMonth() + 1}/${new Date(rec.lastWaterAt).getDate()} 改期`
         : "选日期";
@@ -4626,7 +4928,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       const thumbClickAttr = f.isCustom ? `data-open-tracker="${f.id}"` : `data-open-guide="${f.id}"`;
 
       return `
-        <div class="rem-card ${isDue ? "is-due" : ""}">
+        <div class="rem-card ${cardTierCls}${justActedCls}">
           <div class="rem-head">
             <div class="rem-thumb" ${thumbClickAttr}>
               <img src="${getPlantThumb(f)}" alt="${safeName}" loading="lazy" decoding="async" />
@@ -4671,12 +4973,21 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
               <div class="rem-btn-row">
                 <button type="button" class="rem-primary-btn" data-do-water="${f.id}">${doneVerbBtn}（立即计时）</button>
               </div>
-            ` : `
-              <div class="rem-prog-track"><div class="rem-prog-fill ${isWaterDue ? "due" : ""}" style="transform:scaleX(${(pct / 100).toFixed(3)})"></div></div>
+            ` : isWaterDue ? `
+              <div class="rem-prog-track"><div class="rem-prog-fill due" style="transform:scaleX(${(pct / 100).toFixed(3)})"></div></div>
               <div class="rem-btn-row">
                 <button type="button" class="rem-primary-btn" data-do-water="${f.id}">${doneVerbBtn}</button>
                 <button type="button" class="rem-sub-btn" data-snooze-water="${f.id}">土还潮 · 晚2天</button>
               </div>
+            ` : (todayDone.done && (todayDone.kind === "water" || todayDone.kind === "snooze" || isDoneToday)) ? `
+              <div class="rem-prog-track"><div class="rem-prog-fill" style="transform:scaleX(${(pct / 100).toFixed(3)})"></div></div>
+              <div class="rem-done-bar">
+                <span class="rem-done-txt">${ICONS.check}<span>${todayDone.barText}</span></span>
+                ${todayDone.canUndo ? `<button type="button" class="rem-undo-btn" data-undo-today="${f.id}">撤回</button>` : ""}
+              </div>
+            ` : `
+              <div class="rem-prog-track"><div class="rem-prog-fill" style="transform:scaleX(${(pct / 100).toFixed(3)})"></div></div>
+              <button type="button" class="rem-quiet-btn" data-do-water="${f.id}">${earlyVerbBtn}</button>
             `}
           </div>
 
@@ -4688,7 +4999,10 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
                 ${isStagePaused ? stageMeta.fertPause : (fDays > 0 ? `上次：${formatShortDate(rec.lastFertAt)} · 每 ${fDays} 天` : escHtml(f.schedule.fertNote))}
               </div>
             </div>
-            ${fDays > 0 ? `<button type="button" class="fert-mini-btn" data-do-fert="${f.id}">今天施了肥</button>` : ""}
+            ${fDays > 0 ? (fertedToday
+              ? `<span class="fert-done-pill">✓ 今日已施肥</span>`
+              : `<button type="button" class="fert-mini-btn ${isFertDue ? "is-due-fert" : ""}" data-do-fert="${f.id}">${isFertDue ? "✓ 今天已施肥" : "今天施了肥"}</button>`
+            ) : ""}
           </div>
 
           <!-- FOOTER: CLEAR PILL TOGGLE FOR DATE / CYCLE SETTINGS -->
@@ -4814,6 +5128,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 
       const unrecIds = [];
       const dueIds = [];
+      const doneTodayIds = [];
       const upcomingIds = [];
       ids.forEach(fid => {
         const f = getPlantById(fid);
@@ -4825,13 +5140,45 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
         const dw = daysUntil(rec.nextWaterAt);
         const df = daysUntil(rec.nextFertAt);
         const fDays = getEffectiveFertDays(f, rec);
-        if ((dw !== null && dw <= 0) || (fDays > 0 && df !== null && df <= 0)) dueIds.push(fid);
-        else upcomingIds.push(fid);
+        if ((dw !== null && dw <= 0) || (fDays > 0 && df !== null && df <= 0)) {
+          dueIds.push(fid);
+        } else if (getTodayDoneInfo(f, rec).done) {
+          doneTodayIds.push(fid);
+        } else {
+          upcomingIds.push(fid);
+        }
       });
 
+      doneTodayIds.sort((a, b) => getTodayDoneInfo(getPlantById(b), shelfData[b]).actedAt - getTodayDoneInfo(getPlantById(a), shelfData[a]).actedAt);
       upcomingIds.sort((a, b) => (daysUntil(shelfData[a].nextWaterAt) ?? 99) - (daysUntil(shelfData[b].nextWaterAt) ?? 99));
 
       let html = "";
+      const todayTotal = dueIds.length + doneTodayIds.length;
+      if (todayTotal > 0) {
+        const allDone = dueIds.length === 0;
+        const doneRatio = Math.max(0, Math.min(1, doneTodayIds.length / todayTotal));
+        html += `
+          <div class="shelf-today-bar ${allDone ? "all-done" : ""}" aria-live="polite">
+            <div class="stb-top">
+              <span class="stb-title">
+                ${allDone
+                  ? `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>今日花盆已全部照看完毕</span>`
+                  : `<span>今日照看进度</span>`}
+              </span>
+              <span class="stb-count">${doneTodayIds.length} / ${todayTotal} 已完成</span>
+            </div>
+            <div class="stb-sub">
+              ${allDone
+                ? `今天处理的 ${doneTodayIds.length} 盆都在下方「今日已完成」，手滑可随时点撤回`
+                : (doneTodayIds.length > 0
+                  ? `已搞定 ${doneTodayIds.length} 盆，还剩 ${dueIds.length} 盆亮青卡片待处理`
+                  : `共 ${dueIds.length} 盆亮青卡片今天待处理，下方纯白卡片暂不需要浇`)}
+            </div>
+            ${allDone ? "" : `<div class="stb-track"><div class="stb-fill" style="transform:scaleX(${Math.max(0.04, doneRatio).toFixed(3)})"></div></div>`}
+          </div>
+        `;
+      }
+
       if (unrecIds.length) {
         html += `
           <div class="shelf-section-head">
@@ -4846,16 +5193,26 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
         html += `
           <div class="shelf-section-head">
             <h3 class="shelf-section-title">今天需要照看 <span class="section-pill-count">${dueIds.length}</span></h3>
-            <span style="font-size:0.74rem;color:var(--cyan-ink);font-weight:700;">摸土检查后再点打卡</span>
+            <span style="font-size:0.74rem;color:var(--cyan-ink);font-weight:700;">亮青色卡片 · 摸土后再点打卡</span>
           </div>
           <div class="shelf-list">${dueIds.map(renderShelfCard).join("")}</div>
+        `;
+      }
+
+      if (doneTodayIds.length) {
+        html += `
+          <div class="shelf-section-head">
+            <h3 class="shelf-section-title">今日已完成 <span class="section-pill-count" style="background:var(--sem-fert-soft);color:var(--sem-fert-ink);">${doneTodayIds.length}</span></h3>
+            <span style="font-size:0.74rem;color:var(--sem-fert-ink);font-weight:700;">今天点过的都在这 · 手滑可撤回</span>
+          </div>
+          <div class="shelf-list">${doneTodayIds.map(renderShelfCard).join("")}</div>
         `;
       }
 
       if (upcomingIds.length) {
         html += `
           <div class="shelf-section-head">
-            <h3 class="shelf-section-title">${(dueIds.length || unrecIds.length) ? "近期计划（暂不需要浇）" : "我的全部花盆"} <span class="section-pill-count" style="background:var(--bg-subtle);color:var(--ink-secondary);">${upcomingIds.length}</span></h3>
+            <h3 class="shelf-section-title">${(dueIds.length || unrecIds.length || doneTodayIds.length) ? "近期计划 · 暂不需要" : "我的全部花盆"} <span class="section-pill-count" style="background:var(--bg-subtle);color:var(--ink-secondary);">${upcomingIds.length}</span></h3>
             <span style="font-size:0.74rem;color:var(--ink-muted);">按最近浇水时间排序</span>
           </div>
           <div class="shelf-list">${upcomingIds.map(renderShelfCard).join("")}</div>
@@ -4863,6 +5220,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       }
 
       wrap.innerHTML = html;
+      lastActedId = null;
     }
 
     function renderPickerGrid() {
@@ -5521,6 +5879,8 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
         const fDays = getEffectiveFertDays(f, rec);
         const isUnrecorded = !rec.lastWaterAt && !rec.nextWaterAt;
         const dw = daysUntil(rec.nextWaterAt);
+        const isWaterDue = !isUnrecorded && dw !== null && dw <= 0;
+        const todayDone = getTodayDoneInfo(f, rec);
         const elapsed = dw === null ? 0 : Math.max(0, wDays - dw);
         const pct = isUnrecorded ? 0 : Math.max(8, Math.min(100, Math.round((elapsed / Math.max(1, wDays)) * 100)));
         const stage = getPlantStage(rec);
@@ -5529,6 +5889,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
         const isCustomized = (wDays !== wb.rec) || (!fb.locked && !isStagePaused && fDays !== fb.rec);
         const seasonTag = currentSeason === "warm" ? "春夏暖季" : "秋冬凉季";
         const doneVerbBtn = f.schedule.waterVerb === "浇水" ? "✓ 今天刚浇过" : "✓ 今天已" + f.schedule.waterVerb;
+        const earlyVerbBtn = f.schedule.waterVerb === "浇水" ? "提前浇过（记录今天）" : `提前${f.schedule.waterVerb}（记录今天）`;
         const calBtnLabel = rec.lastWaterAt
           ? `${new Date(rec.lastWaterAt).getMonth() + 1}/${new Date(rec.lastWaterAt).getDate()} 改期`
           : "选日期";
@@ -5541,13 +5902,26 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
             </div>
           ` : ""}
           <div class="rem-track-box" style="background:var(--bg-card);margin-bottom:10px;">
-            ${renderWaterTimeline(f, rec, wDays, dw, !isUnrecorded && dw !== null && dw <= 0, isUnrecorded, "detail")}
-            ${isUnrecorded ? "" : `<div class="rem-prog-track"><div class="rem-prog-fill ${dw !== null && dw <= 0 ? "due" : ""}" style="transform:scaleX(${(pct / 100).toFixed(3)})"></div></div>`}
+            ${renderWaterTimeline(f, rec, wDays, dw, isWaterDue, isUnrecorded, "detail")}
+            ${isUnrecorded ? "" : `<div class="rem-prog-track"><div class="rem-prog-fill ${isWaterDue ? "due" : ""}" style="transform:scaleX(${(pct / 100).toFixed(3)})"></div></div>`}
             <div style="font-size:0.74rem;color:var(--ink-secondary);">自检：${escHtml(f.schedule.waterCheck)}</div>
-            <div class="rem-btn-row">
-              <button type="button" class="rem-primary-btn" data-do-water="${f.id}">${isUnrecorded ? `${doneVerbBtn}（立即计时）` : doneVerbBtn}</button>
-              ${isUnrecorded ? "" : `<button type="button" class="rem-sub-btn" style="background:var(--bg-subtle);" data-snooze-water="${f.id}">土还潮 · 晚2天</button>`}
-            </div>
+            ${isUnrecorded ? `
+              <div class="rem-btn-row">
+                <button type="button" class="rem-primary-btn" data-do-water="${f.id}">${doneVerbBtn}（立即计时）</button>
+              </div>
+            ` : isWaterDue ? `
+              <div class="rem-btn-row">
+                <button type="button" class="rem-primary-btn" data-do-water="${f.id}">${doneVerbBtn}</button>
+                <button type="button" class="rem-sub-btn" style="background:var(--bg-subtle);" data-snooze-water="${f.id}">土还潮 · 晚2天</button>
+              </div>
+            ` : (todayDone.done && (todayDone.kind === "water" || todayDone.kind === "snooze")) ? `
+              <div class="rem-done-bar">
+                <span class="rem-done-txt">${ICONS.check}<span>${todayDone.barText}</span></span>
+                ${todayDone.canUndo ? `<button type="button" class="rem-undo-btn" data-undo-today="${f.id}">撤回</button>` : ""}
+              </div>
+            ` : `
+              <button type="button" class="rem-quiet-btn" style="background:var(--bg-page);" data-do-water="${f.id}">${earlyVerbBtn}</button>
+            `}
           </div>
 
           <div class="cycle-editor">
@@ -6141,6 +6515,9 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
         const dw = e.target.closest("[data-do-water]");
         if (dw) { recordWaterDone(dw.dataset.doWater); return; }
 
+        const ud = e.target.closest("[data-undo-today]");
+        if (ud) { undoTodayAction(ud.dataset.undoToday); return; }
+
         const sw = e.target.closest("[data-snooze-water]");
         if (sw) { snoozeWater(sw.dataset.snoozeWater, 2); return; }
 
@@ -6242,6 +6619,9 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 
         const dw = e.target.closest("[data-do-water]");
         if (dw) { recordWaterDone(dw.dataset.doWater); return; }
+
+        const ud = e.target.closest("[data-undo-today]");
+        if (ud) { undoTodayAction(ud.dataset.undoToday); return; }
 
         const sw = e.target.closest("[data-snooze-water]");
         if (sw) { snoozeWater(sw.dataset.snoozeWater, 2); return; }
