@@ -1585,7 +1585,8 @@
     .pot-nick-pill {
       display: inline-flex;
       align-items: center;
-      height: 20px;
+      gap: 3px;
+      height: 21px;
       padding: 0 8px;
       border-radius: var(--r-pill);
       background: var(--cyan-soft);
@@ -1593,15 +1594,51 @@
       font-size: 0.68rem;
       font-weight: 800;
       white-space: nowrap;
-      max-width: 130px;
+      max-width: 140px;
       overflow: hidden;
       text-overflow: ellipsis;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .pot-nick-pill:hover { background: var(--bg-dark); color: #FFFFFF; }
+
+    .pot-nick-pill.is-empty {
+      background: transparent;
+      border: 1px dashed rgba(10, 79, 102, 0.35);
+      color: var(--cyan-ink);
     }
 
     .rem-card.is-due .pot-nick-pill {
       background: var(--bg-card);
       color: var(--cyan-ink);
     }
+
+    .rem-card.is-due .pot-nick-pill.is-empty {
+      background: rgba(255, 255, 255, 0.65);
+    }
+
+    .card-clone-btn {
+      height: 30px;
+      padding: 0 9px;
+      border-radius: var(--r-pill);
+      background: var(--cyan-soft);
+      color: var(--cyan-ink);
+      font-size: 0.7rem;
+      font-weight: 800;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      flex-shrink: 0;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .rem-card.is-due .card-clone-btn {
+      background: var(--bg-card);
+      color: var(--cyan-ink);
+    }
+
+    .card-clone-btn:hover { background: var(--bg-dark); color: #FFFFFF; }
 
     .clone-mini-btn {
       height: 24px;
@@ -1619,26 +1656,42 @@
 
     .pick-item-wrap {
       display: flex;
-      align-items: stretch;
-      gap: 4px;
+      flex-direction: column;
+      gap: 5px;
+      padding: 8px;
+      border-radius: 16px;
+      background: var(--bg-page);
+      transition: background-color 0.18s ease;
     }
 
-    .pick-item-wrap .pick-item { flex: 1; min-width: 0; }
+    .pick-item-wrap.picked {
+      background: var(--cyan-soft);
+      box-shadow: inset 0 0 0 1.5px var(--cyan-strong);
+    }
+
+    .pick-item-wrap .pick-item {
+      padding: 0;
+      background: transparent;
+      box-shadow: none;
+      border-radius: 0;
+    }
 
     .pick-plus-btn {
-      width: 34px;
-      border-radius: 14px;
+      width: 100%;
+      height: 26px;
+      border-radius: var(--r-pill);
       background: var(--bg-dark);
       color: var(--cyan);
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 800;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
       transition: background-color 0.16s ease, color 0.16s ease;
     }
 
-    .pick-plus-btn:hover { background: var(--cyan); color: var(--bg-dark); }
+    .pick-plus-btn:hover { background: var(--cyan-strong); color: #FFFFFF; }
 
     .pot-switcher-bar {
       display: flex;
@@ -3315,7 +3368,10 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
   <div class="modal-backdrop" id="pickerModal" role="dialog" aria-modal="true" aria-labelledby="pickerTitle">
     <div class="picker-modal">
       <div style="display:flex;align-items:center;justify-content:space-between;">
-        <h2 style="margin:0;font-size:1.08rem;font-weight:800;" id="pickerTitle">勾选你家里正在养的花</h2>
+        <div>
+          <h2 style="margin:0;font-size:1.08rem;font-weight:800;" id="pickerTitle">勾选你家里正在养的花</h2>
+          <p style="margin:2px 0 0;font-size:0.71rem;color:var(--ink-muted);">同品种养了多盆？勾选后点下方「+ 再加 1 盆」就能继续加</p>
+        </div>
         <button type="button" class="icon-btn" id="btnClosePicker" aria-label="关闭选花弹窗">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
@@ -5213,6 +5269,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       const safeName = escHtml(f.name);
       const safePotName = escHtml(rec.potName || "");
       const safeSpot = escHtml(rec.spot || "");
+      const speciesCount = f.isCustom ? 1 : getPotsOfSpecies(f.id).length;
       const acInfo = stage === "acclimating" ? getAcclimatingInfo(rec) : null;
       const stagePillTxt = acInfo ? acInfo.pill : stageMeta.pill;
       const stagePillCls = acInfo && acInfo.completed ? "stage-pill is-ready" : "stage-pill";
@@ -5227,7 +5284,9 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
             <div style="flex:1;min-width:0;">
               <div class="rem-name-row">
                 <h3 class="rem-name" ${thumbClickAttr}>${safeName}</h3>
-                ${safePotName ? `<span class="pot-nick-pill">${safePotName}</span>` : ""}
+                ${safePotName
+                  ? `<button type="button" class="pot-nick-pill" data-quick-rename="${f.id}" title="点此修改盆名">${safePotName}</button>`
+                  : (!f.isCustom && speciesCount > 1 ? `<button type="button" class="pot-nick-pill is-empty" data-quick-rename="${f.id}" title="给这盆起个名字区分">+ 起盆名</button>` : "")}
                 ${isStagePaused ? `<span class="${stagePillCls}">${stagePillTxt}</span>` : ""}
                 ${safeSpot ? `<span class="spot-pill">${safeSpot}</span>` : ""}
                 <span class="rem-due-pill ${pillCls}">${pillTxt}</span>
@@ -5235,6 +5294,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
               <p class="rem-cue">一秒自检：${escHtml(f.schedule.waterCheck)}</p>
             </div>
             <div class="rem-head-tools">
+              ${!f.isCustom ? `<button type="button" class="card-clone-btn" data-clone-pot="${f.id}" title="再加一盆同款「${safeName}」" aria-label="再加一盆同款 ${safeName}">+ 同款</button>` : ""}
               <button type="button" class="icon-btn" data-ics-one="${f.id}" title="导出此花日历提醒" aria-label="导出 ${safeName} 手机日历">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
               </button>
@@ -5523,7 +5583,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
         const count = getPotsOfSpecies(f.id).length;
         const picked = count > 0;
         return `
-          <div class="pick-item-wrap">
+          <div class="pick-item-wrap ${picked ? "picked" : ""}">
             <button type="button" class="pick-item ${picked ? "picked" : ""}" data-pick-toggle="${f.id}">
               <span class="pick-img"><img src="${REAL_PHOTOS[f.id]}" alt="${f.name}" /></span>
               <span style="flex:1;min-width:0;">
@@ -5531,7 +5591,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
                 <span class="pick-sub" style="display:block;">${picked ? (count > 1 ? `✓ 已养 ${count} 盆` : "✓ 已在花架") : `${f.schedule.waterVerb}约${getRecommendedWaterDays(f)}天`}</span>
               </span>
             </button>
-            ${picked ? `<button type="button" class="pick-plus-btn" data-pick-clone="${f.id}" title="再加一盆「${f.name}」" aria-label="再加一盆 ${f.name}">+1</button>` : ""}
+            ${picked ? `<button type="button" class="pick-plus-btn" data-pick-clone="${f.id}" title="再加一盆「${f.name}」">+ 再加 1 盆</button>` : ""}
           </div>
         `;
       }).join("");
@@ -6859,6 +6919,22 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
         const clp = e.target.closest("[data-clone-pot]");
         if (clp) {
           addClonePot(clp.dataset.clonePot, "unrecorded", true);
+          return;
+        }
+
+        const qr = e.target.closest("[data-quick-rename]");
+        if (qr) {
+          const fid = qr.dataset.quickRename;
+          openInlineEditors[fid] = true;
+          renderShelfView();
+          setTimeout(() => {
+            const inp = $("shelfContent").querySelector(`[data-potname-input="${fid}"]`);
+            if (inp) {
+              inp.scrollIntoView({ behavior: "smooth", block: "center" });
+              inp.focus();
+              inp.select();
+            }
+          }, 40);
           return;
         }
 
