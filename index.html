@@ -932,11 +932,11 @@
     .rem-card {
       background: var(--bg-card);
       border-radius: var(--r-xl);
-      padding: 16px;
+      padding: 13px 14px;
       box-shadow: var(--shadow-soft);
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 9px;
       min-width: 0;
       max-width: 100%;
     }
@@ -979,9 +979,9 @@
     }
 
     .rem-thumb {
-      width: 54px;
-      height: 54px;
-      border-radius: 16px;
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
       overflow: hidden;
       flex-shrink: 0;
       background: var(--bg-subtle);
@@ -1639,6 +1639,159 @@
     }
 
     .card-clone-btn:hover { background: var(--bg-dark); color: #FFFFFF; }
+
+    .card-set-btn {
+      height: 30px;
+      padding: 0 9px;
+      border-radius: var(--r-pill);
+      background: var(--bg-subtle);
+      color: var(--ink-secondary);
+      font-size: 0.7rem;
+      font-weight: 800;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .rem-card.is-due .card-set-btn { background: rgba(255, 255, 255, 0.78); color: var(--cyan-ink); }
+    .card-set-btn:hover { background: var(--bg-dark); color: #FFFFFF; }
+    .card-set-btn.open { background: var(--bg-dark); color: #FFFFFF; }
+    .card-set-btn svg { transition: transform 0.2s ease; }
+    .card-set-btn.open svg { transform: rotate(180deg); }
+
+    .rem-cue-inline {
+      font-size: 0.73rem;
+      line-height: 1.4;
+      color: var(--cyan-ink);
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.72);
+      border-radius: 10px;
+      padding: 6px 9px;
+    }
+
+    .rem-fert-slim {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--bg-page);
+      border-radius: 12px;
+      padding: 7px 10px;
+      font-size: 0.75rem;
+    }
+
+    .rem-card.is-due .rem-fert-slim { background: rgba(255, 255, 255, 0.84); }
+
+    .learn-tip-bar {
+      background: var(--sem-sun-soft);
+      color: var(--sem-sun-ink);
+      border-radius: 12px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.73rem;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .learn-tip-btns {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .learn-apply-btn {
+      height: 26px;
+      padding: 0 10px;
+      border-radius: var(--r-pill);
+      background: var(--bg-dark);
+      color: var(--cyan);
+      font-size: 0.7rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .learn-skip-btn {
+      height: 26px;
+      padding: 0 9px;
+      border-radius: var(--r-pill);
+      background: var(--bg-card);
+      color: var(--ink-secondary);
+      font-size: 0.7rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .season-opt-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .season-opt-card {
+      width: 100%;
+      padding: 12px 13px;
+      border-radius: 18px;
+      background: var(--bg-page);
+      border: 1.5px solid transparent;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .season-opt-card:hover { background: var(--cyan-soft); }
+
+    .season-opt-card.active {
+      background: var(--bg-dark);
+      color: #FFFFFF;
+      border-color: var(--bg-dark);
+    }
+
+    .season-opt-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .season-opt-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .season-opt-badge {
+      font-size: 0.66rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: var(--r-pill);
+      background: var(--cyan-soft);
+      color: var(--cyan-ink);
+    }
+
+    .season-opt-card.active .season-opt-badge {
+      background: var(--cyan);
+      color: var(--bg-dark);
+    }
+
+    .season-opt-desc {
+      font-size: 0.74rem;
+      line-height: 1.45;
+      color: var(--ink-secondary);
+    }
+
+    .season-opt-card.active .season-opt-desc { color: rgba(255, 255, 255, 0.78); }
 
     .clone-mini-btn {
       height: 24px;
@@ -3536,6 +3689,44 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
     </div>
   </div>
 
+  <!-- ================= ENVIRONMENT / SEASON MODE MODAL ================= -->
+  <div class="modal-backdrop" id="seasonModal" role="dialog" aria-modal="true" aria-labelledby="seasonModalTitle">
+    <div class="clean-modal" style="max-width:420px;text-align:left;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <div>
+          <h2 style="margin:0;font-size:1.05rem;font-weight:800;" id="seasonModalTitle">选择你家的养花环境</h2>
+          <p style="margin:2px 0 0;font-size:0.72rem;color:var(--ink-muted);">切换后会自动按新周期重算所有花盆的下次浇水日</p>
+        </div>
+        <button type="button" class="icon-btn" id="btnCloseSeason" aria-label="关闭环境选择">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="season-opt-list" id="seasonOptList">
+        <button type="button" class="season-opt-card" data-pick-season="warm">
+          <div class="season-opt-head">
+            <span class="season-opt-title">春夏暖季</span>
+            <span class="season-opt-badge">20–30°C 旺季</span>
+          </div>
+          <div class="season-opt-desc">光照充足、正常生长与开花，按常规旺季周期浇水与兑水施肥。</div>
+        </button>
+        <button type="button" class="season-opt-card" data-pick-season="heated">
+          <div class="season-opt-head">
+            <span class="season-opt-title">北方暖气房</span>
+            <span class="season-opt-badge">冬日 18–25°C · 极干</span>
+          </div>
+          <div class="season-opt-desc">室内供暖蒸发极快（2–5天就干），按干燥暖室缩短浇水周期、解除低温停肥锁改半浓轻肥，干透请分两次慢浇。</div>
+        </button>
+        <button type="button" class="season-opt-card" data-pick-season="cool">
+          <div class="season-opt-head">
+            <span class="season-opt-title">秋冬无暖气</span>
+            <span class="season-opt-badge">5–16°C 凉爽休眠</span>
+          </div>
+          <div class="season-opt-desc">南方室内或无暖气冷阳台，蒸发慢且多数植物休眠，拉长浇水间隔并停肥防烧根。</div>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- ================= FLOWER CLINIC SYMPTOM TRIAGE MODAL ================= -->
   <div class="modal-backdrop" id="clinicModal" role="dialog" aria-modal="true" aria-labelledby="clinicTitle">
     <div class="clean-modal" style="max-width:440px;text-align:left;">
@@ -4229,13 +4420,60 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       "marguerite":     { warm: [1, 4],  cool: [3, 8],   fertWarm: [7, 14],  fertCool: [10, 21], tooShort: "长期积水易黑根闷死",                     tooLong: "玛格丽特爆花期很能喝，久不浇秒垂头",       fertLock: "盛夏高温超过 32°C 建议停肥" }
     };
 
-    function getRecommendedWaterDays(f) { return currentSeason === "warm" ? f.schedule.waterWarm : f.schedule.waterCool; }
-    function getRecommendedFertDays(f) { return currentSeason === "warm" ? f.schedule.fertWarm : f.schedule.fertCool; }
+    const SEASON_META = {
+      warm:   { label: "春夏暖季",   pill: "春夏暖季 ▾",   banner: "春夏暖季" },
+      heated: { label: "北方暖气房", pill: "北方暖气房 ▾", banner: "北方暖气房" },
+      cool:   { label: "秋冬无暖气", pill: "秋冬无暖气 ▾", banner: "秋冬无暖气" }
+    };
+
+    function getSeasonMeta(s = currentSeason) {
+      return SEASON_META[s] || SEASON_META.cool;
+    }
+
+    const HEATED_SCHEDULES = {
+      "mini-rose":      { water: 3, range: [2, 5],  fert: 14, fertRange: [10, 21], fertNote: "暖气房照常长新叶：0.5g 水溶肥兑 2 瓶水(1000ml)/14天；带苞或缓苗停肥" },
+      "ranunculus":     { water: 5, range: [3, 8],  fert: 14, fertRange: [10, 21], fertNote: "暖气房尽量放最凉窗边，0.5g 肥兑 2 瓶水/14天" },
+      "blueberry":      { water: 2, range: [1, 4],  fert: 21, fertRange: [14, 30], fertNote: "暖气房极易干透：表土 1cm 干即分两次慢浇；需低温春化品种勿长期闷热" },
+      "jasmine":        { water: 3, range: [2, 5],  fert: 14, fertRange: [10, 21], fertNote: "暖气房不休眠：0.5g 弱酸肥兑 2 瓶水/14天，每月补螯合铁" },
+      "portulaca":      { water: 6, range: [4, 10], fert: 21, fertRange: [14, 30], fertNote: "整盆干轻再浇；想开花每 3 周 0.5g 磷钾肥兑 2 瓶水" },
+      "tulip-hydro":    { water: 3, range: [2, 5],  fert: 0,  fertRange: null,     fertLock: "水培种球自带营养仍 0 肥；暖气房放最凉窗台、3天换清水防发浑" },
+      "lily-of-valley": { water: 3, range: [2, 6],  fert: 21, fertRange: [14, 30], fertNote: "暖气房空气极干，表土 1cm 干即浇并向周围喷雾防叶焦" },
+      "garden-mum":     { water: 3, range: [2, 5],  fert: 14, fertRange: [10, 21], fertNote: "暖气房 0.5g 兑 2 瓶水/14天；花开停肥" },
+      "azalea":         { water: 2, range: [1, 4],  fert: 0,  fertRange: null,     fertLock: "杜鹃花期严格停肥防落蕾，但暖气房极干需勤补水并周围喷雾" },
+      "geranium":       { water: 5, range: [3, 8],  fert: 14, fertRange: [10, 21], fertNote: "暖气房照常开花：0.5g 磷钾肥兑 2 瓶水(1000ml)/14天" },
+      "phalaenopsis":   { water: 7, range: [5, 11], fert: 0,  fertRange: null,     fertLock: "暖气房水苔干得更快（根变灰白再浇）；花期仍 0 肥防早谢" },
+      "hydrangea":      { water: 2, range: [1, 4],  fert: 14, fertRange: [10, 21], fertNote: "暖气房若未落叶则蒸发极快，表土干即分两次慢浇" },
+      "lisianthus":     { water: 4, range: [2, 7],  fert: 14, fertRange: [10, 21], fertNote: "戳土 3cm 干再分两次慢浇，0.5g 肥兑 2 瓶水/14天" },
+      "rieger-begonia": { water: 5, range: [3, 8],  fert: 0,  fertRange: null,     fertLock: "丽格海棠花期停肥防烂根，暖气房严禁喷叶，戳土 3cm 干沿盆边浇" },
+      "marguerite":     { water: 2, range: [1, 4],  fert: 14, fertRange: [10, 21], fertNote: "暖气房照常爆花：表土干即分两次慢浇，0.5g 肥兑 2 瓶水/14天" }
+    };
+
+    function getRecommendedWaterDays(f) {
+      if (currentSeason === "warm") return f.schedule.waterWarm;
+      if (currentSeason === "heated") {
+        const hs = HEATED_SCHEDULES[f.baseId || f.id];
+        if (hs) return hs.water;
+        return Math.max(2, Math.min(f.schedule.waterWarm + 1, f.schedule.waterCool));
+      }
+      return f.schedule.waterCool;
+    }
+
+    function getRecommendedFertDays(f) {
+      if (currentSeason === "warm") return f.schedule.fertWarm;
+      if (currentSeason === "heated") {
+        const hs = HEATED_SCHEDULES[f.baseId || f.id];
+        if (hs) return hs.fert;
+        return f.schedule.fertWarm > 0 ? Math.max(14, f.schedule.fertWarm) : 0;
+      }
+      return f.schedule.fertCool;
+    }
 
     function getWaterBounds(f) {
       const rec = getRecommendedWaterDays(f);
-      const b = f.bounds || SCIENTIFIC_BOUNDS[f.baseId || f.id] || {};
-      const pair = currentSeason === "warm" ? b.warm : b.cool;
+      const baseId = f.baseId || f.id;
+      const b = f.bounds || SCIENTIFIC_BOUNDS[baseId] || {};
+      const hs = currentSeason === "heated" ? HEATED_SCHEDULES[baseId] : null;
+      const pair = currentSeason === "warm" ? b.warm : currentSeason === "heated" ? (hs ? hs.range : b.warm) : b.cool;
       const min = pair ? pair[0] : Math.max(1, rec - 2);
       const max = pair ? pair[1] : rec + 4;
       return {
@@ -4247,12 +4485,27 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 
     function getFertBounds(f) {
       const rec = getRecommendedFertDays(f);
-      const b = f.bounds || SCIENTIFIC_BOUNDS[f.baseId || f.id] || {};
-      const pair = currentSeason === "warm" ? b.fertWarm : b.fertCool;
+      const baseId = f.baseId || f.id;
+      const b = f.bounds || SCIENTIFIC_BOUNDS[baseId] || {};
+      const hs = currentSeason === "heated" ? HEATED_SCHEDULES[baseId] : null;
+      const pair = currentSeason === "warm"
+        ? b.fertWarm
+        : currentSeason === "heated"
+          ? (hs ? hs.fertRange : (rec > 0 ? [10, 30] : null))
+          : b.fertCool;
       if (rec === 0 || !pair) {
-        return { rec: 0, min: 0, max: 0, locked: true, lockReason: b.fertLock || "本季科学建议停肥，避免烧根或落蕾" };
+        const lockReason = (hs && hs.fertLock) || b.fertLock || "本季科学建议停肥，避免烧根或落蕾";
+        return { rec: 0, min: 0, max: 0, locked: true, lockReason };
       }
       return { rec, min: pair[0], max: pair[1], locked: false, lockReason: "" };
+    }
+
+    function getEffectiveFertNote(f) {
+      if (currentSeason === "heated") {
+        const hs = HEATED_SCHEDULES[f.baseId || f.id];
+        if (hs && (hs.fertNote || hs.fertLock)) return hs.fertNote || hs.fertLock;
+      }
+      return f.schedule.fertNote;
     }
 
     const STAGE_META = {
@@ -4309,7 +4562,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
     function getEffectiveWaterDays(f, rec) {
       const wb = getWaterBounds(f);
       if (rec && typeof rec.customWaterDays === "number") {
-        return Math.max(wb.min, Math.min(wb.max, rec.customWaterDays));
+        return Math.max(1, Math.min(30, rec.customWaterDays));
       }
       return wb.rec;
     }
@@ -4359,12 +4612,12 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       if (!f) return;
       fwFlowerId = flowerId;
       const wb = getWaterBounds(f);
-      const seasonLabel = currentSeason === "warm" ? "春夏暖季" : "秋冬凉季";
+      const seasonLabel = getSeasonMeta().banner;
       $("fwThumbImg").src = getPlantThumb(f);
       $("fwThumbImg").alt = f.name;
       const potLbl = getPotLabel(f, shelfData[flowerId]);
       $("fwTitle").textContent = `「${potLbl}」上次哪天${f.schedule.waterVerb}的？`;
-      $("fwSciSub").textContent = `${seasonLabel}科学建议每 ${wb.rec} 天${f.schedule.waterVerb}（安全范围 ${wb.min}–${wb.max} 天）`;
+      $("fwSciSub").textContent = `${seasonLabel}推荐每 ${wb.rec} 天${f.schedule.waterVerb}（参考范围 ${wb.min}–${wb.max} 天）`;
       const primaryBtn = $("fwQuickGrid").querySelector('[data-fw-ago="0"]');
       if (primaryBtn) primaryBtn.textContent = f.schedule.waterVerb === "浇水" ? "今天刚浇过" : `今天已${f.schedule.waterVerb}`;
       $("firstWaterModal").classList.add("open");
@@ -4628,9 +4881,20 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       rec.nextWaterAt = dayTs + wDays * DAY_MS;
       if (daysAgo === 0) {
         rec.todayAction = { kind: "water", day: todayTs, at: nowTs, prevLastWaterAt, prevNextWaterAt };
+        if (prevLastWaterAt) {
+          const actualElapsed = Math.round((todayTs - startOfDay(prevLastWaterAt)) / DAY_MS);
+          if (actualElapsed >= 1 && actualElapsed <= wDays - 2) {
+            rec.learnTip = { kind: "shorter", suggestedDays: actualElapsed, prevDays: wDays, day: todayTs };
+          } else {
+            rec.learnTip = null;
+          }
+        } else {
+          rec.learnTip = null;
+        }
         lastActedId = flowerId;
       } else {
         rec.todayAction = null;
+        rec.learnTip = null;
       }
       const d = new Date(dayTs);
       const md = `${d.getMonth() + 1}/${d.getDate()}`;
@@ -4669,8 +4933,12 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       const prevLastWaterAt = rec.lastWaterAt || null;
       const prevNextWaterAt = rec.nextWaterAt || null;
       const base = rec.nextWaterAt ? Math.max(todayTs, startOfDay(rec.nextWaterAt)) : todayTs;
+      const curWDays = getEffectiveWaterDays(f, rec);
       rec.nextWaterAt = base + extraDays * DAY_MS;
       rec.todayAction = { kind: "snooze", day: todayTs, at: nowTs, prevLastWaterAt, prevNextWaterAt };
+      if (curWDays + extraDays <= 30) {
+        rec.learnTip = { kind: "longer", suggestedDays: curWDays + extraDays, prevDays: curWDays, day: todayTs };
+      }
       lastActedId = flowerId;
       rec.logs.unshift({ type: "note", text: `检查土还潮，推迟 ${extraDays} 天再看`, at: nowTs });
       rec.logs = rec.logs.slice(0, 30);
@@ -4778,9 +5046,35 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
         rec.logs.shift();
       }
       rec.todayAction = null;
+      rec.learnTip = null;
       lastActedId = flowerId;
       saveShelf();
-      showToast(`已撤回「${f.name}」刚才的操作`);
+      showToast(`已撤回「${getPotLabel(f, rec)}」刚才的操作`);
+    }
+
+    function applyLearnTip(flowerId) {
+      const f = getPlantById(flowerId);
+      const rec = shelfData[flowerId];
+      if (!f || !rec || !rec.learnTip) return;
+      const target = Math.max(1, Math.min(30, rec.learnTip.suggestedDays));
+      const wb = getWaterBounds(f);
+      rec.customWaterDays = (target === wb.rec) ? null : target;
+      if (rec.learnTip.kind === "shorter" && rec.lastWaterAt) {
+        rec.nextWaterAt = startOfDay(rec.lastWaterAt) + target * DAY_MS;
+      }
+      rec.learnTip = null;
+      rec.logs = rec.logs || [];
+      rec.logs.unshift({ type: "note", text: `按实际干土节奏校准为每 ${target} 天${f.schedule.waterVerb}`, at: Date.now() });
+      rec.logs = rec.logs.slice(0, 30);
+      saveShelf();
+      showToast(`已把「${getPotLabel(f, rec)}」校准为每 ${target} 天${f.schedule.waterVerb} ✓`);
+    }
+
+    function dismissLearnTip(flowerId) {
+      const rec = shelfData[flowerId];
+      if (!rec) return;
+      rec.learnTip = null;
+      saveShelf();
     }
 
     function addPlantNote(flowerId, text) {
@@ -4802,20 +5096,27 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
         const wb = getWaterBounds(f);
         const cur = getEffectiveWaterDays(f, rec);
         const target = cur + delta;
-        if (target < wb.min) {
-          showToast(`${wb.tooShort}（本季最短 ${wb.min} 天）`);
+        if (target < 1) {
+          showToast("最短为每天 1 次（1 天）");
           return;
         }
-        if (target > wb.max) {
-          showToast(`${wb.tooLong}（本季最长 ${wb.max} 天）`);
+        if (target > 30) {
+          showToast("最长间隔建议不超过 30 天");
           return;
         }
         rec.customWaterDays = (target === wb.rec) ? null : target;
+        rec.learnTip = null;
         if (rec.lastWaterAt) {
           rec.nextWaterAt = startOfDay(rec.lastWaterAt) + target * DAY_MS;
         }
         saveShelf();
-        showToast(`已设为每 ${target} 天${f.schedule.waterVerb}（安全范围 ${wb.min}–${wb.max} 天）`);
+        if (target < wb.min) {
+          showToast(`已调为每 ${target} 天（偏高频，每次浇前请务必戳土确认已干）`);
+        } else if (target > wb.max) {
+          showToast(`已调为每 ${target} 天（偏长，注意别让盆土干成硬块）`);
+        } else {
+          showToast(`已设为每 ${target} 天${f.schedule.waterVerb}（参考范围 ${wb.min}–${wb.max} 天）`);
+        }
       } else {
         const stage = getPlantStage(rec);
         if (stage !== "normal") {
@@ -4995,7 +5296,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       const dueCount = dueNames.length;
       const unrecCount = unrecordedNames.length;
       const actionCount = dueCount + unrecCount;
-      $("btnSeasonToggle").textContent = currentSeason === "warm" ? "春夏暖季 ▾" : "秋冬凉季 ▾";
+      $("btnSeasonToggle").textContent = getSeasonMeta().pill;
       $("desktopShelfCount").textContent = String(total);
 
       const badge = $("bellBadge");
@@ -5172,9 +5473,13 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       const span = max - min;
       const curPct = Math.max(0, Math.min(100, ((cur - min) / span) * 100));
       const recPct = Math.max(0, Math.min(100, ((rec - min) / span) * 100));
-      const leftTxt = kind === "water" ? `${min}天 偏勤` : `${min}天 偏勤`;
+      const leftTxt = `${min}天 偏勤`;
       const rightTxt = kind === "water" ? `${max}天 偏干` : `${max}天 偏稀`;
-      const midTxt = cur === rec ? `当前 = 推荐 ${rec}天` : `推荐 ${rec}天`;
+      const midTxt = cur < min
+        ? `当前 ${cur}天 · 偏高频`
+        : cur > max
+          ? `当前 ${cur}天 · 偏长`
+          : cur === rec ? `当前 = 推荐 ${rec}天` : `推荐 ${rec}天`;
       return `
         <div class="range-gauge" aria-label="安全周期刻度：${min}到${max}天，推荐${rec}天，当前${cur}天">
           <div class="range-track">
@@ -5231,15 +5536,13 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       const stageMeta = STAGE_META[stage];
       const isStagePaused = stage !== "normal";
       const isCustomized = (wDays !== wb.rec) || (!fb.locked && !isStagePaused && fDays !== fb.rec);
-      const seasonTag = currentSeason === "warm" ? "春夏暖季" : "秋冬凉季";
+      const seasonTag = getSeasonMeta().banner;
 
-      const elapsed = dw === null ? 0 : Math.max(0, wDays - dw);
-      const pct = isUnrecorded ? 0 : Math.max(8, Math.min(100, Math.round((elapsed / Math.max(1, wDays)) * 100)));
-
+      const showHeadPill = isUnrecorded || (isWaterDue && dw < 0) || isDoneToday || (isFertDue && !isWaterDue);
       const pillCls = isUnrecorded
         ? "now"
-        : isWaterDue
-          ? (dw < 0 ? "overdue" : "now")
+        : (isWaterDue && dw < 0)
+          ? "overdue"
           : isFertDue
             ? "now"
             : isDoneToday
@@ -5247,13 +5550,13 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
               : "";
       const pillTxt = isUnrecorded
         ? `待记上次${f.schedule.waterVerb}`
-        : isWaterDue
-          ? (dw < 0 ? `已超期 ${Math.abs(dw)} 天` : `今天该${f.schedule.waterVerb}！`)
+        : (isWaterDue && dw < 0)
+          ? `已超期 ${Math.abs(dw)} 天`
           : isFertDue
             ? "今天可施肥"
             : isDoneToday
               ? todayDone.badge
-              : `${dw} 天后${f.schedule.waterVerb}`;
+              : "";
 
       const cardTierCls = isDue
         ? `is-due${isWaterDue && dw < 0 ? " is-overdue" : ""}`
@@ -5276,6 +5579,9 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       const stagePillTxt = acInfo ? acInfo.pill : stageMeta.pill;
       const stagePillCls = acInfo && acInfo.completed ? "stage-pill is-ready" : "stage-pill";
       const thumbClickAttr = f.isCustom ? `data-open-tracker="${f.id}"` : `data-open-guide="${f.id}"`;
+      const activeLearn = rec.learnTip && rec.learnTip.day === startOfDay() ? rec.learnTip : null;
+      const heatedCueSuffix = (currentSeason === "heated" && (f.baseId || f.id) !== "tulip-hydro") ? " · 暖气干透分两次慢浇" : "";
+      const fertNoteTxt = getEffectiveFertNote(f);
 
       return `
         <div class="rem-card ${cardTierCls}${justActedCls}">
@@ -5291,26 +5597,27 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
                   : (!f.isCustom && speciesCount > 1 ? `<button type="button" class="pot-nick-pill is-empty" data-quick-rename="${f.id}" title="给这盆起个名字区分">+ 起盆名</button>` : "")}
                 ${isStagePaused ? `<span class="${stagePillCls}">${stagePillTxt}</span>` : ""}
                 ${safeSpot ? `<span class="spot-pill">${safeSpot}</span>` : ""}
-                <span class="rem-due-pill ${pillCls}">${pillTxt}</span>
+                ${showHeadPill ? `<span class="rem-due-pill ${pillCls}">${pillTxt}</span>` : ""}
               </div>
-              <p class="rem-cue">一秒自检：${escHtml(f.schedule.waterCheck)}</p>
             </div>
             <div class="rem-head-tools">
               ${!f.isCustom ? `<button type="button" class="card-clone-btn" data-clone-pot="${f.id}" title="再加一盆同款「${safeName}」" aria-label="再加一盆同款 ${safeName}">+ 同款</button>` : ""}
-              <button type="button" class="icon-btn" data-ics-one="${f.id}" title="导出此花日历提醒" aria-label="导出 ${safeName} 手机日历">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <button type="button" class="card-set-btn ${editorOpen ? "open" : ""}" data-toggle-inline="${f.id}" aria-label="${editorOpen ? "收起设置" : "展开设置"}">
+                <span>${editorOpen ? "收起" : "设置"}</span>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
               </button>
             </div>
           </div>
 
           ${renderStageGuardBanner(f, rec, stage)}
 
-          <!-- CRYSTAL-CLEAR BOARDING-PASS TIMELINE: 上次日期 ── 每N天 → 下次日期 -->
+          <!-- SLIM BOARDING-PASS TIMELINE: 上次日期 ── 每N天 → 下次日期 -->
           <div class="rem-track-box">
             ${renderWaterTimeline(f, rec, wDays, dw, isWaterDue, isUnrecorded, "shelf")}
+            ${(isWaterDue && !isUnrecorded) ? `<div class="rem-cue-inline">摸土自检：${escHtml(f.schedule.waterCheck)}${heatedCueSuffix}</div>` : ""}
             ${isUnrecorded ? `
               <div class="unrec-prompt-box">
-                <div style="font-size:0.74rem;font-weight:800;color:var(--cyan-ink);">上次哪天${f.schedule.waterVerb}的？选好后按本季科学周期（每 ${wDays} 天）自动提醒：</div>
+                <div style="font-size:0.74rem;font-weight:800;color:var(--cyan-ink);">上次哪天${f.schedule.waterVerb}的？选好后按「${seasonTag}」每 ${wDays} 天自动提醒：</div>
                 <div class="when-chips">
                   <button type="button" class="when-chip" data-set-ago="${f.id}:0">今天</button>
                   <button type="button" class="when-chip" data-set-ago="${f.id}:1">昨天</button>
@@ -5323,51 +5630,45 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
                 <button type="button" class="rem-primary-btn" data-do-water="${f.id}">${doneVerbBtn}（立即计时）</button>
               </div>
             ` : isWaterDue ? `
-              <div class="rem-prog-track"><div class="rem-prog-fill due" style="transform:scaleX(${(pct / 100).toFixed(3)})"></div></div>
               <div class="rem-btn-row">
                 <button type="button" class="rem-primary-btn" data-do-water="${f.id}">${doneVerbBtn}</button>
                 <button type="button" class="rem-sub-btn" data-snooze-water="${f.id}">土还潮 · 晚2天</button>
               </div>
             ` : (todayDone.done && (todayDone.kind === "water" || todayDone.kind === "snooze" || isDoneToday)) ? `
-              <div class="rem-prog-track"><div class="rem-prog-fill" style="transform:scaleX(${(pct / 100).toFixed(3)})"></div></div>
               <div class="rem-done-bar">
                 <span class="rem-done-txt">${ICONS.check}<span>${todayDone.barText}</span></span>
                 ${todayDone.canUndo ? `<button type="button" class="rem-undo-btn" data-undo-today="${f.id}">撤回</button>` : ""}
               </div>
             ` : `
-              <div class="rem-prog-track"><div class="rem-prog-fill" style="transform:scaleX(${(pct / 100).toFixed(3)})"></div></div>
               <button type="button" class="rem-quiet-btn" data-do-water="${f.id}">${earlyVerbBtn}</button>
             `}
-          </div>
-
-          <!-- CLEAR FERTILIZER STATUS ROW -->
-          <div class="rem-fert-row">
-            <div>
-              <div style="font-weight:800;color:var(--ink-primary);">施肥：${isStagePaused ? (stage === "acclimating" ? "缓苗期自动停肥" : "花苞期自动停肥") : (fDays > 0 ? formatFutureDate(rec.nextFertAt) : "本季科学停肥")}</div>
-              <div style="font-size:0.7rem;color:var(--ink-muted);margin-top:1px;">
-                ${isStagePaused ? stageMeta.fertPause : (fDays > 0 ? `上次：${formatShortDate(rec.lastFertAt)} · 每 ${fDays} 天` : escHtml(f.schedule.fertNote))}
+            ${activeLearn ? `
+              <div class="learn-tip-bar">
+                <span>${activeLearn.kind === "shorter"
+                  ? `这次 ${activeLearn.suggestedDays} 天就干了，要把周期调成每 ${activeLearn.suggestedDays} 天吗？`
+                  : `土还潮，要把周期延长到每 ${activeLearn.suggestedDays} 天吗？`}</span>
+                <div class="learn-tip-btns">
+                  <button type="button" class="learn-apply-btn" data-apply-learn="${f.id}">改成每${activeLearn.suggestedDays}天</button>
+                  <button type="button" class="learn-skip-btn" data-dismiss-learn="${f.id}">不用</button>
+                </div>
               </div>
-            </div>
-            ${fDays > 0 ? (fertedToday
-              ? `<span class="fert-done-pill">✓ 今日已施肥</span>`
-              : `<button type="button" class="fert-mini-btn ${isFertDue ? "is-due-fert" : ""}" data-do-fert="${f.id}">${isFertDue ? "✓ 今天已施肥" : "今天施了肥"}</button>`
-            ) : ""}
+            ` : ""}
           </div>
 
-          <!-- FOOTER: CLEAR PILL TOGGLE FOR DATE / CYCLE SETTINGS -->
-          <div class="rem-foot-bar">
-            <span>最近：${(rec.logs && rec.logs[0]) ? `${formatShortDate(rec.logs[0].at)} ${escHtml(rec.logs[0].text)}` : "暂无记录"}</span>
-            <button type="button" class="rem-editor-toggle ${editorOpen ? "open" : ""}" data-toggle-inline="${f.id}">
-              <span>${editorOpen ? "收起设置" : "改日期 / 调天数"}</span>
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-            </button>
-          </div>
+          ${(!isStagePaused && fDays > 0) ? `
+            <div class="rem-fert-slim">
+              <span style="font-weight:800;color:var(--ink-primary);">施肥：${formatFutureDate(rec.nextFertAt)}</span>
+              ${fertedToday
+                ? `<span class="fert-done-pill">✓ 今日已施肥</span>`
+                : `<button type="button" class="fert-mini-btn ${isFertDue ? "is-due-fert" : ""}" data-do-fert="${f.id}">${isFertDue ? "✓ 今天已施肥" : "施了肥"}</button>`}
+            </div>
+          ` : ""}
 
           <!-- INLINE EDITOR: BENTO SUB-CARDS + RANGE GAUGE + 3-COL STAGES + PLACEMENT -->
           <div class="rem-inline-editor ${editorOpen ? "open" : ""}">
             <div class="sci-banner">
-              <span>${seasonTag}科学标准：每 ${wb.rec} 天${f.schedule.waterVerb}（安全 ${wb.min}–${wb.max} 天）${fb.locked ? " · 停肥" : ` · 每 ${fb.rec} 天施肥`}</span>
-              ${isCustomized ? `<button type="button" class="reset-sci-btn" data-reset-sci="${f.id}">恢复科学推荐</button>` : ""}
+              <span>${seasonTag}推荐：每 ${wb.rec} 天${f.schedule.waterVerb}（参考 ${wb.min}–${wb.max} 天）${fb.locked ? " · 停肥" : ` · 每 ${fb.rec} 天施肥`}</span>
+              ${isCustomized ? `<button type="button" class="reset-sci-btn" data-reset-sci="${f.id}">恢复推荐</button>` : ""}
             </div>
 
             <div class="set-card">
@@ -5391,12 +5692,12 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
               <div class="cycle-row">
                 <div>
                   <div style="font-size:0.78rem;font-weight:800;">${f.schedule.waterVerb}周期</div>
-                  <div class="sci-range-sub">科学安全范围 ${wb.min}–${wb.max} 天（推荐 ${wb.rec} 天）</div>
+                  <div class="sci-range-sub">参考范围 ${wb.min}–${wb.max} 天（推荐 ${wb.rec} 天，可按家里干土速度自由调）</div>
                 </div>
                 <div class="stepper">
-                  <button type="button" class="step-btn ${wDays <= wb.min ? "is-capped" : ""}" data-shelf-adj="${f.id}:water:-1" aria-label="缩短浇水周期">-</button>
+                  <button type="button" class="step-btn ${wDays <= 1 ? "is-capped" : ""}" data-shelf-adj="${f.id}:water:-1" aria-label="缩短浇水周期">-</button>
                   <span class="step-val">${wDays} 天</span>
-                  <button type="button" class="step-btn ${wDays >= wb.max ? "is-capped" : ""}" data-shelf-adj="${f.id}:water:1" aria-label="延长浇水周期">+</button>
+                  <button type="button" class="step-btn ${wDays >= 30 ? "is-capped" : ""}" data-shelf-adj="${f.id}:water:1" aria-label="延长浇水周期">+</button>
                 </div>
               </div>
               ${renderCycleRangeGauge(wDays, wb.min, wb.max, wb.rec, "water")}
@@ -5404,7 +5705,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
               <div class="cycle-row">
                 <div>
                   <div style="font-size:0.78rem;font-weight:800;">施肥周期</div>
-                  <div class="sci-range-sub">${isStagePaused ? stageMeta.fertPause : (fb.locked ? fb.lockReason : `科学安全范围 ${fb.min}–${fb.max} 天（推荐 ${fb.rec} 天，可减至停肥）`)}</div>
+                  <div class="sci-range-sub">${isStagePaused ? stageMeta.fertPause : (fb.locked ? fb.lockReason : `${fertNoteTxt}`)}</div>
                 </div>
                 ${(isStagePaused || fb.locked) ? `
                   <button type="button" class="fert-locked-pill" data-shelf-adj="${f.id}:fert:2">${isStagePaused ? (stage === "acclimating" ? "缓苗期停肥" : "花苞期停肥") : "本季科学停肥"}</button>
@@ -5452,8 +5753,9 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
               </div>
             </div>
 
-            <div style="display:flex;justify-content:space-between;align-items:center;padding:2px 2px 0;">
-              <button type="button" class="text-link-btn" data-open-tracker="${f.id}">查看全部日志 &amp; 写笔记 →</button>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:2px 2px 0;">
+              <button type="button" class="text-link-btn" data-open-tracker="${f.id}">查看日志 &amp; 写笔记 →</button>
+              <button type="button" class="text-link-btn" data-ics-one="${f.id}">导出此盆日历</button>
               <button type="button" class="text-link-btn" style="color:var(--alert-fg);" data-tracker-remove="${f.id}">移出花架</button>
             </div>
             <button type="button" class="rem-collapse-btn" data-toggle-inline="${f.id}">
@@ -5720,7 +6022,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 
     function renderFertDiagram(f) {
       const fDays = getRecommendedFertDays(f);
-      const seasonTag = currentSeason === "warm" ? "本季" : "秋冬";
+      const seasonTag = getSeasonMeta().banner;
       const meter = renderSemMeter(f.fert.score, "fert");
       if ((f.baseId || f.id) === "tulip-hydro") {
         return `${meter}<div class="viz-stage"><div class="fert-zero-pill">${ICONS.water}<span>纯清水 · 0 肥</span></div><div class="viz-cap-row"><span>自带营养</span><span class="viz-cap-hi">禁倒营养液</span></div></div>`;
@@ -6232,7 +6534,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
           body.innerHTML = `
             <div class="tracker-cta-box">
               <h3>把「${f.name}」加入我的花架</h3>
-              <p>${currentSeason === "warm" ? "春夏暖季" : "秋冬凉季"}科学标准：每 ${wb.rec} 天${f.schedule.waterVerb}（安全 ${wb.min}–${wb.max} 天）${fb.locked ? " · 本季科学停肥" : ` · 每 ${fb.rec} 天施肥`}</p>
+              <p>${getSeasonMeta().banner}推荐：每 ${wb.rec} 天${f.schedule.waterVerb}（参考 ${wb.min}–${wb.max} 天）${fb.locked ? " · 本季科学停肥" : ` · 每 ${fb.rec} 天施肥`}</p>
               <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
                 <button type="button" class="btn-pill btn-cyan" data-tracker-add="${f.baseId || f.id}:ask" style="height:40px;">+ 加入花架并选上次浇水</button>
                 <button type="button" class="btn-pill btn-dark-ghost" data-tracker-add="${f.baseId || f.id}:unrecorded" style="height:40px;">先加入（暂不记录）</button>
@@ -6256,7 +6558,9 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
         const stageMeta = STAGE_META[stage];
         const isStagePaused = stage !== "normal";
         const isCustomized = (wDays !== wb.rec) || (!fb.locked && !isStagePaused && fDays !== fb.rec);
-        const seasonTag = currentSeason === "warm" ? "春夏暖季" : "秋冬凉季";
+        const seasonTag = getSeasonMeta().banner;
+        const activeLearn = rec.learnTip && rec.learnTip.day === startOfDay() ? rec.learnTip : null;
+        const fertNoteTxt = getEffectiveFertNote(activeF);
         const doneVerbBtn = activeF.schedule.waterVerb === "浇水" ? "✓ 今天刚浇过" : "✓ 今天已" + activeF.schedule.waterVerb;
         const earlyVerbBtn = activeF.schedule.waterVerb === "浇水" ? "提前浇过（记录今天）" : `提前${activeF.schedule.waterVerb}（记录今天）`;
         const calBtnLabel = rec.lastWaterAt
@@ -6298,12 +6602,23 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
             ` : `
               <button type="button" class="rem-quiet-btn" style="background:var(--bg-page);" data-do-water="${activeF.id}">${earlyVerbBtn}</button>
             `}
+            ${activeLearn ? `
+              <div class="learn-tip-bar">
+                <span>${activeLearn.kind === "shorter"
+                  ? `这次 ${activeLearn.suggestedDays} 天就干了，要把周期调成每 ${activeLearn.suggestedDays} 天吗？`
+                  : `土还潮，要把周期延长到每 ${activeLearn.suggestedDays} 天吗？`}</span>
+                <div class="learn-tip-btns">
+                  <button type="button" class="learn-apply-btn" data-apply-learn="${activeF.id}">改成每${activeLearn.suggestedDays}天</button>
+                  <button type="button" class="learn-skip-btn" data-dismiss-learn="${activeF.id}">不用</button>
+                </div>
+              </div>
+            ` : ""}
           </div>
 
           <div class="cycle-editor">
             <div class="sci-banner">
-              <span>${seasonTag}科学标准：每 ${wb.rec} 天${activeF.schedule.waterVerb}（安全 ${wb.min}–${wb.max} 天）${fb.locked ? " · 停肥" : ` · 每 ${fb.rec} 天施肥`}</span>
-              ${isCustomized ? `<button type="button" class="reset-sci-btn" data-reset-sci="${activeF.id}">恢复科学推荐</button>` : ""}
+              <span>${seasonTag}推荐：每 ${wb.rec} 天${activeF.schedule.waterVerb}（参考 ${wb.min}–${wb.max} 天）${fb.locked ? " · 停肥" : ` · 每 ${fb.rec} 天施肥`}</span>
+              ${isCustomized ? `<button type="button" class="reset-sci-btn" data-reset-sci="${activeF.id}">恢复推荐</button>` : ""}
             </div>
 
             <div class="set-card">
@@ -6327,12 +6642,12 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
               <div class="cycle-row">
                 <div>
                   <div style="font-size:0.82rem;font-weight:800;">${activeF.schedule.waterVerb}周期</div>
-                  <div class="sci-range-sub">科学安全范围 ${wb.min}–${wb.max} 天（推荐 ${wb.rec} 天）</div>
+                  <div class="sci-range-sub">参考范围 ${wb.min}–${wb.max} 天（推荐 ${wb.rec} 天，可按干土速度自由调）</div>
                 </div>
                 <div class="stepper">
-                  <button type="button" class="step-btn ${wDays <= wb.min ? "is-capped" : ""}" data-adj-water="-1" aria-label="缩短浇水周期">-</button>
+                  <button type="button" class="step-btn ${wDays <= 1 ? "is-capped" : ""}" data-adj-water="-1" aria-label="缩短浇水周期">-</button>
                   <span class="step-val">${wDays} 天</span>
-                  <button type="button" class="step-btn ${wDays >= wb.max ? "is-capped" : ""}" data-adj-water="1" aria-label="延长浇水周期">+</button>
+                  <button type="button" class="step-btn ${wDays >= 30 ? "is-capped" : ""}" data-adj-water="1" aria-label="延长浇水周期">+</button>
                 </div>
               </div>
               ${renderCycleRangeGauge(wDays, wb.min, wb.max, wb.rec, "water")}
@@ -6340,7 +6655,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
               <div class="cycle-row">
                 <div>
                   <div style="font-size:0.82rem;font-weight:800;">施肥周期${(isStagePaused || fb.locked) ? "" : `（上次：${formatShortDate(rec.lastFertAt)}）`}</div>
-                  <div class="sci-range-sub">${isStagePaused ? stageMeta.fertPause : (fb.locked ? fb.lockReason : `科学安全范围 ${fb.min}–${fb.max} 天 · ${activeF.schedule.fertNote}`)}</div>
+                  <div class="sci-range-sub">${isStagePaused ? stageMeta.fertPause : (fb.locked ? fb.lockReason : `${fertNoteTxt}`)}</div>
                 </div>
                 ${(isStagePaused || fb.locked) ? `
                   <button type="button" class="fert-locked-pill" data-adj-fert="2">${isStagePaused ? (stage === "acclimating" ? "缓苗期停肥" : "花苞期停肥") : "本季科学停肥"}</button>
@@ -6625,12 +6940,25 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 
     /* ================= EVENT WIRING ================= */
     function initEvents() {
-      $("btnSeasonToggle").addEventListener("click", () => {
-        saveSeason(currentSeason === "warm" ? "cool" : "warm", true);
-        syncGlobalStatus();
-        showToast(currentSeason === "warm"
-          ? "已切至春夏暖季周期 · 已同步重算下次浇水日"
-          : "已切至秋冬凉季周期 · 已同步重算下次浇水日");
+      // 3-Mode Environment / Season Modal
+      const openSeasonModal = () => {
+        document.querySelectorAll("[data-pick-season]").forEach(b => {
+          b.classList.toggle("active", b.dataset.pickSeason === currentSeason);
+        });
+        $("seasonModal").classList.add("open");
+      };
+      $("btnSeasonToggle").addEventListener("click", openSeasonModal);
+      $("btnCloseSeason").addEventListener("click", () => $("seasonModal").classList.remove("open"));
+      $("seasonModal").addEventListener("click", e => {
+        if (e.target === $("seasonModal")) { $("seasonModal").classList.remove("open"); return; }
+        const opt = e.target.closest("[data-pick-season]");
+        if (opt) {
+          const nextMode = opt.dataset.pickSeason;
+          saveSeason(nextMode, true);
+          syncGlobalStatus();
+          $("seasonModal").classList.remove("open");
+          showToast(`已切至「${getSeasonMeta(nextMode).label}」· 已同步重算各盆下次浇水日`);
+        }
       });
 
       document.addEventListener("click", e => {
@@ -6946,6 +7274,12 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
         const ud = e.target.closest("[data-undo-today]");
         if (ud) { undoTodayAction(ud.dataset.undoToday); return; }
 
+        const al = e.target.closest("[data-apply-learn]");
+        if (al) { applyLearnTip(al.dataset.applyLearn); return; }
+
+        const dl = e.target.closest("[data-dismiss-learn]");
+        if (dl) { dismissLearnTip(dl.dataset.dismissLearn); return; }
+
         const sw = e.target.closest("[data-snooze-water]");
         if (sw) { snoozeWater(sw.dataset.snoozeWater, 2); return; }
 
@@ -7068,6 +7402,12 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
         const ud = e.target.closest("[data-undo-today]");
         if (ud) { undoTodayAction(ud.dataset.undoToday); return; }
 
+        const al = e.target.closest("[data-apply-learn]");
+        if (al) { applyLearnTip(al.dataset.applyLearn); return; }
+
+        const dl = e.target.closest("[data-dismiss-learn]");
+        if (dl) { dismissLearnTip(dl.dataset.dismissLearn); return; }
+
         const sw = e.target.closest("[data-snooze-water]");
         if (sw) { snoozeWater(sw.dataset.snoozeWater, 2); return; }
 
@@ -7173,7 +7513,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
               customPlants = parsed.customPlants;
               saveCustomPlants();
             }
-            if (parsed.season === "warm" || parsed.season === "cool") saveSeason(parsed.season, false);
+            if (parsed.season === "warm" || parsed.season === "heated" || parsed.season === "cool") saveSeason(parsed.season, false);
             saveShelf();
             $("backupModal").classList.remove("open");
             showToast("花架记录已恢复 ✓");
@@ -7183,7 +7523,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 
       window.addEventListener("keydown", e => {
         if (e.key === "Escape") {
-          ["clinicModal", "datePickerModal", "customPlantModal", "wechatIcsModal", "pickerModal", "firstWaterModal", "posterModal", "backupModal", "mascotEggModal", "blindBoxModal"].forEach(id => $(id).classList.remove("open"));
+          ["seasonModal", "clinicModal", "datePickerModal", "customPlantModal", "wechatIcsModal", "pickerModal", "firstWaterModal", "posterModal", "backupModal", "mascotEggModal", "blindBoxModal"].forEach(id => $(id).classList.remove("open"));
           if ($("detailBackdrop").classList.contains("open")) closeFlower(true);
         }
       });
